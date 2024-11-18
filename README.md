@@ -1,12 +1,10 @@
-A31 - Projet "Labyrinthe"
-=========================
+# A31 - Projet "Labyrinthe"
 
-![](img/labyrinthe.jpg)![](img/labyrinthe2.jpg)
+![ ](img/labyrinthe.jpg)![ ](img/labyrinthe2.jpg)
 
 À vous de développer une application multi-joueurs du jeu de société Labyrinthe !
 
-Consignes générales
--------------------
+## Consignes générales
 
 ### Pour démarrer avec le dépôt Git
 
@@ -19,11 +17,10 @@ Consignes générales
 - Ce projet est à réaliser **en binôme**.
 - Vous devez concevoir avec UML et implémenter en Java le jeu de société Labyrinthe, en respectant une **architecture MVC** et en proposant une **interface graphique en Swing**.
 - Vous devez respecter les **principes de conception** et mettre en œuvre les **patrons de conception** vus en cours, **lorsque cela est pertinent**. Attention, il ne s'agit pas d'essayer d'utiliser tous les patrons de conception vus en cours !
-- Il est possible que vous soyez amenés à **renoncer à une partie du développement par manque de temps**. Dans ce cas, le rapport final est l’endroit où le signaler ("il aurait fallu faire *ceci* mais nous n’avions pas assez de temps et avons préféré nous concentrer sur *cela* parce que ...").
+- Il est possible que vous soyez amenés à **renoncer à une partie du développement par manque de temps**. Dans ce cas, le rapport final est l’endroit où le signaler ("il aurait fallu faire _ceci_ mais nous n’avions pas assez de temps et avons préféré nous concentrer sur _cela_ parce que ...").
 - Votre dépôt devra être **mis à jour au minimum une fois par semaine** de façon à ce que nous puissions évaluer votre progression sur toute la durée du projet.
 
-Les règles du jeu
------------------
+## Les règles du jeu
 
 Elles sont disponibles :
 
@@ -40,8 +37,7 @@ Il y a également **24 objectifs**.
 
 Nous nous limiterons à un nombre fixe de **4 joueurs**.
 
-Les fonctionnalités
--------------------
+## Les fonctionnalités
 
 Vous devez modéliser et implémenter les fonctionalités ci-dessou.
 
@@ -82,10 +78,9 @@ Vous devez modéliser et implémenter les fonctionalités ci-dessou.
 
 9 - La **détection de la fin de partie** lorsqu'un joueur a trouvé tous ses objectifs et est revenu à sa position de départ
 
-> ***Conseil** : Faites la conception UML qui tiens en compte tous les niveaux mais implémentez d'abord le jeu en entier avec tous les niveaux 1 avant d'implémenter les autres niveaux.*
+> **\*Conseil** : Faites la conception UML qui tiens en compte tous les niveaux mais implémentez d'abord le jeu en entier avec tous les niveaux 1 avant d'implémenter les autres niveaux.\*
 
-L'interface graphique
----------------------
+## L'interface graphique
 
 Votre application doit proposer 2 écrans :
 
@@ -113,7 +108,7 @@ Vous avez à votre disposition le fichier [`ImageHelper.java`](helpers/ImageHelp
 - combiner plusieurs images en une seule
 - appliquer une rotation de 90 degrés à une image
 
-***Bonus 1***
+**_Bonus 1_**
 
 À son tour, le joueur peut faire **tourner la tuile supplémentaire** par pas de 90 degrés dans le sens horaire ou anti-horaire avant de l'utiliser pour pousser une ligne ou colonne.
 
@@ -121,12 +116,11 @@ Vous avez à votre disposition le fichier [`ImageHelper.java`](helpers/ImageHelp
 
 L'écran de fin de partie doit annoncer le vainqueur.
 
-***Bonus 2***
+**_Bonus 2_**
 
 L'écran de fin de partie propose de commencer une nouvelle partie : tout doit petre réinitialisé pour recommencer.
 
-Les rendus
-----------
+## Les rendus
 
 ### 1er rendu
 
