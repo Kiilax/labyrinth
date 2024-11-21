@@ -1,0 +1,88 @@
+@startuml laby
+
+
+package "modele" {
+    class Jeu {
+        - joueurs: List<Joueur>
+        - plateau: Plateau
+        - tuileSupplementaire: Tuile
+        + demarrerPartie(): void
+        + verifierFinPartie(): boolean
+    }
+
+    class Plateau {
+        - grille: Tuile[][]
+        + initialiserPlateau(): void
+        + getGrille(): Tuile[][]
+    }
+
+    class Tuile {
+        - type: String
+        - orientation: int
+        - traversable: boolean
+        + isTraversable(): boolean
+        + getType(): String
+    }
+
+    class Joueur {
+        - nom: String
+        - position: Point
+        + deplacer(x: int, y: int, deplacement: Deplacement): boolean
+    }
+
+    interface Deplacement {
+        + peutDeplacer(x: int, y: int, plateau: Plateau): boolean
+    }
+
+    class DeplacementStandard implements Deplacement {
+        + peutDeplacer(x: int, y: int, plateau: Plateau): boolean
+    }
+}
+
+package "vue" {
+    class EcranPrincipal {
+        - jeu: Jeu
+        - panneauGrille: JPanel
+        - panneauInfos: JPanel
+        - boutonFinPartie: JButton
+        + configurerFenetre(): void
+        + ajouterGrille(panneau: JPanel): void
+    }
+}
+
+package "controleur" {
+    class JeuControleur {
+        - jeu: Jeu
+        - vue: EcranPrincipal
+        + initialiserJeu(): void
+        + verifierDeplacement(joueur: Joueur, x: int, y: int): boolean
+        + verifierFinPartie(): boolean
+    }
+}
+
+package "utils" {
+    class TuileFactory {
+        + creerTuile(type: String, orientation: int): Tuile
+    }
+}
+
+' Associations et agrégations
+EcranPrincipal --> Jeu : "Accès au modèle"
+JeuControleur --> Jeu : "Contrôle les actions"
+JeuControleur --> EcranPrincipal : "Met à jour la vue"
+Joueur --> Deplacement : "Stratégie de déplacement" 
+Jeu o-- Plateau : "Composition (Le jeu contient un plateau)"
+Plateau o-- Tuile : "Composition (Le plateau contient des tuiles)"
+Plateau --> TuileFactory : "Utilise pour générer des tuiles"
+EcranPrincipal --> JPanel : "Utilise des panneaux (aggregation)"
+EcranPrincipal --> JButton : "Utilise un bouton (aggregation)"
+Joueur *-- Point : "Composition (Joueur possède un point)"
+DeplacementStandard -|> Deplacement : "Implémentation de l'interface"
+
+' Détails sur les relations
+'note right of Jeu : Jeu utilise plusieurs Joueurs\nLe plateau est une composition dans Jeu\nChaque joueur interagit avec le modèle via des déplacements.
+'note right of EcranPrincipal : L'écran principal est lié à la vue du jeu\nIl met à jour la grille et affiche l'état des joueurs.
+
+@enduml
+
+
