@@ -15,23 +15,19 @@ public class Tuile {
     }
 
     private void initialiserTraversables() {
-        // Définir les traversabile
-        switch (type) {
-            case "T" -> {
-                traversables[0] = true; // Haut
-                traversables[1] = true; // Droite
-                traversables[2] = true; // Bas
-            }
-            case "angle" -> {
-                traversables[0] = true; // Haut
-                traversables[1] = true; // Droite
-            }
-            case "droite" -> {
-                traversables[0] = true; // Haut
-                traversables[2] = true; // Bas
-            }
+        boolean[] baseTraversables = switch (type) {
+            case "T" -> new boolean[]{true, true, true, false}; // Haut, Droite, Bas, Gauche
+            case "angle" -> new boolean[]{true, true, false, false};
+            case "droite" -> new boolean[]{true, false, true, false};
+            default -> new boolean[]{false, false, false, false};
+        };
+    
+        // Appliquer l'orientation
+        for (int i = 0; i < 4; i++) {
+            traversables[(i + orientation) % 4] = baseTraversables[i];
         }
     }
+    
 
     public boolean isTraversable(int cote) {
         return traversables[cote];
@@ -44,10 +40,14 @@ public class Tuile {
     @Override
     public String toString() {
         return switch (type) {
-            case "angle" -> "L";
-            case "ligne" -> "I";
-            case "croisement" -> "T";
-            default -> "?";
-        }; // Par défaut, si un type inconnu est trouvé
+            case "angle" -> "L"+ " (" + orientation + ")";
+            case "ligne" -> "I"+ " (" + orientation + ")";
+            case "croisement" -> "T"+ " (" + orientation + ")";
+            default -> "?";// Par défaut, si un type inconnu est trouvé
+        }; 
     }
+    
+    
 }
+
+

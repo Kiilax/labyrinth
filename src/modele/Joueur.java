@@ -4,13 +4,13 @@ public class Joueur extends Observable {
     private String nom;
     private int x;
     private int y;
-    private int objectifsTrouves;
+    private int TresorTrouves;
 
     public Joueur(String nom, int x, int y) {
         this.nom = nom;
         this.x = x;
         this.y = y;
-        this.objectifsTrouves = 0;
+        this.TresorTrouves = 0;
     }
 
     public String getNom() {
@@ -32,7 +32,7 @@ public class Joueur extends Observable {
     }
 
     public void incrementerObjectifs() {
-        objectifsTrouves++;
+        TresorTrouves++;
         notifyObservers();
     }
 }
