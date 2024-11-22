@@ -40,12 +40,12 @@ public class Tuile {
     public String getType() {
         return type;
     }
-    
+
     @Override
     public String toString() {
         return switch (type) {
-            case "angle" -> "C";
-            case "ligne" -> "l";
+            case "angle" -> "L";
+            case "ligne" -> "I";
             case "croisement" -> "T";
             default -> "?";
         }; // Par défaut, si un type inconnu est trouvé
