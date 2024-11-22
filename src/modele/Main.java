@@ -92,7 +92,7 @@ public class Main {
                 }
 
                 if (!joueurSurCase) {
-                    System.out.print(grille[i][j].getType().charAt(0) + " ");
+                    System.out.print(grille[i][j].toString()+ " ");
                 }
             }
             System.out.println();

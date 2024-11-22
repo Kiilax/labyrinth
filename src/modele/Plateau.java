@@ -13,7 +13,17 @@ public class Plateau extends Observable {
     private void genererPlateauInitial() {
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                grille[i][j] = new Tuile("T", 0); // Exemple d'une config initiale
+                // Définir les types de tuiles selon la position
+                if ((i + j) % 2 == 0) {
+                    // Croisement pour les positions paires
+                    grille[i][j] = new Tuile("croisement", 0);
+                } else if (i % 2 == 0) {
+                    // Ligne horizontale pour les lignes paires
+                    grille[i][j] = new Tuile("ligne", 1);
+                } else {
+                    // Angle pour les autres positions
+                    grille[i][j] = new Tuile("angle", 0);
+                }
             }
         }
         tuileSupplementaire = new Tuile("angle", 0);
