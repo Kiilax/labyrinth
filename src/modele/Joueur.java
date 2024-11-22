@@ -1,13 +1,38 @@
 package modele;
 
-class Joueur {
-
+public class Joueur extends Observable {
     private String nom;
-    private Position position;
+    private int x;
+    private int y;
+    private int objectifsTrouves;
 
-    public Joueur(String nom, Position position) {
+    public Joueur(String nom, int x, int y) {
         this.nom = nom;
-        this.position = position;
+        this.x = x;
+        this.y = y;
+        this.objectifsTrouves = 0;
     }
 
+    public String getNom() {
+        return nom;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public void deplacer(int x, int y) {
+        this.x = x;
+        this.y = y;
+        notifyObservers(); // Notifier les observateurs
+    }
+
+    public void incrementerObjectifs() {
+        objectifsTrouves++;
+        notifyObservers();
+    }
 }
