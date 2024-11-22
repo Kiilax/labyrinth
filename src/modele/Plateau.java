@@ -13,7 +13,7 @@ public class Plateau extends Observable {
     private void genererPlateauInitial() {
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                grille[i][j] = new Tuile("T", 0); // Exemple d'une configuration initiale
+                grille[i][j] = new Tuile("T", 0); // Exemple d'une config initiale
             }
         }
         tuileSupplementaire = new Tuile("angle", 0);

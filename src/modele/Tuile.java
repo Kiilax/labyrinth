@@ -15,7 +15,7 @@ public class Tuile {
     }
 
     private void initialiserTraversables() {
-        // Définir les traversabilités en fonction du type et orientation
+        // Définir les traversabile
         switch (type) {
             case "T" -> {
                 traversables[0] = true; // Haut

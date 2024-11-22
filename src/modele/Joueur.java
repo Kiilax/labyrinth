@@ -28,7 +28,7 @@ public class Joueur extends Observable {
     public void deplacer(int x, int y) {
         this.x = x;
         this.y = y;
-        notifyObservers(); // Notifier les observateurs
+        notifyObservers();
     }
 
     public void incrementerObjectifs() {
