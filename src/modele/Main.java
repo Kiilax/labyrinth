@@ -85,7 +85,7 @@ public class Main {
 
                 for (Joueur joueur : joueurs) {
                     if (joueur.getX() == i && joueur.getY() == j) {
-                        System.out.print("J" + (joueur.getNom().charAt(joueur.getNom().length() - 1)) + " ");
+                        System.out.print("   J" + (joueur.getNom().charAt(joueur.getNom().length() - 1)) + "     ");
                         joueurSurCase = true;
                         break;
                     }

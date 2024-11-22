@@ -15,18 +15,60 @@ public class Tuile {
     }
 
     private void initialiserTraversables() {
-        boolean[] baseTraversables = switch (type) {
-            case "T" -> new boolean[]{true, true, true, false}; // Haut, Droite, Bas, Gauche
-            case "angle" -> new boolean[]{true, true, false, false};
-            case "droite" -> new boolean[]{true, false, true, false};
-            default -> new boolean[]{false, false, false, false};
-        };
-    
-        // Appliquer l'orientation
-        for (int i = 0; i < 4; i++) {
-            traversables[(i + orientation) % 4] = baseTraversables[i];
+        // Définir les traversabilités selon le type et l'orientation
+        switch (type) {
+            case "T" -> {
+                if (orientation == 0) {
+                    traversables[0] = true; // Haut
+                    traversables[1] = true; // Droite
+                    traversables[2] = true; // Bas
+                } else if (orientation == 1) {
+                    traversables[1] = true; // Droite
+                    traversables[2] = true; // Bas
+                    traversables[3] = true; // Gauche
+                } else if (orientation == 2) {
+                    traversables[2] = true; // Bas
+                    traversables[3] = true; // Gauche
+                    traversables[0] = true; // Haut
+                } else if (orientation == 3) {
+                    traversables[3] = true; // Gauche
+                    traversables[0] = true; // Haut
+                    traversables[1] = true; // Droite
+                }
+            }
+            case "angle" -> {
+                if (orientation == 0) {
+                    traversables[0] = true; // Haut
+                    traversables[1] = true; // Droite
+                } else if (orientation == 1) {
+                    traversables[1] = true; // Droite
+                    traversables[2] = true; // Bas
+                } else if (orientation == 2) {
+                    traversables[2] = true; // Bas
+                    traversables[3] = true; // Gauche
+                } else if (orientation == 3) {
+                    traversables[3] = true; // Gauche
+                    traversables[0] = true; // Haut
+                }
+            }
+            case "droite" -> {
+                if (orientation % 2 == 0) { // Ligne verticale
+                    traversables[0] = true;
+                    traversables[2] = true;
+                } else { // Ligne horizontale
+                    traversables[1] = true;
+                    traversables[3] = true;
+                }
+            }
+            case "default" -> {
+                // Toutes les cases traversables
+                for (int i = 0; i < 4; i++) {
+                    traversables[i] = true;
+                }
+            }
         }
     }
+    
     
 
     public boolean isTraversable(int cote) {
@@ -39,12 +81,18 @@ public class Tuile {
 
     @Override
     public String toString() {
+        // Construire une chaîne représentant les côtés traversables
+        StringBuilder traversabilites = new StringBuilder();
+        for (boolean traversable : traversables) {
+            traversabilites.append(traversable ? "1" : "0");
+        }
+    
         return switch (type) {
-            case "angle" -> "L"+ " (" + orientation + ")";
-            case "ligne" -> "I"+ " (" + orientation + ")";
-            case "croisement" -> "T"+ " (" + orientation + ")";
-            default -> "?";// Par défaut, si un type inconnu est trouvé
-        }; 
+            case "angle" -> "L[" + traversabilites + "]  ";
+            case "droite" -> "I[" + traversabilites + "]  ";
+            case "T" -> "T[" + traversabilites + "]  ";
+            default -> "?[" + traversabilites + "]  "; // Par défaut, si un type inconnu est trouvé
+        };
     }
     
     

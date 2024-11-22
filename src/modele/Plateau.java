@@ -11,29 +11,74 @@ public class Plateau extends Observable {
     }
 
     private void genererPlateauInitial() {
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                // Définir les types de tuiles selon la position
-                if ((i + j) % 2 == 0) {
-                    // Tuile "croisement" (permet des déplacements vers toutes les directions)
-                    grille[i][j] = new Tuile("angle", 0);
-                } else if (i % 2 == 0) {
-                    // Tuile "ligne" horizontale pour les lignes paires
-                    grille[i][j] = new Tuile("ligne", 0); // Orientation à 90° pour être traversable horizontalement
-                } else {
-                    // Tuile "angle" pour les autres positions
-                    // Ici, l'angle est orienté pour créer des tournants, mais pas de blocages complets
-                    grille[i][j] = new Tuile("croisement", 0); // Angle avec orientation 0
-                }
-            }
-        }
+        // Ligne 0
+        grille[0][0] = new Tuile("T", 0); // Croisement pour J1
+        grille[0][1] = new Tuile("droite", 1); // Ligne connectée horizontalement
+        grille[0][2] = new Tuile("T", 1); // Croisement vers la droite
+        grille[0][3] = new Tuile("droite", 1);
+        grille[0][4] = new Tuile("T", 1);
+        grille[0][5] = new Tuile("droite", 1);
+        grille[0][6] = new Tuile("T", 1); // Croisement pour J3
+
+        // Ligne 1
+        grille[1][0] = new Tuile("droite", 0); // Ligne connectée verticalement
+        grille[1][1] = new Tuile("angle", 1); // Angle en haut à droite
+        grille[1][2] = new Tuile("droite", 1);
+        grille[1][3] = new Tuile("droite", 1);
+        grille[1][4] = new Tuile("angle", 3); // Angle en bas à gauche
+        grille[1][5] = new Tuile("droite", 1);
+        grille[1][6] = new Tuile("droite", 0);
+
+        // Ligne 2
+        grille[2][0] = new Tuile("T", 2);
+        grille[2][1] = new Tuile("droite", 0);
+        grille[2][2] = new Tuile("T", 0);
+        grille[2][3] = new Tuile("droite", 1);
+        grille[2][4] = new Tuile("T", 0);
+        grille[2][5] = new Tuile("droite", 0);
+        grille[2][6] = new Tuile("T", 2);
+
+        // Ligne 3
+        grille[3][0] = new Tuile("droite", 0);
+        grille[3][1] = new Tuile("droite", 1);
+        grille[3][2] = new Tuile("droite", 1);
+        grille[3][3] = new Tuile("droite", 1);
+        grille[3][4] = new Tuile("droite", 1);
+        grille[3][5] = new Tuile("droite", 1);
+        grille[3][6] = new Tuile("droite", 0);
+
+        // Ligne 4
+        grille[4][0] = new Tuile("T", 2);
+        grille[4][1] = new Tuile("droite", 0);
+        grille[4][2] = new Tuile("T", 0);
+        grille[4][3] = new Tuile("droite", 1);
+        grille[4][4] = new Tuile("T", 0);
+        grille[4][5] = new Tuile("droite", 0);
+        grille[4][6] = new Tuile("T", 2);
+
+        // Ligne 5
+        grille[5][0] = new Tuile("droite", 0);
+        grille[5][1] = new Tuile("angle", 2); // Angle en bas à gauche
+        grille[5][2] = new Tuile("droite", 1);
+        grille[5][3] = new Tuile("droite", 1);
+        grille[5][4] = new Tuile("angle", 0); // Angle en haut à droite
+        grille[5][5] = new Tuile("droite", 1);
+        grille[5][6] = new Tuile("droite", 0);
+
+        // Ligne 6
+        grille[6][0] = new Tuile("T", 3); // Croisement pour J2
+        grille[6][1] = new Tuile("droite", 1);
+        grille[6][2] = new Tuile("T", 3);
+        grille[6][3] = new Tuile("droite", 1);
+        grille[6][4] = new Tuile("T", 3);
+        grille[6][5] = new Tuile("droite", 1);
+        grille[6][6] = new Tuile("T", 3); // Croisement pour J4
     
-        // Ajouter des tuiles supplémentaires ou spéciales si nécessaire
-        tuileSupplementaire = new Tuile("angle", 0); // Exemple de tuile supplémentaire, si besoin
-    
-        // Notifier les observateurs si nécessaire
+        tuileSupplementaire = new Tuile("angle", 0);
         notifyObservers();
     }
+    
+    
     
     public Tuile[][] getGrille() {
         return grille;
@@ -51,7 +96,7 @@ public class Plateau extends Observable {
 
     public boolean deplacementValide(int xActuel, int yActuel, int xNouvel, int yNouvel) {
         // Vérification des limites du plateau
-       /* if (xNouvel < 0 || xNouvel >= grille.length || yNouvel < 0 || yNouvel >= grille[0].length) {
+        if (xNouvel < 0 || xNouvel >= grille.length || yNouvel < 0 || yNouvel >= grille[0].length) {
             System.out.println("Déplacement invalide : hors limites.");
             return false;
         }
@@ -93,8 +138,7 @@ public class Plateau extends Observable {
             return false;
         }
     
-        return true;*/
-        return true; // Déplacement valide par défaut
+        return true;
     }
     
 
