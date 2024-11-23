@@ -1,16 +1,21 @@
 package modele;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Joueur extends Observable {
     private String nom;
     private int x;
     private int y;
     private int TresorTrouves;
+    private List<String> tresors;
 
     public Joueur(String nom, int x, int y) {
         this.nom = nom;
         this.x = x;
         this.y = y;
         this.TresorTrouves = 0;
+        this.tresors = new ArrayList<>();
     }
 
     public String getNom() {
@@ -34,5 +39,17 @@ public class Joueur extends Observable {
     public void incrementerObjectifs() {
         TresorTrouves++;
         notifyObservers();
+    }
+
+     public void assignerTresors(List<String> tresors) {
+        this.tresors.addAll(tresors);
+    }
+
+    public List<String> getTresors() {
+        return tresors;
+    }
+
+    public void retirerTresor(String tresor) {
+        tresors.remove(tresor);
     }
 }

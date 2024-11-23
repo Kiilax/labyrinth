@@ -1,5 +1,7 @@
 package modele;
 
+import java.util.List;
+import java.util.Random;
 
 public class Plateau extends Observable {
     private Tuile[][] grille;
@@ -88,11 +90,17 @@ public class Plateau extends Observable {
         return tuileSupplementaire;
     }
 
-    public void deplacerTuileSupplementaire(int direction) {
-        // manque logique inserer ou deplacer tuille sup
-
-        notifyObservers(); // Notifier les observateurs
+    public void deplacerTuileSupplementaire(int index, boolean estLigne) {
+        if (estLigne) {
+            // Déplacement sur une ligne
+            pousserTuileSurLigne(index);
+        } else {
+            // Déplacement sur une colonne
+            pousserTuileSurColonne(index);
+        }
+        notifyObservers();
     }
+
 
     public boolean deplacementValide(int xActuel, int yActuel, int xNouvel, int yNouvel) {
         // Vérification des limites du plateau
@@ -139,6 +147,61 @@ public class Plateau extends Observable {
         }
     
         return true;
+    }
+
+    private void pousserTuileSurLigne(int ligne) {
+        if (ligne < 0 || ligne >= grille.length) {
+            throw new IllegalArgumentException("Ligne invalide.");
+        }
+
+        Tuile ancienneTuileSupplementaire = tuileSupplementaire;
+        tuileSupplementaire = grille[ligne][grille[0].length - 1]; // Dernière tuile devient la tuile supplémentaire
+
+        // Décalage vers la droite
+        for (int col = grille[0].length - 1; col > 0; col--) {
+            grille[ligne][col] = grille[ligne][col - 1];
+        }
+
+        grille[ligne][0] = ancienneTuileSupplementaire; // Insérer la tuile supplémentaire au début
+    }
+
+    private void pousserTuileSurColonne(int colonne) {
+        if (colonne < 0 || colonne >= grille[0].length) {
+            throw new IllegalArgumentException("Colonne invalide.");
+        }
+
+        Tuile ancienneTuileSupplementaire = tuileSupplementaire;
+        tuileSupplementaire = grille[grille.length - 1][colonne]; // Dernière tuile devient la tuile supplémentaire
+
+        // Décalage vers le bas
+        for (int row = grille.length - 1; row > 0; row--) {
+            grille[row][colonne] = grille[row - 1][colonne];
+        }
+
+        grille[0][colonne] = ancienneTuileSupplementaire; // Insérer la tuile supplémentaire au début
+    }
+
+    public void placerTresors(List<String> tresors) {
+        Random rand = new Random();
+        for (String tresor : tresors) {
+            int x, y;
+            do {
+                x = rand.nextInt(grille.length);
+                y = rand.nextInt(grille[0].length);
+            } while (grille[x][y].getTresor() != null);
+
+            grille[x][y].setTresor(tresor);
+        }
+    }
+
+    // Méthode pour récupérer un trésor
+    public String recupererTresor(int x, int y) {
+        Tuile tuile = grille[x][y];
+        String tresor = tuile.getTresor();
+        if (tresor != null) {
+            tuile.setTresor(null); // Retirer le trésor
+        }
+        return tresor;
     }
     
 

@@ -6,11 +6,14 @@ public class Tuile {
     private String type; // Type de tuile : "T", "angle", "droite"
     private int orientation; // Orientation  (0-3, pour 0°, 90°, 180°, 270°)
     private boolean[] traversables; // Indique si chaque côté est traversable (haut, droite, bas, gauche)
+    private String tresor; // Le trésor sur cette tuile (null si aucun)
 
     public Tuile(String type, int orientation) {
         this.type = type;
         this.orientation = orientation;
         this.traversables = new boolean[4];
+        this.tresor = null;
+        
         initialiserTraversables();
     }
 
@@ -69,7 +72,13 @@ public class Tuile {
         }
     }
     
-    
+    public String getTresor() {
+        return tresor;
+    }
+
+    public void setTresor(String tresor) {
+        this.tresor = tresor;
+    }
 
     public boolean isTraversable(int cote) {
         return traversables[cote];
@@ -87,13 +96,17 @@ public class Tuile {
             traversabilites.append(traversable ? "1" : "0");
         }
     
+        // Vérifier si un trésor est présent sur la tuile
+        String affichageTresor = (tresor != null) ? "T:" + tresor : "   ";
+    
         return switch (type) {
-            case "angle" -> "L[" + traversabilites + "]  ";
-            case "droite" -> "I[" + traversabilites + "]  ";
-            case "T" -> "T[" + traversabilites + "]  ";
-            default -> "?[" + traversabilites + "]  "; // Par défaut, si un type inconnu est trouvé
+            case "angle" -> "L[" + traversabilites + "] " + affichageTresor;
+            case "droite" -> "I[" + traversabilites + "] " + affichageTresor;
+            case "T" -> "T[" + traversabilites + "] " + affichageTresor;
+            default -> "?[" + traversabilites + "] " + affichageTresor; // Par défaut, si un type inconnu est trouvé
         };
     }
+    
     
     
 }
