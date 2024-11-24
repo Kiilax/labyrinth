@@ -103,7 +103,7 @@ public class Tuile {
             case "angle" -> "L[" + traversabilites + "] " + affichageTresor;
             case "droite" -> "I[" + traversabilites + "] " + affichageTresor;
             case "T" -> "T[" + traversabilites + "] " + affichageTresor;
-            default -> "?[" + traversabilites + "] " + affichageTresor; // Par défaut, si un type inconnu est trouvé
+            default -> "?[" + traversabilites + "] " + affichageTresor; 
         };
     }
     
