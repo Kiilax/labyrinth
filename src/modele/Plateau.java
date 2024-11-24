@@ -184,12 +184,15 @@ public class Plateau extends Observable {
     public void placerTresors(List<String> tresors) {
         Random rand = new Random();
         for (String tresor : tresors) {
-            int x, y;
-            do {
+            int x = 0, y = 0;
+    
+            // Recherche d'une case vide pour placer le trésor
+            while (grille[x][y].getTresor() != null) {
                 x = rand.nextInt(grille.length);
                 y = rand.nextInt(grille[0].length);
-            } while (grille[x][y].getTresor() != null);
-
+            }
+    
+            // Placement du trésor sur une case vide
             grille[x][y].setTresor(tresor);
         }
     }

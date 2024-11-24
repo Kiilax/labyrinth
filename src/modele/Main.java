@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+
 public class Main {
     public static void main(String[] args) {
         // Initialisation du plateau et des joueurs
@@ -32,10 +33,52 @@ public class Main {
             for (Joueur joueur : joueurs) {
                 System.out.println("\n" + joueur.getNom() + ", c'est à votre tour !");
                 System.out.println("Position actuelle : (" + joueur.getX() + ", " + joueur.getY() + ")");
-                afficherPlateau(plateau, joueurs);
                 System.out.println("Trésors restants : " + joueur.getTresors());
 
+                // Affichage du plateau avant de déplacer la tuile supplémentaire
+                afficherPlateau(plateau, joueurs);
+
+                // Affichage de la tuile supplémentaire avant son déplacement
+                System.out.println("Tuile supplémentaire : " + plateau.getTuileSupplementaire().toString());
+
+                // Déplacement de la tuile supplémentaire
+                boolean tuilePlacee = false;
+                while (!tuilePlacee) {
+                    System.out.println("Voulez-vous insérer la tuile sur une ligne ou une colonne ? (ligne/colonne) :");
+                    String choix = scanner.nextLine().toLowerCase();
+                    
+                    if (choix.equals("ligne")) {
+                        System.out.println("Choisissez une ligne (entre 0 et " + (plateau.getGrille().length - 1) + ") :");
+                        int ligne = scanner.nextInt();
+                        scanner.nextLine(); // Consommer la ligne restante
+
+                        try {
+                            plateau.deplacerTuileSupplementaire(ligne, true);
+                            tuilePlacee = true;
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Ligne invalide. Essayez encore.");
+                        }
+                    } else if (choix.equals("colonne")) {
+                        System.out.println("Choisissez une colonne (entre 0 et " + (plateau.getGrille()[0].length - 1) + ") :");
+                        int colonne = scanner.nextInt();
+                        scanner.nextLine(); // Consommer la ligne restante
+
+                        try {
+                            plateau.deplacerTuileSupplementaire(colonne, false);
+                            tuilePlacee = true;
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Colonne invalide. Essayez encore.");
+                        }
+                    } else {
+                        System.out.println("Choix invalide. Entrez 'ligne' ou 'colonne'.");
+                    }
+                }
+
+                // Affichage du plateau après avoir déplacé la tuile supplémentaire
+                afficherPlateau(plateau, joueurs);
+
                 boolean finTour = false;
+                // Tour du joueur
                 while (!finTour) {
                     System.out.println("Entrez votre déplacement (haut, bas, gauche, droite) ou 'fin' pour terminer votre tour :");
                     String action = scanner.nextLine().toLowerCase();
@@ -78,7 +121,7 @@ public class Main {
                         }
 
                         System.out.println("Déplacement effectué vers (" + nouvelleX + ", " + nouvelleY + ")");
-                        afficherPlateau(plateau, joueurs);
+                        afficherPlateau(plateau, joueurs); // Affichage après le déplacement
                     } else {
                         System.out.println("Déplacement invalide ! Essayez encore.");
                     }
@@ -104,6 +147,7 @@ public class Main {
     private static void afficherPlateau(Plateau plateau, Joueur[] joueurs) {
         Tuile[][] grille = plateau.getGrille();
 
+        // Affichage de la grille
         for (int i = 0; i < grille.length; i++) {
             for (int j = 0; j < grille[i].length; j++) {
                 boolean joueurSurCase = false;
@@ -126,8 +170,9 @@ public class Main {
 
     private static List<String> genererTresors(int nombre) {
         List<String> tresors = new ArrayList<>();
+        String[] nom ={"chat","diamant","stylo","simon","souris","chips","chocolat","element","","","",""};
         for (int i = 1; i <= nombre; i++) {
-            tresors.add("Trésor " + i);
+            tresors.add(nom[i-1]);
         }
         return tresors;
     }
