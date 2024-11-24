@@ -8,7 +8,7 @@ public class Tuile {
     private boolean[] traversables; // Indique si chaque côté est traversable (haut, droite, bas, gauche)
     private String tresor; // Le trésor sur cette tuile (null si aucun)
 
-    public Tuile(String type, int orientation) {
+    public Tuile(String type, int orientation ) {
         this.type = type;
         this.orientation = orientation;
         this.traversables = new boolean[4];

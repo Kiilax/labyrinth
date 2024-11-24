@@ -92,10 +92,14 @@ public class Plateau extends Observable {
 
     public void deplacerTuileSupplementaire(int index, boolean estLigne) {
         if (estLigne) {
-            // Déplacement sur une ligne
+            if (index % 2 == 0 || estCaseDepartJoueur(index, true)) {
+                throw new IllegalArgumentException("Impossible de déplacer cette ligne !");
+            }
             pousserTuileSurLigne(index);
         } else {
-            // Déplacement sur une colonne
+            if (index % 2 == 0 || estCaseDepartJoueur(index, false)) {
+                throw new IllegalArgumentException("Impossible de déplacer cette colonne !");
+            }
             pousserTuileSurColonne(index);
         }
         notifyObservers();
@@ -153,32 +157,46 @@ public class Plateau extends Observable {
         if (ligne < 0 || ligne >= grille.length) {
             throw new IllegalArgumentException("Ligne invalide.");
         }
-
+    
         Tuile ancienneTuileSupplementaire = tuileSupplementaire;
         tuileSupplementaire = grille[ligne][grille[0].length - 1]; // Dernière tuile devient la tuile supplémentaire
-
+    
         // Décalage vers la droite
         for (int col = grille[0].length - 1; col > 0; col--) {
             grille[ligne][col] = grille[ligne][col - 1];
         }
-
+    
         grille[ligne][0] = ancienneTuileSupplementaire; // Insérer la tuile supplémentaire au début
     }
-
+    
     private void pousserTuileSurColonne(int colonne) {
         if (colonne < 0 || colonne >= grille[0].length) {
             throw new IllegalArgumentException("Colonne invalide.");
         }
-
+    
         Tuile ancienneTuileSupplementaire = tuileSupplementaire;
         tuileSupplementaire = grille[grille.length - 1][colonne]; // Dernière tuile devient la tuile supplémentaire
-
+    
         // Décalage vers le bas
         for (int row = grille.length - 1; row > 0; row--) {
             grille[row][colonne] = grille[row - 1][colonne];
         }
-
+    
         grille[0][colonne] = ancienneTuileSupplementaire; // Insérer la tuile supplémentaire au début
+    }
+
+    private boolean estCaseDepartJoueur(int index, boolean estLigne) {
+        // Positions de départ des joueurs (indices fixes dans la grille)
+        int[][] positionsDepart = {{0, 0}, {0, grille[0].length - 1}, {grille.length - 1, 0}, {grille.length - 1, grille[0].length - 1}};
+    
+        for (int[] position : positionsDepart) {
+            if (estLigne && position[0] == index) {
+                return true; // Ligne bloquée
+            } else if (!estLigne && position[1] == index) {
+                return true; // Colonne bloquée
+            }
+        }
+        return false;
     }
 
     public void placerTresors(List<String> tresors) {
@@ -197,6 +215,7 @@ public class Plateau extends Observable {
         }
     }
 
+    
     // Méthode pour récupérer un trésor
     public String recupererTresor(int x, int y) {
         Tuile tuile = grille[x][y];
