@@ -170,7 +170,7 @@ public class Main {
 
     private static List<String> genererTresors(int nombre) {
         List<String> tresors = new ArrayList<>();
-        String[] nom ={"chat","diamant","stylo","simon","souris","chips","chocolat","element","","","",""};
+        String[] nom ={"chat","diamant","stylo","simon","souris","chips","chocolat","element","clavier","telephone","carte","clé"};
         for (int i = 1; i <= nombre; i++) {
             tresors.add(nom[i-1]);
         }
