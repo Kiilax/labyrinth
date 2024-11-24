@@ -1,7 +1,7 @@
 package modele;
 
 
-
+    
 public class Tuile {
     private String type; // Type de tuile : "T", "angle", "droite"
     private int orientation; // Orientation  (0-3, pour 0°, 90°, 180°, 270°)
