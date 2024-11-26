@@ -4,17 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-
 public class Main {
     public static void main(String[] args) {
         // Initialisation du plateau et des joueurs
         Plateau plateau = new Plateau();
 
         Joueur[] joueurs = {
-            new Joueur("Joueur 1", 0, 0),
-            new Joueur("Joueur 2", 6, 0),
-            new Joueur("Joueur 3", 0, 6),
-            new Joueur("Joueur 4", 6, 6)
+                new Joueur("Joueur 1", 0, 0),
+                new Joueur("Joueur 2", 6, 0),
+                new Joueur("Joueur 3", 0, 6),
+                new Joueur("Joueur 4", 6, 6)
         };
 
         // Assignation des trésors aux joueurs
@@ -46,9 +45,10 @@ public class Main {
                 while (!tuilePlacee) {
                     System.out.println("Voulez-vous insérer la tuile sur une ligne ou une colonne ? (ligne/colonne) :");
                     String choix = scanner.nextLine().toLowerCase();
-                    
+
                     if (choix.equals("ligne")) {
-                        System.out.println("Choisissez une ligne (entre 0 et " + (plateau.getGrille().length - 1) + ") :");
+                        System.out.println(
+                                "Choisissez une ligne (entre 0 et " + (plateau.getGrille().length - 1) + ") :");
                         int ligne = scanner.nextInt();
                         scanner.nextLine(); // Consommer la ligne restante
 
@@ -59,7 +59,8 @@ public class Main {
                             System.out.println("Ligne invalide. Essayez encore.");
                         }
                     } else if (choix.equals("colonne")) {
-                        System.out.println("Choisissez une colonne (entre 0 et " + (plateau.getGrille()[0].length - 1) + ") :");
+                        System.out.println(
+                                "Choisissez une colonne (entre 0 et " + (plateau.getGrille()[0].length - 1) + ") :");
                         int colonne = scanner.nextInt();
                         scanner.nextLine(); // Consommer la ligne restante
 
@@ -80,7 +81,8 @@ public class Main {
                 boolean finTour = false;
                 // Tour du joueur
                 while (!finTour) {
-                    System.out.println("Entrez votre déplacement (haut, bas, gauche, droite) ou 'fin' pour terminer votre tour :");
+                    System.out.println(
+                            "Entrez votre déplacement (haut, bas, gauche, droite) ou 'fin' pour terminer votre tour :");
                     String action = scanner.nextLine().toLowerCase();
 
                     if (action.equals("fin")) {
@@ -170,9 +172,10 @@ public class Main {
 
     private static List<String> genererTresors(int nombre) {
         List<String> tresors = new ArrayList<>();
-        String[] nom ={"chat","diamant","stylo","simon","souris","chips","chocolat","element","clavier","telephone","carte","clé"};
+        String[] nom = { "chat", "diamant", "stylo", "simon", "souris", "chips", "chocolat", "element", "clavier",
+                "telephone", "carte", "clé" };
         for (int i = 1; i <= nombre; i++) {
-            tresors.add(nom[i-1]);
+            tresors.add(nom[i - 1]);
         }
         return tresors;
     }

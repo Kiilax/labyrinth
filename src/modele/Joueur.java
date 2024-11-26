@@ -41,11 +41,11 @@ public class Joueur extends Observable {
         notifyObservers();
     }
 
-     public void assignerTresors(List<String> tresors) {
+    public void assignerTresors(List<String> tresors) { // A METTRE DANS LE CONSTRUCTEUR
         this.tresors.addAll(tresors);
     }
 
-    public List<String> getTresors() {
+    public List<String> getTresors() { // POURQUOI RETOURNER TOUTE LA LISTE ?
         return tresors;
     }
 
