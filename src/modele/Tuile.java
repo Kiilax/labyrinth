@@ -21,38 +21,52 @@ public class Tuile {
         // Définir les traversabilités selon le type et l'orientation
         switch (type) {
             case "T" -> {
-                if (orientation == 0) {
+            switch (orientation) {
+                case 0:
                     traversables[0] = true; // Haut
                     traversables[1] = true; // Droite
                     traversables[2] = true; // Bas
-                } else if (orientation == 1) {
+                    break;
+                case 1:
                     traversables[1] = true; // Droite
                     traversables[2] = true; // Bas
                     traversables[3] = true; // Gauche
-                } else if (orientation == 2) {
+                    break;
+                case 2:
                     traversables[2] = true; // Bas
                     traversables[3] = true; // Gauche
                     traversables[0] = true; // Haut
-                } else if (orientation == 3) {
+                    break;
+                case 3:
                     traversables[3] = true; // Gauche
                     traversables[0] = true; // Haut
                     traversables[1] = true; // Droite
-                }
+                    break;
+                default:
+                    break;
+            }
             }
             case "angle" -> {
-                if (orientation == 0) {
+            switch (orientation) {
+                case 0:
                     traversables[0] = true; // Haut
                     traversables[1] = true; // Droite
-                } else if (orientation == 1) {
+                    break;
+                case 1:
                     traversables[1] = true; // Droite
                     traversables[2] = true; // Bas
-                } else if (orientation == 2) {
+                    break;
+                case 2:
                     traversables[2] = true; // Bas
                     traversables[3] = true; // Gauche
-                } else if (orientation == 3) {
+                    break;
+                case 3:
                     traversables[3] = true; // Gauche
                     traversables[0] = true; // Haut
-                }
+                    break;
+                default:
+                    break;
+            }
             }
             case "droite" -> {
                 if (orientation % 2 == 0) { // Ligne verticale
@@ -72,14 +86,17 @@ public class Tuile {
         }
     }
     
+    //Nous informe de la présence d'un trésor 
     public String getTresor() {
         return tresor;
     }
 
+    // place un trésor 
     public void setTresor(String tresor) {
         this.tresor = tresor;
     }
 
+    // nous indique si le coté est tra
     public boolean isTraversable(int cote) {
         return traversables[cote];
     }
