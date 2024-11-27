@@ -48,18 +48,26 @@ package model {
         + <<create>> Tuile(tresor: Tresor)
         + getTresor(): Tresor
         + tourner():
+        {abstract}setDirections():
+        {abstract}getDirections(): Direction[]
     }
     class TuileL extends Tuile {
         - directions: Direction[2]
         + <<create>> TuileL(tresor: Tresor)
+        - setDirections():
+        + getDirections(): Direction[]
     }
     class TuileT extends Tuile {
         - directions: Direction[3]
         + <<create>> TuileT(tresor: Tresor)
+        - setDirections():
+        + getDirections(): Direction[]
     }
     class TuileI extends Tuile {
         - directions: Direction[2]
         + <<create>> TuileI(tresor: Tresor)
+        - setDirections():
+        + getDirections(): Direction[]
     }
     enum Direction {
         HAUT, BAS, GAUCHE, DROITE
