@@ -1,0 +1,92 @@
+@startuml umlSimon
+skinparam linetype ortho
+
+package controller {
+    class PlateauController {
+        + <<create>> PlateauController()
+        + pousserTuiles(index: Integer, direction: Direction):
+    }
+}
+package model {
+    class Jeu {
+        - plateau: Plateau
+        - joueurs: Joueur[]
+        - tuileBonus: Tuile
+        + <<create>> Jeu()
+        + ajouterJoueur(joueur: Joueur):
+        + deplacerJoueur(joueur: Joueur, direction: Direction):
+        + getJoueurActuel(): Joueur
+        + joueurSuivant():
+    }
+
+    class Joueur {
+        - nom: String
+        - position: Position
+        - tresors: Stack<Tresor>
+        +<<create>> Joueur(id: Integer, nom: String, tresors: Stack<Tresor>)
+        + ramasserTresor(tresor: Tresor):
+        + getNom(): String
+        + getPosition(): Position
+        + getTresorActuel(): Tresor
+    }
+    class Plateau {
+        - tuiles: Tuile[7][7]
+        - positionJoueurs: Integer[4][2]
+        + <<create>> Plateau(tresors: ArrayList<Tresor>)
+        - genererTuiles():
+        + deplacerJoueur(id: Integer, direction: Direction):
+        + pousserLigne(index: Integer, direction: Direction):
+        + pousserColonne(index: Integer, direction: Direction):
+        + TresorExiste(x: Integer, y: Integer): Tresor
+    }
+    class Tresor {
+        - nom: String
+        - img: Image
+        + <<create>> Tresor(nom: String, valeur: Integer)
+        + getNom(): String
+    }
+    abstract class Tuile {
+        # tresor: Tresor
+        + <<create>> Tuile(tresor: Tresor)
+        + getTresor(): Tresor
+        + tourner():
+    }
+    class TuileL extends Tuile {
+        - directions: Direction[2]
+        + <<create>> TuileL(tresor: Tresor)
+    }
+    class TuileT extends Tuile {
+        - directions: Direction[3]
+        + <<create>> TuileT(tresor: Tresor)
+    }
+    class TuileI extends Tuile {
+        - directions: Direction[2]
+        + <<create>> TuileI(tresor: Tresor)
+    }
+    enum Direction {
+        HAUT, BAS, GAUCHE, DROITE
+    }
+    class Position {
+        - x: Integer
+        - y: Integer
+        + <<create>> Position(x: Integer, y: Integer)
+        + getX(): Integer
+        + getY(): Integer
+    }
+
+    Joueur o-->"6\n-tresors" Tresor
+    Joueur o-->"1\n-position" Position
+    
+    Plateau -[dashed]> Direction
+    Plateau o-->"49\n-tuiles" Tuile
+
+    Tuile *-->"0-1\n #tresor" Tresor
+    TuileL o-->"2\n-directions"Direction
+    TuileT o-->"3\n-directions"Direction
+    TuileI o-->"2\n-directions"Direction
+    Jeu *-->"1\n-plateau" Plateau
+    Jeu *-->"2-4\n-joueurs" Joueur
+    Jeu o-->"1\n-tuileBonus" Tuile
+}
+PlateauController -[dashed]> Plateau : <<utilise>>
+@enduml
