@@ -31,7 +31,6 @@ package model {
     }
     class Plateau {
         - tuiles: Tuile[7][7]
-        - positionJoueurs: Integer[4][2]
         + <<create>> Plateau(tresors: ArrayList<Tresor>)
         - genererTuiles():
         + deplacerJoueur(id: Integer, direction: Direction):
