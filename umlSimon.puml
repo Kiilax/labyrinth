@@ -40,7 +40,6 @@ package model {
     }
     class Tresor {
         - nom: String
-        - img: Image
         + <<create>> Tresor(nom: String, valeur: Integer)
         + getNom(): String
     }
