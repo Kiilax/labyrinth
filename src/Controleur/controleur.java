@@ -1,9 +1,7 @@
 package Controleur;
+import java.util.Scanner;
 import modele.*;
 import vue.*;
-import java.util.ArrayList;
-
-import java.util.Scanner;
 
 public class controleur {
 

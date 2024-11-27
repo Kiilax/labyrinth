@@ -1,8 +1,5 @@
 package modele;
 
-import java.util.List;
-import java.util.Random;
-
 public class Plateau extends Observable {
     private Tuile[][] grille;
     private Tuile tuileSupplementaire;
@@ -198,33 +195,6 @@ public class Plateau extends Observable {
             }
         }
         return false;
-    }
-
-    public void placerTresors(List<String> tresors) {
-        Random rand = new Random();
-        for (String tresor : tresors) {
-            int x = 0, y = 0;
-    
-            // Recherche d'une case vide pour placer le trésor
-            while (grille[x][y].getTresor() != null) {
-                x = rand.nextInt(grille.length);
-                y = rand.nextInt(grille[0].length);
-            }
-    
-            // Placement du trésor sur une case vide
-            grille[x][y].setTresor(tresor);
-        }
-    }
-
-    
-    // Méthode pour récupérer un trésor
-    public String recupererTresor(int x, int y) {
-        Tuile tuile = grille[x][y];
-        String tresor = tuile.getTresor();
-        if (tresor != null) {
-            tuile.setTresor(null); // Retirer le trésor
-        }
-        return tresor;
     }
     
 

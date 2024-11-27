@@ -2,11 +2,11 @@ package modele;
 
 
     
-public class Tuile {
+abstract class Tuile {
     private String type; // Type de tuile : "T", "angle", "droite"
     private int orientation; // Orientation  (0-3, pour 0°, 90°, 180°, 270°)
     private boolean[] traversables; // Indique si chaque côté est traversable (haut, droite, bas, gauche)
-    private String tresor; // Le trésor sur cette tuile (null si aucun)
+    private Tresor tresor; // Le trésor sur cette tuile (null si aucun)
 
     public Tuile(String type, int orientation ) {
         this.type = type;
@@ -87,12 +87,17 @@ public class Tuile {
     }
     
     //Nous informe de la présence d'un trésor 
-    public String getTresor() {
-        return tresor;
+    public boolean  getTresor() {
+        if (this.tresor == null){
+            return false ;
+        }
+        else {
+            return true;
+        }
     }
 
     // place un trésor 
-    public void setTresor(String tresor) {
+    public void setTresor(Tresor tresor) {
         this.tresor = tresor;
     }
 

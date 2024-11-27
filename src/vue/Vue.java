@@ -4,7 +4,7 @@ import modele.*;
 public class Vue {
 
     public Vue() {
-        // Le constructeur peut être utilisé pour initialiser l'affichage du jeu.
+        
     }
 
     public void afficherPlateau(Tuile[][] grille, Joueur[] joueurs) {
@@ -33,6 +33,7 @@ public class Vue {
         }
     }
 
+    // afficehr les information du joueur 
     public void afficherInfosJoueur(Joueur joueur) {
         System.out.println("\n" + joueur.getNom() + ", c'est à votre tour !");
         System.out.println("Position actuelle : (" + joueur.getX() + ", " + joueur.getY() + ")");
