@@ -102,47 +102,49 @@ public class Plateau extends Observable {
     }
 
 
-    public boolean deplacementValide(int xActuel, int yActuel, int xNouvel, int yNouvel) {
+    public boolean deplacementValide(Position actuelle , Position nouvelle)  {
         // Vérification des limites du plateau
-        if (xNouvel < 0 || xNouvel >= grille.length || yNouvel < 0 || yNouvel >= grille[0].length) {
+        if (nouvelle.getX() < 0 || nouvelle.getX() >= grille.length || nouvelle.getY() < 0 || nouvelle.getY() >= grille[0].length) {
             System.out.println("Déplacement invalide : hors limites.");
             return false;
         }
     
         // Vérification si la case cible est adjacente à la case actuelle
-        if (Math.abs(xActuel - xNouvel) + Math.abs(yActuel - yNouvel) != 1) {
+        if (Math.abs(actuelle.getX() - nouvelle.getX()) + Math.abs(actuelle.getY() - nouvelle.getY()) != 1) {
             System.out.println("Déplacement invalide : case non adjacente.");
             return false;
         }
     
         // Récupération des tuiles actuelle et cible
-        Tuile tuileActuelle = grille[xActuel][yActuel];
-        Tuile tuileNouvelle = grille[xNouvel][yNouvel];
+        Tuile tuileActuelle = grille[actuelle.getX()][actuelle.getY()];
+        Tuile tuileNouvelle = grille[nouvelle.getX()][nouvelle.getY()];
     
-        // Détermination des côtés à vérifier (haut, droite, bas, gauche)
-        int coteActuel, coteNouvel;
-        if (xNouvel == xActuel - 1 && yNouvel == yActuel) { // Haut
-            coteActuel = 0;
-            coteNouvel = 2;
-        } else if (xNouvel == xActuel + 1 && yNouvel == yActuel) { // Bas
-            coteActuel = 2;
-            coteNouvel = 0;
-        } else if (yNouvel == yActuel - 1) { // Gauche
-            coteActuel = 3;
-            coteNouvel = 1;
-        } else { // Droite
-            coteActuel = 1;
-            coteNouvel = 3;
+        // Détermination des directions à vérifier (haut, droite, bas, gauche)
+        Direction directionActuelle = null;
+        Direction directionNouvelle = null;
+
+        if (nouvelle.getX() == actuelle.getX() - 1 && nouvelle.getY() == actuelle.getY()) { // Haut
+            directionActuelle = Direction.Haut;
+            directionNouvelle = Direction.Bas;
+        } else if (nouvelle.getX() == actuelle.getX() + 1 && nouvelle.getY() == actuelle.getY()) { // Bas
+            directionActuelle = Direction.Bas;
+            directionNouvelle = Direction.Haut;
+        } else if (nouvelle.getY() == actuelle.getY() - 1) { // Gauche
+            directionActuelle = Direction.Gauche;
+            directionNouvelle = Direction.Droite;
+        } else if (nouvelle.getY() == actuelle.getY() + 1) { // Droite
+            directionActuelle = Direction.Droite;
+            directionNouvelle = Direction.Gauche;
         }
     
         // Vérification de la traversabilité sur les deux côtés
-        boolean actuelTraversable = tuileActuelle.isTraversable(coteActuel);
-        boolean nouvelleTraversable = tuileNouvelle.isTraversable(coteNouvel);
+        boolean actuelTraversable = tuileActuelle.isTraversable(directionActuelle);
+        boolean nouvelleTraversable = tuileNouvelle.isTraversable(directionNouvelle);
     
         if (!actuelTraversable || !nouvelleTraversable) {
             System.out.println("Déplacement bloqué :");
-            System.out.println(" - Tuile actuelle (" + xActuel + "," + yActuel + ") traversable côté " + coteActuel + " ? " + actuelTraversable);
-            System.out.println(" - Tuile nouvelle (" + xNouvel + "," + yNouvel + ") traversable côté " + coteNouvel + " ? " + nouvelleTraversable);
+            System.out.println(" - Tuile actuelle (" + actuelle.getX() + "," + actuelle.getY() + ") traversable côté " + directionActuelle + " ? " + actuelTraversable);
+            System.out.println(" - Tuile nouvelle (" + nouvelle.getX() + "," + nouvelle.getY() + ") traversable côté " + directionNouvelle + " ? " + nouvelleTraversable);
             return false;
         }
     
