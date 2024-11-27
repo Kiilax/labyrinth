@@ -6,6 +6,7 @@ import java.util.Random;
 public class Plateau extends Observable {
     private Tuile[][] grille;
     private Tuile tuileSupplementaire;
+    
 
     public Plateau() {
         this.grille = new Tuile[7][7];

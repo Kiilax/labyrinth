@@ -3,12 +3,14 @@ package modele;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Joueur extends Observable {
+
+public class Joueur {
     private String nom;
     private int x;
     private int y;
     private int TresorTrouves;
     private List<String> tresors;
+
 
     public Joueur(String nom, int x, int y) {
         this.nom = nom;
@@ -38,7 +40,7 @@ public class Joueur extends Observable {
 
     public void incrementerObjectifs() {
         TresorTrouves++;
-        notifyObservers();
+        
     }
 
     public void assignerTresors(List<String> tresors) { // A METTRE DANS LE CONSTRUCTEUR
