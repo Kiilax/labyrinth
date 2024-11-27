@@ -1,81 +1,79 @@
 package modele;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Random;
 
 public class Plateau extends Observable {
     private Tuile[][] grille;
     private Tuile tuileSupplementaire;
+    private List<Tresor> listeTresors;
     
 
-    public Plateau() {
+    public Plateau(List<Tresor> tresor ) {
         this.grille = new Tuile[7][7];
+        this.listeTresors = tresor;
         genererPlateauInitial();
     }
 
     private void genererPlateauInitial() {
-        // Ligne 0
-        grille[0][0] = new Tuile("T", 0); // Croisement pour J1
-        grille[0][1] = new Tuile("droite", 1); // Ligne connectée horizontalement
-        grille[0][2] = new Tuile("T", 1); // Croisement vers la droite
-        grille[0][3] = new Tuile("droite", 1);
-        grille[0][4] = new Tuile("T", 1);
-        grille[0][5] = new Tuile("droite", 1);
-        grille[0][6] = new Tuile("T", 1); // Croisement pour J3
+        // Créer une liste de positions disponibles sur le plateau
+        List<int[]> positionsDisponibles = new ArrayList<>();
 
-        // Ligne 1
-        grille[1][0] = new Tuile("droite", 0); // Ligne connectée verticalement
-        grille[1][1] = new Tuile("angle", 1); // Angle en haut à droite
-        grille[1][2] = new Tuile("droite", 1);
-        grille[1][3] = new Tuile("droite", 1);
-        grille[1][4] = new Tuile("angle", 3); // Angle en bas à gauche
-        grille[1][5] = new Tuile("droite", 1);
-        grille[1][6] = new Tuile("droite", 0);
+        // Remplir les positions disponibles avec toutes les coordonnées du plateau
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                positionsDisponibles.add(new int[]{i, j});
+            }
+        }
 
-        // Ligne 2
-        grille[2][0] = new Tuile("T", 2);
-        grille[2][1] = new Tuile("droite", 0);
-        grille[2][2] = new Tuile("T", 0);
-        grille[2][3] = new Tuile("droite", 1);
-        grille[2][4] = new Tuile("T", 0);
-        grille[2][5] = new Tuile("droite", 0);
-        grille[2][6] = new Tuile("T", 2);
+        // Mélanger aléatoirement les positions disponibles
+        Collections.shuffle(positionsDisponibles);
 
-        // Ligne 3
-        grille[3][0] = new Tuile("droite", 0);
-        grille[3][1] = new Tuile("droite", 1);
-        grille[3][2] = new Tuile("droite", 1);
-        grille[3][3] = new Tuile("droite", 1);
-        grille[3][4] = new Tuile("droite", 1);
-        grille[3][5] = new Tuile("droite", 1);
-        grille[3][6] = new Tuile("droite", 0);
+        // Iterator sur les trésors
+        Iterator<Tresor> tresorIterator = listeTresors.iterator();
 
-        // Ligne 4
-        grille[4][0] = new Tuile("T", 2);
-        grille[4][1] = new Tuile("droite", 0);
-        grille[4][2] = new Tuile("T", 0);
-        grille[4][3] = new Tuile("droite", 1);
-        grille[4][4] = new Tuile("T", 0);
-        grille[4][5] = new Tuile("droite", 0);
-        grille[4][6] = new Tuile("T", 2);
+        // Génération du plateau
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                String type;
 
-        // Ligne 5
-        grille[5][0] = new Tuile("droite", 0);
-        grille[5][1] = new Tuile("angle", 2); // Angle en bas à gauche
-        grille[5][2] = new Tuile("droite", 1);
-        grille[5][3] = new Tuile("droite", 1);
-        grille[5][4] = new Tuile("angle", 0); // Angle en haut à droite
-        grille[5][5] = new Tuile("droite", 1);
-        grille[5][6] = new Tuile("droite", 0);
+                // Déterminer le type de tuile en fonction de la position
+                if ((i == 0 && j == 0) || (i == 0 && j == 6) || (i == 6 && j == 0) || (i == 6 && j == 6)) {
+                    type = "T"; // Croisements fixes pour coins
+                } else if (i % 2 == 0 && j % 2 == 0) {
+                    type = "T"; // Croisements internes
+                } else if (i % 2 == 0 || j % 2 == 0) {
+                    type = "droite"; // Lignes droites
+                } else {
+                    type = "angle"; // Angles pour autres cas
+                }
 
-        // Ligne 6
-        grille[6][0] = new Tuile("T", 3); // Croisement pour J2
-        grille[6][1] = new Tuile("droite", 1);
-        grille[6][2] = new Tuile("T", 3);
-        grille[6][3] = new Tuile("droite", 1);
-        grille[6][4] = new Tuile("T", 3);
-        grille[6][5] = new Tuile("droite", 1);
-        grille[6][6] = new Tuile("T", 3); // Croisement pour J4
-    
-        tuileSupplementaire = new Tuile("angle", 0);
-        notifyObservers();
+                // Création de la tuile
+                Tuile tuile;
+                if (type.equals("T")) {
+                    tuile = new TuileT(new Random().nextInt(4)); // Orientation aléatoire
+                } else if (type.equals("angle")) {
+                    tuile = new TuileAngle(new Random().nextInt(4)); // Orientation aléatoire
+                } else {
+                    tuile = new TuileDroite(new Random().nextInt(2)); // Orientation aléatoire
+                }
+
+                // Si des trésors sont encore dans la liste, placer le prochain trésor sur la prochaine position disponible
+                if (tresorIterator.hasNext()) {
+                    // Prendre une position aléatoire disponible
+                    int[] position = positionsDisponibles.remove(0); // Supprimer la position utilisée
+
+                    // Placer le trésor sur la tuile correspondante
+                    tuile.setTresor(tresorIterator.next());
+                }
+
+                // Ajouter la tuile au plateau
+                grille[i][j] = tuile;
+            }
+        }
+        this.tuileSupplementaire = new TuileT(new Random().nextInt(4)); 
     }
     
     

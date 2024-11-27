@@ -43,6 +43,7 @@ public class Vue {
     public void afficherTuileSupplementaire(Tuile tuile) {
         System.out.println("Tuile supplémentaire : " + tuile.toString());
     }
+    
 
     public void afficherMessage(String message) {
         System.out.println(message);
