@@ -1,13 +1,13 @@
 package modele;
 
-
+import java.util.ArrayList;
 import java.util.Stack;
 
 public class Joueur {
     private String nom;
     Position position;
     private Stack<Tresor> tresors;
-
+    private ArrayList<Observer> observers = new ArrayList<>();
 
     public Joueur(String nom, int x, int y) {
         this.nom = nom;
@@ -15,16 +15,22 @@ public class Joueur {
         this.tresors = new Stack<>();
     }
 
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+
+    private void notifyObservers() {
+        for (Observer observer : observers) {
+            observer.update();
+        }
+    }
+
     public String getNom() {
         return nom;
     }
 
-    public int getX() {
-        return position.getX();
-    }
-
-    public int getY() {
-        return position.getY();
+    public Position getPosition() {
+        return position;
     }
 
     public void deplacer(int x, int y) {
@@ -33,16 +39,15 @@ public class Joueur {
         notifyObservers();
     }
 
-
-     public void assignerTresors(Stack<Tresor> tresors) {
+    public void assignerTresors(Stack<Tresor> tresors) {
         this.tresors.addAll(tresors);
     }
 
-    public Tresor getTresors() {
+    public Tresor getTresorActuel() {
         return this.tresors.peek();
     }
 
-    public void retirerTresor() {
+    public void tresorSuivant() {
         this.tresors.pop();
     }
 }

@@ -9,14 +9,11 @@ class TuileDroite extends Tuile {
         this.orientation = orientation;
     }
 
-    @Override
     protected void initialiserTraversables() {
         if (orientation % 2 == 0) { // Ligne verticale
-            traversables[0] = Direction.Haut;
-            traversables[2] = Direction.Bas;
+            traversables = new Direction[] { Direction.HAUT, Direction.BAS };
         } else { // Ligne horizontale
-            traversables[1] = Direction.Droite;
-            traversables[3] = Direction.Gauche;
+            traversables = new Direction[] { Direction.GAUCHE, Direction.DROITE };
         }
     }
 }

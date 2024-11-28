@@ -9,29 +9,20 @@ class TuileT extends Tuile {
         this.orientation = orientation;
     }
 
-    @Override
     protected void initialiserTraversables() {
         switch (orientation) {
-            case 0 -> {
-                traversables[0] = Direction.Haut;
-                traversables[1] = Direction.Droite;
-                traversables[2] = Direction.Bas;
-            }
-            case 1 -> {
-                traversables[1] = Direction.Droite;
-                traversables[2] = Direction.Bas;
-                traversables[3] = Direction.Gauche;
-            }
-            case 2 -> {
-                traversables[2] = Direction.Bas;
-                traversables[3] = Direction.Gauche;
-                traversables[0] = Direction.Haut;
-            }
-            case 3 -> {
-                traversables[3] = Direction.Gauche;
-                traversables[0] = Direction.Haut;
-                traversables[1] = Direction.Droite;
-            }
+            case 0:
+                traversables = new Direction[] { Direction.HAUT, Direction.DROITE, Direction.BAS };
+                break;
+            case 1:
+                traversables = new Direction[] { Direction.DROITE, Direction.BAS, Direction.GAUCHE };
+                break;
+            case 2:
+                traversables = new Direction[] { Direction.BAS, Direction.GAUCHE, Direction.HAUT };
+                break;
+            case 3:
+                traversables = new Direction[] { Direction.GAUCHE, Direction.HAUT, Direction.DROITE };
+                break;
         }
     }
 }

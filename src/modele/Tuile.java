@@ -1,7 +1,5 @@
 package modele;
 
-
-    
 public abstract class Tuile {
     private String type; // Type de tuile : "T", "angle", "droite"
     protected Direction[] traversables; // Directions traversables (null si non traversable)
@@ -9,12 +7,12 @@ public abstract class Tuile {
 
     public Tuile(String type) {
         this.type = type;
-        this.traversables = new Direction[4]; // Haut, Droite, Bas, Gauche
         this.tresor = null;
         initialiserTraversables();
     }
+
     // attribue la traversabilité
-    protected abstract void initialiserTraversables(); 
+    protected abstract void initialiserTraversables();
 
     // Indique si un trésor est présent
     public boolean hasTresor() {
@@ -55,5 +53,3 @@ public abstract class Tuile {
         return type + traversabilites + " " + affichageTresor;
     }
 }
-
-
