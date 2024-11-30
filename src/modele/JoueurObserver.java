@@ -1,6 +1,5 @@
 package modele;
 
-
-public interface Observer {
+public interface JoueurObserver {
     void update();
 }
