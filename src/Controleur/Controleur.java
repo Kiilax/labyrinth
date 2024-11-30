@@ -4,14 +4,14 @@ import java.util.Scanner;
 import modele.*;
 import view.*;
 
-public class controleur {
+public class Controleur {
 
     private Plateau plateau;
     private Joueur[] joueurs;
     private Affichage vue;
     private Scanner scanner;
 
-    public controleur(Plateau plateau, Joueur[] joueurs, Affichage vue) {
+    public Controleur(Plateau plateau, Joueur[] joueurs, Affichage vue) {
         this.plateau = plateau;
         this.joueurs = joueurs;
         this.vue = vue;
