@@ -2,75 +2,82 @@ package modele;
 
 import java.util.*;
 
-public class Plateau extends Observable {
+public class Plateau {
     private Tuile[][] grille;
     private Tuile tuileSupplementaire;
-    private List<Tresor> listeTresors;
+    private ArrayList<PlateauObserver> observers = new ArrayList<>();
 
-    public Plateau(List<Tresor> tresor) {
+    public Plateau(List<Tresor> tresor, PlateauObserver observer) {
+        addObserver(observer);
         this.grille = new Tuile[7][7];
-        this.listeTresors = tresor;
-        genererPlateauInitial();
+        genererPlateauInitial(tresor);
     }
 
-    private void genererPlateauInitial() {
+    public void addObserver(PlateauObserver observer) {
+        observers.add(observer);
+    }
+
+    private void notifyPlateau() {
+        for (PlateauObserver observer : observers) {
+            observer.updatePlateau(grille, tuileSupplementaire);
+        }
+    }
+
+    private void genererPlateauInitial(List<Tresor> listeTresors) {
         // Créer une liste de positions disponibles sur le plateau
         List<int[]> positionsDisponibles = new ArrayList<>();
-
-        // Remplir les positions disponibles avec toutes les coordonnées du plateau
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 positionsDisponibles.add(new int[] { i, j });
             }
         }
 
-        // Mélanger aléatoirement les positions disponibles
+        // Mélanger les positions disponibles
         Collections.shuffle(positionsDisponibles);
 
-        // Iterator sur les trésors
-        Iterator<Tresor> tresorIterator = listeTresors.iterator();
+        // Mélanger la liste des trésors pour une attribution aléatoire
+        List<Tresor> tresorsMelanges = new ArrayList<>(listeTresors);
+        Collections.shuffle(tresorsMelanges);
+        Iterator<Tresor> tresorIterator = tresorsMelanges.iterator();
 
-        // Génération du plateau
+        // Initialiser le plateau avec les tuiles et attribuer les trésors
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 String type;
-
-                // Déterminer le type de tuile en fonction de la position
                 if ((i == 0 && j == 0) || (i == 0 && j == 6) || (i == 6 && j == 0) || (i == 6 && j == 6)) {
-                    type = "T"; // Croisements fixes pour coins
+                    type = "T"; // Coins fixes
                 } else if (i % 2 == 0 && j % 2 == 0) {
                     type = "T"; // Croisements internes
                 } else if (i % 2 == 0 || j % 2 == 0) {
                     type = "droite"; // Lignes droites
                 } else {
-                    type = "angle"; // Angles pour autres cas
+                    type = "angle"; // Angles
                 }
 
-                // Création de la tuile
+                // Déterminer le trésor (s'il en reste)
+                Tresor tresor = null;
+                if (tresorIterator.hasNext()) {
+                    tresor = tresorIterator.next();
+                }
+
+                // Créer la tuile avec ou sans trésor
                 Tuile tuile;
                 if (type.equals("T")) {
-                    tuile = new TuileT(new Random().nextInt(4)); // Orientation aléatoire
+                    tuile = new TuileT(tresor, new Random().nextInt(4)); // Orientation aléatoire
                 } else if (type.equals("angle")) {
-                    tuile = new TuileAngle(new Random().nextInt(4)); // Orientation aléatoire
+                    tuile = new TuileAngle(tresor, new Random().nextInt(4)); // Orientation aléatoire
                 } else {
-                    tuile = new TuileDroite(new Random().nextInt(2)); // Orientation aléatoire
-                }
-
-                // Si des trésors sont encore dans la liste, placer le prochain trésor sur la
-                // prochaine position disponible
-                if (tresorIterator.hasNext()) {
-                    // Prendre une position aléatoire disponible
-                    int[] position = positionsDisponibles.remove(0); // Supprimer la position utilisée
-
-                    // Placer le trésor sur la tuile correspondante
-                    tuile.setTresor(tresorIterator.next());
+                    tuile = new TuileDroite(tresor, new Random().nextInt(2)); // Orientation aléatoire
                 }
 
                 // Ajouter la tuile au plateau
                 grille[i][j] = tuile;
             }
         }
-        this.tuileSupplementaire = new TuileT(new Random().nextInt(4));
+
+        // Créer la tuile supplémentaire sans trésor
+        this.tuileSupplementaire = new TuileT(null, new Random().nextInt(4));
+        notifyPlateau();
     }
 
     public Tuile getTuileSupplementaire() {
@@ -89,7 +96,6 @@ public class Plateau extends Observable {
             }
             pousserTuileSurColonne(index);
         }
-        notifyObservers();
     }
 
     public boolean deplacementValide(Position actuelle, Position nouvelle) {

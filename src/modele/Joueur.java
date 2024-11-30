@@ -7,20 +7,20 @@ public class Joueur {
     private String nom;
     Position position;
     private Stack<Tresor> tresors;
-    private ArrayList<Observer> observers = new ArrayList<>();
+    private ArrayList<JoueurObserver> observers = new ArrayList<>();
 
-    public Joueur(String nom, int x, int y) {
+    public Joueur(String nom, Stack<Tresor> tresors, Position position) {
         this.nom = nom;
-        position = new Position(x, y);
-        this.tresors = new Stack<>();
+        this.position = position;
+        this.tresors = tresors;
     }
 
-    public void addObserver(Observer observer) {
+    public void addObserver(JoueurObserver observer) {
         observers.add(observer);
     }
 
     private void notifyObservers() {
-        for (Observer observer : observers) {
+        for (JoueurObserver observer : observers) {
             observer.update();
         }
     }
@@ -39,15 +39,11 @@ public class Joueur {
         notifyObservers();
     }
 
-    public void assignerTresors(Stack<Tresor> tresors) {
-        this.tresors.addAll(tresors);
-    }
-
     public Tresor getTresorActuel() {
         return this.tresors.peek();
     }
 
-    public void tresorSuivant() {
+    public void ramasserTresor() {
         this.tresors.pop();
     }
 }
