@@ -7,17 +7,17 @@ public class Plateau {
     private Tuile tuileSupplementaire;
     private ArrayList<PlateauObserver> observers = new ArrayList<>();
 
-    public Plateau(List<Tresor> tresor, PlateauObserver observer) {
-        addObserver(observer);
+    public Plateau(List<Tresor> tresor) {
         this.grille = new Tuile[7][7];
         genererPlateauInitial(tresor);
     }
 
     public void addObserver(PlateauObserver observer) {
         observers.add(observer);
+        notifyPlateauInit();
     }
 
-    private void notifyPlateau() {
+    private void notifyPlateauInit() {
         for (PlateauObserver observer : observers) {
             observer.updatePlateau(grille, tuileSupplementaire);
         }
@@ -39,7 +39,7 @@ public class Plateau {
         List<Tresor> tresorsMelanges = new ArrayList<>(listeTresors);
         Collections.shuffle(tresorsMelanges);
         Iterator<Tresor> tresorIterator = tresorsMelanges.iterator();
-
+        TuileFactory factory = new TuileFactory();
         // Initialiser le plateau avec les tuiles et attribuer les trésors
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
@@ -63,11 +63,11 @@ public class Plateau {
                 // Créer la tuile avec ou sans trésor
                 Tuile tuile;
                 if (type.equals("T")) {
-                    tuile = new TuileT(tresor, new Random().nextInt(4)); // Orientation aléatoire
+                    tuile = factory.buildTuileT(tresor, new Random().nextInt(4)); // Orientation aléatoire
                 } else if (type.equals("angle")) {
-                    tuile = new TuileAngle(tresor, new Random().nextInt(4)); // Orientation aléatoire
+                    tuile = factory.buildTuileAngle(tresor, new Random().nextInt(4)); // Orientation aléatoire
                 } else {
-                    tuile = new TuileDroite(tresor, new Random().nextInt(2)); // Orientation aléatoire
+                    tuile = factory.buildTuileDroite(tresor, new Random().nextInt(2)); // Orientation aléatoire
                 }
 
                 // Ajouter la tuile au plateau
@@ -76,8 +76,7 @@ public class Plateau {
         }
 
         // Créer la tuile supplémentaire sans trésor
-        this.tuileSupplementaire = new TuileT(null, new Random().nextInt(4));
-        notifyPlateau();
+        this.tuileSupplementaire = factory.buildTuileT(null, new Random().nextInt(4));
     }
 
     public Tuile getTuileSupplementaire() {
