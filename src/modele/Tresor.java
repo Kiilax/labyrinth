@@ -1,20 +1,7 @@
 package modele;
 
-
-public class Tresor {
-    private String nom;
-
-    public Tresor(String nom) {
-        this.nom = nom;
- 
-    }
-
-    public String getNom() {
-        return nom;
-    }
-
-    @Override
-    public String toString() {
-        return "Trésor{" + "nom='" + nom + '}';
-    }
+public enum Tresor {
+    // creer 24 nom de tresors
+    CALICE, CLE, CRISTAL, EPEE, PROUT, BEURK, CAFE, CHOCOLAT, CROISSANT, ESCARGOT, FROMAGE, GLACE, HUITRE, MOULE, PAIN,
+    PIZZA, POULET, SAUCISSE, STEAK, TACOS, THON, BANANE, CERISE, FRAISE
 }
