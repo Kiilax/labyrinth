@@ -4,9 +4,8 @@ package modele;
 class TuileDroite extends Tuile {
     private int orientation; // Orientation (0 ou 1)
 
-    public TuileDroite(int orientation) {
-        super("droite");
-        this.orientation = orientation;
+    public TuileDroite(Tresor tresor, int orientation) {
+        super(tresor, orientation);
     }
 
     protected void initialiserTraversables() {
@@ -15,5 +14,9 @@ class TuileDroite extends Tuile {
         } else { // Ligne horizontale
             traversables = new Direction[] { Direction.GAUCHE, Direction.DROITE };
         }
+    }
+
+    public String getType() {
+        return "I";
     }
 }

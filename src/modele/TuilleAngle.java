@@ -2,11 +2,8 @@ package modele;
 
 // Classe pour les tuiles de type angle
 class TuileAngle extends Tuile {
-    private int orientation; // Orientation (0-3)
-
-    public TuileAngle(int orientation) {
-        super("angle");
-        this.orientation = orientation;
+    public TuileAngle(Tresor tresor, int orientation) {
+        super(tresor, orientation);
     }
 
     protected void initialiserTraversables() {
@@ -24,5 +21,9 @@ class TuileAngle extends Tuile {
                 traversables = new Direction[] { Direction.GAUCHE, Direction.HAUT };
                 break;
         }
+    }
+
+    public String getType() {
+        return "L";
     }
 }

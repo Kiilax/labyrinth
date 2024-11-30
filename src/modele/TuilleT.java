@@ -4,9 +4,8 @@ package modele;
 class TuileT extends Tuile {
     private int orientation; // Orientation (0-3)
 
-    public TuileT(int orientation) {
-        super("T");
-        this.orientation = orientation;
+    public TuileT(Tresor tresor, int orientation) {
+        super(tresor, orientation);
     }
 
     protected void initialiserTraversables() {
@@ -24,5 +23,9 @@ class TuileT extends Tuile {
                 traversables = new Direction[] { Direction.GAUCHE, Direction.HAUT, Direction.DROITE };
                 break;
         }
+    }
+
+    public String getType() {
+        return "T";
     }
 }

@@ -1,27 +1,22 @@
 package modele;
 
 public abstract class Tuile {
-    private String type; // Type de tuile : "T", "angle", "droite"
     protected Direction[] traversables; // Directions traversables (null si non traversable)
+    protected int orientation;
     private Tresor tresor; // Le trésor sur cette tuile (null si aucun)
 
-    public Tuile(String type) {
-        this.type = type;
-        this.tresor = null;
+    public Tuile(Tresor tresor, int orientation) {
+        this.tresor = tresor;
+        this.orientation = orientation;
         initialiserTraversables();
     }
 
     // attribue la traversabilité
     protected abstract void initialiserTraversables();
 
-    // Indique si un trésor est présent
-    public boolean hasTresor() {
-        return this.tresor != null;
-    }
-
-    // Place un trésor
-    public void setTresor(Tresor tresor) {
-        this.tresor = tresor;
+    // Donne le trésor de la tuile
+    public Tresor getTresor() {
+        return tresor;
     }
 
     // Vérifie si un côté est traversable
@@ -34,8 +29,15 @@ public abstract class Tuile {
         return false;
     }
 
-    public String getType() {
-        return type;
+    public abstract String getType();
+
+    public int getOrientation() {
+        return orientation;
+    }
+
+    public void tourner() {
+        orientation = (orientation + 1) % 4;
+        initialiserTraversables();
     }
 
     @Override
@@ -50,6 +52,6 @@ public abstract class Tuile {
         // Affichage du trésor
         String affichageTresor = (tresor != null) ? "T:" + tresor : "   ";
 
-        return type + traversabilites + " " + affichageTresor;
+        return getType() + traversabilites + " " + affichageTresor;
     }
 }
