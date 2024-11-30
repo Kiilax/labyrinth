@@ -1,16 +1,17 @@
 package Controleur;
+
 import java.util.Scanner;
 import modele.*;
-import vue.*;
+import view.*;
 
 public class controleur {
 
     private Plateau plateau;
     private Joueur[] joueurs;
-    private Vue vue;
+    private Affichage vue;
     private Scanner scanner;
 
-    public controleur(Plateau plateau, Joueur[] joueurs, Vue vue) {
+    public controleur(Plateau plateau, Joueur[] joueurs, Affichage vue) {
         this.plateau = plateau;
         this.joueurs = joueurs;
         this.vue = vue;
@@ -63,7 +64,8 @@ public class controleur {
         // Demander au joueur de faire un déplacement
         boolean finTour = false;
         while (!finTour) {
-            System.out.println("Entrez votre déplacement (haut, bas, gauche, droite) ou 'fin' pour terminer votre tour :");
+            System.out.println(
+                    "Entrez votre déplacement (haut, bas, gauche, droite) ou 'fin' pour terminer votre tour :");
             String action = scanner.nextLine().toLowerCase();
 
             if (action.equals("fin")) {
