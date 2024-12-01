@@ -5,7 +5,7 @@ import java.util.Stack;
 
 public class Joueur {
     private String nom;
-    Position position;
+    private Position position;
     private Stack<Tresor> tresors;
     private ArrayList<JoueurObserver> observers = new ArrayList<>();
 
@@ -33,9 +33,8 @@ public class Joueur {
         return position;
     }
 
-    public void deplacer(int x, int y) {
-        position.setX(x);
-        position.setY(y);
+    public void deplacer(Direction direction) {
+        position.updatePosition(direction);
         notifyObservers();
     }
 
