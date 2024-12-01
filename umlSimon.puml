@@ -1,54 +1,56 @@
 @startuml umlSimon
-skinparam linetype ortho
-top to bottom direction
+' skinparam linetype ortho
 
-
+class Main {
+    + {static} main(args: String[])
+}
 package model {
     interface JoueurObserver {
-        update():
+        {abstract}updatePosition():
+        {abstract}updateTresor():
     }
     interface PlateauObserver {
-        updatePlateau(plateau: Tuile[][], tuileBonus: Tuile):
+        {abstract}updatePlateau(plateau: Tuile[], tuileBonus: Tuile):
     }
     class Jeu {
-        - plateau: Plateau
-        - joueurs: Joueur[]
         + <<create>> Jeu()
+        - createTresor():
+        - createJoueurs():
+        - createPlateau():
+        + addPlateauObserver(observer: PlateauObserver):
+        + addJoueursObserver(observer: JoueurObserver):
+        + deplacerLigne(index: Integer, direction: Direction):
+        + deplacerColonne(index: Integer, direction: Direction):
         + ajouterJoueur(joueur: Joueur):
-        + deplacerJoueur(joueur: Joueur, direction: Direction):
+        + deplacerJoueurActif(direction: Direction):
         + getJoueurActuel(): Joueur
-        + joueurSuivant():
+        + switchJoueurActif():
     }
 
     class Joueur {
         - nom: String
-        - position: Position
-        - tresors: Stack<Tresor>
-        - observers : Observer[]
-        +<<create>> Joueur(nom: String, tresors: Stack<Tresor>, position: Position)
+        +<<create>> Joueur(nom: String, tresors: Tresor[], position: Position)
         + addObserver(observer: JoueurObserver):
         - notifyObservers(): 
         + getNom(): String
         + getPosition(): Position
-        + deplacer(x: Integer, y: Integer):
+        + deplacer(direction: Direction):
         + getTresorActuel(): Tresor
-        + ramasserTresor(tresor: Tresor):
+        + ramasserTresor():
     }
     class Plateau {
-        - tuiles: Tuile[7][7]
-        - tuileSupplementaire: Tuile
-        + <<create>> Plateau(tresors: ArrayList<Tresor>)
-        - genererTuiles():
-        + getTuileSupplementaire() : Tuile
-        + deplacerJoueur(id: Integer, direction: Direction):
-        + pousserLigne(index: Integer, direction: Direction):
-        + pousserColonne(index: Integer, direction: Direction):
-        + TresorExiste(x: Integer, y: Integer): Tresor
+        + <<create>> Plateau(tresors: Tresor[])
+        - genererPlateauInitial():
+        + addObserver(observer: PlateauObserver):
+        - notifyPlateau():
+        + deplacerTuileSupp(index: Integer, direction: Direction): Boolean
+        + deplacementJoueurValide(posActuelle: Position, direction: Direction): Boolean
+        - deplacerLigne(index: Integer, direction: Direction):
+        - deplacerColonne(index: Integer, direction: Direction):
+        + getTresor(position: Position): Tresor
     }
     abstract class Tuile {
-        # traversables: Direction[]
-        - orientation: Integer
-        - tresor: Tresor
+        # orientation: Integer
         + <<create>> Tuile(tresor: Tresor, orientation: Integer)
         # {abstract}initialiserTraversables():
         + getTresor(): Tresor
@@ -57,23 +59,20 @@ package model {
         + getOrientation(): Integer
         + tourner():
     }
-    class TuileL extends Tuile {
-        - directions: Direction[2]
-        + <<create>> TuileL(tresor: Tresor)
-        - setDirections():
-        + getDirections(): Direction[]
+    class TuileAngle extends Tuile {
+        + <<create>> TuileAngle(tresor: Tresor, orientation: Integer)
+        # initialiserTraversables():
+        + getType(): String
     }
     class TuileT extends Tuile {
-        - directions: Direction[3]
-        + <<create>> TuileT(tresor: Tresor)
-        - setDirections():
-        + getDirections(): Direction[]
+        + <<create>> TuileAngle(tresor: Tresor, orientation: Integer)
+        # initialiserTraversables():
+        + getType(): String
     }
     class TuileI extends Tuile {
-        - directions: Direction[2]
-        + <<create>> TuileI(tresor: Tresor)
-        - setDirections():
-        + getDirections(): Direction[]
+        + <<create>> TuileAngle(tresor: Tresor, orientation: Integer)
+        # initialiserTraversables():
+        + getType(): String
     }
     enum Tresor {
         CRISTAL, PIERRE, CALICE, SABRE, CLEF, ETC
@@ -87,47 +86,49 @@ package model {
         + <<create>> Position(x: Integer, y: Integer)
         + getX(): Integer
         + getY(): Integer
+        + updatePosition(direction: Direction):
+        + equals(autrePos: Position): Boolean
     }
 
     Joueur o-->"6\n-tresors" Tresor
     Joueur o-->"1\n-position" Position
     Joueur *-->"1-n\n-observers" JoueurObserver
+    Joueur ..> Direction: <<uses>>
     
-    Plateau -[dashed]> Direction
-    Plateau *-->"49\n-tuiles" Tuile
+    Plateau ..> Direction: <<uses>>
+    Plateau ..> Position: <<uses>>
+    Plateau *-->"49\n-grille" Tuile
     Plateau *-->"1\n-tuileBonus" Tuile
     Plateau *-->"1-n\n-observers" PlateauObserver
 
-    Tuile *-->"0-1\n #tresor" Tresor
-    TuileL o-->"2\n-directions"Direction
-    TuileT o-->"3\n-directions"Direction
-    TuileI o-->"2\n-directions"Direction
+    Tuile *-->"0-1\n -tresor" Tresor
+    Tuile o-->"*\n #traversables" Direction
+
     Jeu *-->"1\n-plateau" Plateau
-    Jeu *-->"2-4\n-joueurs" Joueur
+    Jeu *-->"4\n-joueurs" Joueur
+
+    Position ..> Position: se compare >
+    Position ..> Direction: <<uses>>
 }
 package controller {
-    class PlateauController {
-        + <<create>> PlateauController()
-        + pousserTuiles(index: Integer, direction: Direction):
-    }
+    ' class PlateauController {
+    '     + <<create>> PlateauController()
+    '     + pousserTuiles(index: Integer, direction: Direction):
+    ' }
 }
 package view {
     class PlateauPanel {
-        - plateau: Plateau
-        - tuilePanels: TuilePanel[][]
-        - tuileBonusPanel: TuilePanel
-        + <<create>> PlateauPanel(plateau: Plateau)
         + updatePlateau(plateau: Tuile[][], tuileBonus: Tuile):
     }
     class JoueurPanel {
-        - joueur: Joueur
-        - nomLabel: JLabel
-        - positionLabel: JLabel
-        - tresorLabel: JLabel
-        + <<create>> JoueurPanel(joueur: Joueur)
-        + update():
+        + updatePosition():
+        + updateTresor():
     }
 }
+Main *-->"1\n-jeu" Jeu
+Main *-->"1\n-affichagePlateau" PlateauPanel
+Main *-->"1\n-affichageJoueur" JoueurPanel
+
 PlateauPanel ..|> model.PlateauObserver
 JoueurPanel ..|> model.JoueurObserver
 @enduml
