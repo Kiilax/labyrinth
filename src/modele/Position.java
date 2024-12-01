@@ -17,15 +17,36 @@ public class Position {
         return y;
     }
 
-    public void setX(int x){
-        this.x = x;
+    /**
+     * Met à jour la position du joueur selon la direction donnée
+     * Si le déplacement est impossible, la position reste inchangée
+     * 
+     * @param direction direction du déplacement
+     */
+    public void updatePosition(Direction direction) {
+        switch (direction) {
+            case HAUT:
+                if (this.y > 0)
+                    this.y--;
+                break;
+            case BAS:
+                if (this.y < 6)
+                    this.y++;
+                break;
+            case GAUCHE:
+                if (this.x > 0)
+                    this.x--;
+                break;
+            case DROITE:
+                if (this.x < 6)
+                    this.x++;
+                break;
+            default:
+                break;
+        }
     }
 
-    public void setY(int y){
-        this.y = y;
-    }
-
-    public boolean equals(Position autre) {
-        return this.x == autre.x && this.y == autre.y;
+    public boolean equals(Position autrePos) {
+        return this.x == autrePos.getX() && this.y == autrePos.getY();
     }
 }
