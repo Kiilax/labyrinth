@@ -1,4 +1,4 @@
-@startuml umlSimon
+@startuml umlRendu1
 ' skinparam linetype ortho
 
 class Main {
@@ -49,6 +49,12 @@ package model {
         - deplacerColonne(index: Integer, direction: Direction):
         + getTresor(position: Position): Tresor
     }
+    class TuileFactory {
+        + <<create>> TuileFactory()
+        + buildTuileAngle(tresor: Tresor, orientation: Integer): Tuile
+        + buildTuileDroite(tresor: Tresor, orientation: Integer): Tuile
+        + buildTuileT(tresor: Tresor, orientation: Integer): Tuile
+    }
     abstract class Tuile {
         # orientation: Integer
         + <<create>> Tuile(tresor: Tresor, orientation: Integer)
@@ -69,7 +75,7 @@ package model {
         # initialiserTraversables():
         + getType(): String
     }
-    class TuileI extends Tuile {
+    class TuileDroite extends Tuile {
         + <<create>> TuileAngle(tresor: Tresor, orientation: Integer)
         # initialiserTraversables():
         + getType(): String
@@ -100,14 +106,20 @@ package model {
     Plateau *-->"49\n-grille" Tuile
     Plateau *-->"1\n-tuileBonus" Tuile
     Plateau *-->"1-n\n-observers" PlateauObserver
+    Plateau ..> TuileFactory: <<uses>>
 
     Tuile *-->"0-1\n -tresor" Tresor
     Tuile o-->"*\n #traversables" Direction
 
+    TuileFactory ..> Tuile: <<uses>>
+    TuileFactory ..> TuileAngle: <<uses>>
+    TuileFactory ..> TuileT: <<uses>>
+    TuileFactory ..> TuileDroite: <<uses>>
+
     Jeu *-->"1\n-plateau" Plateau
     Jeu *-->"4\n-joueurs" Joueur
 
-    Position ..> Position: se compare >
+    Position ..> Position: se compare
     Position ..> Direction: <<uses>>
 }
 package controller {
@@ -118,7 +130,7 @@ package controller {
 }
 package view {
     class PlateauPanel {
-        + updatePlateau(plateau: Tuile[][], tuileBonus: Tuile):
+        + updatePlateau(plateau: Tuile[], tuileBonus: Tuile):
     }
     class JoueurPanel {
         + updatePosition():
