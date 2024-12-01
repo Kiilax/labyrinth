@@ -7,17 +7,17 @@ public class Plateau {
     private Tuile tuileSupplementaire;
     private ArrayList<PlateauObserver> observers = new ArrayList<>();
 
-    public Plateau(List<Tresor> tresor) {
+    public Plateau(ArrayList<Tresor> tresor) {
         this.grille = new Tuile[7][7];
         genererPlateauInitial(tresor);
     }
 
     public void addObserver(PlateauObserver observer) {
         observers.add(observer);
-        notifyPlateauInit();
+        notifyPlateau();
     }
 
-    private void notifyPlateauInit() {
+    private void notifyPlateau() {
         for (PlateauObserver observer : observers) {
             observer.updatePlateau(grille, tuileSupplementaire);
         }
@@ -79,35 +79,41 @@ public class Plateau {
         this.tuileSupplementaire = factory.buildTuileT(null, new Random().nextInt(4));
     }
 
-    public Tuile getTuileSupplementaire() {
-        return tuileSupplementaire;
-    }
-
-    public void deplacerTuileSupplementaire(int index, boolean estLigne) {
-        if (estLigne) {
-            if (index % 2 == 0 || estCaseDepartJoueur(index, true)) {
+    /**
+     * Déplacer la tuile supplémentaire sur une ligne ou une colonne
+     * 
+     * @param index    Indice de la ligne ou de la colonne
+     * @param estLigne Vrai si la tuile doit être déplacée sur une ligne, faux pour
+     *                 une colonne
+     */
+    public void deplacerTuileSupplementaire(int index, Direction dircetion) {
+        if (dircetion == Direction.GAUCHE || dircetion == Direction.DROITE) {
+            if (index % 2 == 0) {
                 throw new IllegalArgumentException("Impossible de déplacer cette ligne !");
             }
-            pousserTuileSurLigne(index);
+            deplacerLigne(index);
         } else {
-            if (index % 2 == 0 || estCaseDepartJoueur(index, false)) {
+            if (index % 2 == 0) {
                 throw new IllegalArgumentException("Impossible de déplacer cette colonne !");
             }
-            pousserTuileSurColonne(index);
+            deplacerColonne(index);
         }
     }
 
-    public boolean deplacementValide(Position actuelle, Position nouvelle) {
-        // Vérification des limites du plateau
-        if (nouvelle.getX() < 0 || nouvelle.getX() >= grille.length || nouvelle.getY() < 0
-                || nouvelle.getY() >= grille[0].length) {
-            System.out.println("Déplacement invalide : hors limites.");
-            return false;
-        }
+    /**
+     * Déplacer un joueur sur le plateau en vérifiant la validité du déplacement
+     * 
+     * @param actuelle position actuelle du joueur
+     * @param nouvelle position cible du joueur
+     * @return vrai si le déplacement est valide, faux sinon
+     */
+    public boolean deplacementJoueurValide(Position actuelle, Direction direction) {
 
-        // Vérification si la case cible est adjacente à la case actuelle
-        if (Math.abs(actuelle.getX() - nouvelle.getX()) + Math.abs(actuelle.getY() - nouvelle.getY()) != 1) {
-            System.out.println("Déplacement invalide : case non adjacente.");
+        Position nouvelle = new Position(actuelle.getX(), actuelle.getY());
+        nouvelle.updatePosition(direction);
+
+        if (nouvelle.equals(actuelle)) {
+            System.out.println("Déplacement bloqué, limite du plateau atteinte.");
             return false;
         }
 
@@ -115,46 +121,43 @@ public class Plateau {
         Tuile tuileActuelle = grille[actuelle.getX()][actuelle.getY()];
         Tuile tuileNouvelle = grille[nouvelle.getX()][nouvelle.getY()];
 
-        // Détermination des directions à vérifier (haut, droite, bas, gauche)
-        Direction directionActuelle = null;
-        Direction directionNouvelle = null;
-
-        if (nouvelle.getX() == actuelle.getX() - 1 && nouvelle.getY() == actuelle.getY()) { // Haut
-            directionActuelle = Direction.HAUT;
-            directionNouvelle = Direction.BAS;
-        } else if (nouvelle.getX() == actuelle.getX() + 1 && nouvelle.getY() == actuelle.getY()) { // BAS
-            directionActuelle = Direction.BAS;
-            directionNouvelle = Direction.HAUT;
-        } else if (nouvelle.getY() == actuelle.getY() - 1) { // Gauche
-            directionActuelle = Direction.GAUCHE;
-            directionNouvelle = Direction.DROITE;
-        } else if (nouvelle.getY() == actuelle.getY() + 1) { // DROITE
-            directionActuelle = Direction.DROITE;
-            directionNouvelle = Direction.GAUCHE;
+        Direction traversableTuileSuivante;
+        switch (direction) {
+            case HAUT:
+                traversableTuileSuivante = Direction.BAS;
+                break;
+            case BAS:
+                traversableTuileSuivante = Direction.HAUT;
+                break;
+            case GAUCHE:
+                traversableTuileSuivante = Direction.DROITE;
+                break;
+            case DROITE:
+                traversableTuileSuivante = Direction.GAUCHE;
+                break;
+            default:
+                traversableTuileSuivante = null;
         }
 
-        // Vérification de la traversabilité sur les deux côtés
-        boolean actuelTraversable = tuileActuelle.isTraversable(directionActuelle);
-        boolean nouvelleTraversable = tuileNouvelle.isTraversable(directionNouvelle);
-
-        if (!actuelTraversable || !nouvelleTraversable) {
+        if (!tuileActuelle.isTraversable(direction)) {
             System.out.println("Déplacement bloqué :");
-            System.out.println(" - Tuile actuelle (" + actuelle.getX() + "," + actuelle.getY() + ") traversable côté "
-                    + directionActuelle + " ? " + actuelTraversable);
-            System.out.println(" - Tuile nouvelle (" + nouvelle.getX() + "," + nouvelle.getY() + ") traversable côté "
-                    + directionNouvelle + " ? " + nouvelleTraversable);
+            System.out.println(" - Tuile actuelle non traversable côté " + direction);
             return false;
         }
-
+        if (!tuileNouvelle.isTraversable(traversableTuileSuivante)) {
+            System.out.println("Déplacement bloqué :");
+            System.out.println(" - Tuile suivante non traversable côté " + traversableTuileSuivante);
+            return false;
+        }
         return true;
     }
 
-    private void pousserTuileSurLigne(int ligne) {
+    private void deplacerLigne(int ligne) {
         if (ligne < 0 || ligne >= grille.length) {
             throw new IllegalArgumentException("Ligne invalide.");
         }
 
-        Tuile ancienneTuileSupplementaire = tuileSupplementaire;
+        Tuile tuileTemp = tuileSupplementaire;
         tuileSupplementaire = grille[ligne][grille[0].length - 1]; // Dernière tuile devient la tuile supplémentaire
 
         // Décalage vers la droite
@@ -162,15 +165,16 @@ public class Plateau {
             grille[ligne][col] = grille[ligne][col - 1];
         }
 
-        grille[ligne][0] = ancienneTuileSupplementaire; // Insérer la tuile supplémentaire au début
+        grille[ligne][0] = tuileTemp; // Insérer la tuile supplémentaire au début
+        notifyPlateau();
     }
 
-    private void pousserTuileSurColonne(int colonne) {
+    private void deplacerColonne(int colonne) {
         if (colonne < 0 || colonne >= grille[0].length) {
             throw new IllegalArgumentException("Colonne invalide.");
         }
 
-        Tuile ancienneTuileSupplementaire = tuileSupplementaire;
+        Tuile tuileTemp = tuileSupplementaire;
         tuileSupplementaire = grille[grille.length - 1][colonne]; // Dernière tuile devient la tuile supplémentaire
 
         // Décalage vers le bas
@@ -178,22 +182,11 @@ public class Plateau {
             grille[row][colonne] = grille[row - 1][colonne];
         }
 
-        grille[0][colonne] = ancienneTuileSupplementaire; // Insérer la tuile supplémentaire au début
+        grille[0][colonne] = tuileTemp; // Insérer la tuile supplémentaire au début
+        notifyPlateau();
     }
 
-    private boolean estCaseDepartJoueur(int index, boolean estLigne) {
-        // Positions de départ des joueurs (indices fixes dans la grille)
-        int[][] positionsDepart = { { 0, 0 }, { 0, grille[0].length - 1 }, { grille.length - 1, 0 },
-                { grille.length - 1, grille[0].length - 1 } };
-
-        for (int[] position : positionsDepart) {
-            if (estLigne && position[0] == index) {
-                return true; // Ligne bloquée
-            } else if (!estLigne && position[1] == index) {
-                return true; // Colonne bloquée
-            }
-        }
-        return false;
+    public Tresor getTresor(Position position) {
+        return grille[position.getY()][position.getX()].getTresor();
     }
-
 }
