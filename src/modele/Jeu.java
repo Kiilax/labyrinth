@@ -93,17 +93,18 @@ public class Jeu {
     }
 
     public void deplacerJoueurActif(Direction direction) {
-        Position posJoueur = joueurs.peek().getPosition();
-        Tresor objectifJoueur = joueurs.peek().getTresorActuel();
+        Joueur actif = joueurs.peek();
+        Position posJoueur = actif.getPosition();
+        Tresor objectifJoueur = actif.getTresorActuel();
         boolean deplacementValide = plateau.deplacementJoueurValide(posJoueur, direction);
 
         if (deplacementValide) {
-            joueurs.peek().deplacer(direction);
+            actif.deplacer(direction);
         }
 
         Tresor tresor = plateau.getTresor(posJoueur);
         if (tresor == objectifJoueur) {
-            joueurs.peek().ramasserTresor();
+            actif.ramasserTresor();
         }
     }
 
