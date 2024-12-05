@@ -4,15 +4,15 @@ public class TuileFactory {
     public TuileFactory() {
     }
 
-    public Tuile buildTuileAngle(Tresor tresor, int orientation) {
-        return new TuileT(tresor, orientation);
+    public Tuile buildTuileAngle(int orientation) {
+        return new TuileAngle(orientation);
     }
 
-    public Tuile buildTuileDroite(Tresor tresor, int orientation) {
-        return new TuileDroite(tresor, orientation);
+    public Tuile buildTuileDroite(int orientation) {
+        return new TuileDroite(orientation);
     }
 
-    public Tuile buildTuileT(Tresor tresor, int orientation) {
-        return new TuileT(tresor, orientation);
+    public Tuile buildTuileT(int orientation) {
+        return new TuileT(orientation);
     }
 }
