@@ -12,11 +12,19 @@ public class Plateau {
         genererPlateauInitial(tresor);
     }
 
+    /**
+     * Ajouter un observateur du plateau
+     * 
+     * @param observer
+     */
     public void addObserver(PlateauObserver observer) {
         observers.add(observer);
         notifyPlateau();
     }
 
+    /**
+     * Notifier les observateurs du plateau
+     */
     private void notifyPlateau() {
         for (PlateauObserver observer : observers) {
             observer.updatePlateau(grille, tuileSupplementaire);
@@ -24,59 +32,52 @@ public class Plateau {
     }
 
     private void genererPlateauInitial(List<Tresor> listeTresors) {
-        // Créer une liste de positions disponibles sur le plateau
         List<int[]> positionsDisponibles = new ArrayList<>();
+
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 positionsDisponibles.add(new int[] { i, j });
             }
         }
 
-        // Mélanger les positions disponibles
         Collections.shuffle(positionsDisponibles);
 
-        // Mélanger la liste des trésors pour une attribution aléatoire
-        List<Tresor> tresorsMelanges = new ArrayList<>(listeTresors);
-        Collections.shuffle(tresorsMelanges);
-        Iterator<Tresor> tresorIterator = tresorsMelanges.iterator();
+        Iterator<Tresor> tresorIterator = listeTresors.iterator();
         TuileFactory factory = new TuileFactory();
-        // Initialiser le plateau avec les tuiles et attribuer les trésors
+
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 String type;
+
                 if ((i == 0 && j == 0) || (i == 0 && j == 6) || (i == 6 && j == 0) || (i == 6 && j == 6)) {
-                    type = "T"; // Coins fixes
+                    type = "angle"; // Croisements fixes pour coins
                 } else if (i % 2 == 0 && j % 2 == 0) {
                     type = "T"; // Croisements internes
-                } else if (i % 2 == 0 || j % 2 == 0) {
-                    type = "droite"; // Lignes droites
                 } else {
-                    type = "angle"; // Angles
+                    type = "droite"; // Angles pour autres cas
                 }
 
-                // Déterminer le trésor (s'il en reste)
-                Tresor tresor = null;
-                if (tresorIterator.hasNext()) {
-                    tresor = tresorIterator.next();
-                }
-
-                // Créer la tuile avec ou sans trésor
+                // Création de la tuile
                 Tuile tuile;
                 if (type.equals("T")) {
-                    tuile = factory.buildTuileT(tresor, new Random().nextInt(4)); // Orientation aléatoire
+                    tuile = factory.buildTuileT(new Random().nextInt(4)); // Orientation aléatoire
                 } else if (type.equals("angle")) {
-                    tuile = factory.buildTuileAngle(tresor, new Random().nextInt(4)); // Orientation aléatoire
+                    tuile = factory.buildTuileAngle(new Random().nextInt(4)); // Orientation aléatoire
                 } else {
-                    tuile = factory.buildTuileDroite(tresor, new Random().nextInt(2)); // Orientation aléatoire
+                    tuile = factory.buildTuileDroite(new Random().nextInt(2)); // Orientation aléatoire
+                }
+
+                if (tresorIterator.hasNext()) {
+                    positionsDisponibles.remove(0);
+
+                    tuile.setTresor(tresorIterator.next());
                 }
 
                 // Ajouter la tuile au plateau
                 grille[i][j] = tuile;
             }
         }
-
-        // Créer la tuile supplémentaire sans trésor
-        this.tuileSupplementaire = factory.buildTuileT(null, new Random().nextInt(4));
+        this.tuileSupplementaire = new TuileT(new Random().nextInt(4));
     }
 
     /**
@@ -152,6 +153,11 @@ public class Plateau {
         return true;
     }
 
+    /**
+     * Déplacer la ligne de la grille vers la droite
+     * 
+     * @param ligne ligne de la tuile
+     */
     private void deplacerLigne(int ligne) {
         if (ligne < 0 || ligne >= grille.length) {
             throw new IllegalArgumentException("Ligne invalide.");
@@ -169,6 +175,11 @@ public class Plateau {
         notifyPlateau();
     }
 
+    /**
+     * Déplacer la colonne de la grille vers le bas
+     * 
+     * @param colonne colonne de la tuile
+     */
     private void deplacerColonne(int colonne) {
         if (colonne < 0 || colonne >= grille[0].length) {
             throw new IllegalArgumentException("Colonne invalide.");
@@ -186,6 +197,12 @@ public class Plateau {
         notifyPlateau();
     }
 
+    /**
+     * Récupérer le trésor de la tuile à une position donnée
+     * 
+     * @param position position de la tuile
+     * @return le trésor s'il existe, null sinon
+     */
     public Tresor getTresor(Position position) {
         return grille[position.getY()][position.getX()].getTresor();
     }
