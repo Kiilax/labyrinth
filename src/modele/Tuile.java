@@ -5,8 +5,7 @@ public abstract class Tuile {
     protected int orientation;
     private Tresor tresor; // Le trésor sur cette tuile (null si aucun)
 
-    public Tuile(Tresor tresor, int orientation) {
-        this.tresor = tresor;
+    public Tuile(int orientation) {
         this.orientation = orientation;
         initialiserTraversables();
     }
@@ -17,6 +16,10 @@ public abstract class Tuile {
     // Donne le trésor de la tuile
     public Tresor getTresor() {
         return tresor;
+    }
+
+    public void setTresor(Tresor tresor) {
+        this.tresor = tresor;
     }
 
     // Vérifie si un côté est traversable

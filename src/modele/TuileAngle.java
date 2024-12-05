@@ -2,8 +2,8 @@ package modele;
 
 // Classe pour les tuiles de type angle
 class TuileAngle extends Tuile {
-    public TuileAngle(Tresor tresor, int orientation) {
-        super(tresor, orientation);
+    public TuileAngle(int orientation) {
+        super(orientation);
     }
 
     protected void initialiserTraversables() {

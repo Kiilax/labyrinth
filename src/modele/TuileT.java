@@ -4,8 +4,8 @@ package modele;
 class TuileT extends Tuile {
     private int orientation; // Orientation (0-3)
 
-    public TuileT(Tresor tresor, int orientation) {
-        super(tresor, orientation);
+    public TuileT(int orientation) {
+        super(orientation);
     }
 
     protected void initialiserTraversables() {
