@@ -3,14 +3,14 @@ package Controleur;
 import modele.*;
 import view.*;
 
-public class Controleur {
+public class Boucle {
 
     // private Plateau plateau;
     // private Joueur[] joueurs;
     // private Affichage vue;
     // private Scanner scanner;
 
-    public Controleur(Plateau plateau, Joueur[] joueurs, Affichage vue) {
+    public Boucle(Plateau plateau, Joueur[] joueurs, Affichage vue) {
         // this.plateau = plateau;
         // this.joueurs = joueurs;
         // this.vue = vue;
