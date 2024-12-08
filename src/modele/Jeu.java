@@ -43,7 +43,7 @@ public class Jeu {
         }
         joueurs.push(new Joueur("J2", tresorsJ2, posj2));
 
-        Position posj1 = new Position(0, 1);
+        Position posj1 = new Position(0, 0);
         Stack<Tresor> tresorsJ1 = new Stack<>();
         for (int i = 0; i < 6; i++) {
             tresorsJ1.push(tresorsJoueurs.pop());
