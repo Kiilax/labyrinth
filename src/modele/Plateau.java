@@ -1,5 +1,6 @@
 package modele;
 
+import java.io.IOException;
 import java.util.*;
 
 public class Plateau {
@@ -24,6 +25,7 @@ public class Plateau {
 
     /**
      * Notifier les observateurs du plateau
+     * 
      */
     private void notifyPlateau() {
         for (PlateauObserver observer : observers) {

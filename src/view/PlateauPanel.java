@@ -7,13 +7,14 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
+import java.util.Random;
 
 import javax.imageio.ImageIO;
 
 public class PlateauPanel extends JPanel implements PlateauObserver {
-    private BufferedImage tuileL;
-    private BufferedImage tuileI;
-    private BufferedImage tuileT;
+    private String tuileL;
+    private String tuileI;
+    private String tuileT;
     private Controler controler;
 
     public PlateauPanel(Controler controler) {
@@ -23,13 +24,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         setLocation(0, 0);
         setLayout(new GridLayout(9, 9));
 
-        try {
-            tuileL = ImageIO.read(new File("src/view/img/tuile_angle.png"));
-            tuileI = ImageIO.read(new File("src/view/img/tuile_line.png"));
-            tuileT = ImageIO.read(new File("src/view/img/tuile_T.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        tuileL = "src/view/img/tuile_angle.png";
+        tuileI = "src/view/img/tuile_line.png";
+        tuileT = "src/view/img/tuile_T.png";
     }
 
     public void updatePlateau(Tuile[][] plateau, Tuile tuileSupplementaire) {
@@ -158,8 +155,25 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         repaint();
     }
 
-    private void createTuile(int orientation, BufferedImage img) {
+    private void createTuile(int orientation, String imgPath) {
         JLabel label = new JLabel();
+        BufferedImage img = null;
+        try {
+            img = ImageIO.read(new File(imgPath));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Random rand = new Random();
+        int random = rand.nextInt(2, 31);
+        if (random > 10) {
+
+            try {
+                img = merge(imgPath, "src/view/img/tresors/tresor_" + random + ".png");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
         switch (orientation) {
             case 1:
                 img = rotateClockwise(img);
@@ -194,6 +208,21 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         graphic.drawRenderedImage(original, null);
         graphic.dispose();
         return rotated;
+    }
+
+    private static BufferedImage merge(String backgroundPath, String... foregroundPaths) throws IOException {
+        BufferedImage image1 = ImageIO.read(new File(backgroundPath));
+        BufferedImage mergedImage = new BufferedImage(image1.getWidth(), image1.getHeight(),
+                BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = mergedImage.createGraphics();
+        g2d.drawImage(image1, 0, 0, null);
+        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER));
+        for (String path : foregroundPaths) {
+            BufferedImage image2 = ImageIO.read(new File(path));
+            g2d.drawImage(image2, 0, 0, null);
+        }
+        g2d.dispose();
+        return mergedImage;
     }
 
 }
