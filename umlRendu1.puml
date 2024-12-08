@@ -122,13 +122,16 @@ package model {
     Position ..> Position: se compare
     Position ..> Direction: <<uses>>
 }
-package controller {
-    ' class PlateauController {
-    '     + <<create>> PlateauController()
-    '     + pousserTuiles(index: Integer, direction: Direction):
-    ' }
+package controler {
+    class Controler {
+        + <<create>> Controler()
+        + moveDown(index: Integer):
+    }
 }
 package view {
+    class Affichage {
+        + <<create>> Affichage()
+    }
     class PlateauPanel {
         + updatePlateau(plateau: Tuile[], tuileBonus: Tuile):
     }
@@ -136,11 +139,18 @@ package view {
         + updatePosition():
         + updateTresor():
     }
+    Affichage *-->"1\n-plateau" PlateauPanel
+    Affichage *-->"1\n-joueur" JoueurPanel
 }
-Main *-->"1\n-jeu" Jeu
-Main *-->"1\n-affichagePlateau" PlateauPanel
-Main *-->"1\n-affichageJoueur" JoueurPanel
+Main ..> controler.Controler: <<uses>>
+' Main *-->"1\n-jeu" Jeu
+' Main *-->"1\n-affichagePlateau" PlateauPanel
+' Main *-->"1\n-affichageJoueur" JoueurPanel
 
-PlateauPanel ..|> model.PlateauObserver
-JoueurPanel ..|> model.JoueurObserver
+Controler ..> Affichage: <<uses>>
+Controler *-->"1\n-jeu" model.Jeu
+Controler o-->"1\n-plateau" PlateauPanel
+PlateauPanel ..|> PlateauObserver
+PlateauPanel o-->"1\n-controler" Controler
+JoueurPanel ..|> JoueurObserver
 @enduml
