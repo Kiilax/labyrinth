@@ -50,18 +50,18 @@ public class Plateau {
                 String type;
 
                 if ((i == 0 && j == 0) || (i == 0 && j == 6) || (i == 6 && j == 0) || (i == 6 && j == 6)) {
-                    type = "angle"; // Croisements fixes pour coins
+                    type = "L"; // Croisements fixes pour coins
                 } else if (i % 2 == 0 && j % 2 == 0) {
                     type = "T"; // Croisements internes
                 } else {
-                    type = "droite"; // Angles pour autres cas
+                    type = "I"; // Angles pour autres cas
                 }
 
                 // Création de la tuile
                 Tuile tuile;
                 if (type.equals("T")) {
                     tuile = factory.buildTuileT(new Random().nextInt(4)); // Orientation aléatoire
-                } else if (type.equals("angle")) {
+                } else if (type.equals("L")) {
                     tuile = factory.buildTuileAngle(new Random().nextInt(4)); // Orientation aléatoire
                 } else {
                     tuile = factory.buildTuileDroite(new Random().nextInt(2)); // Orientation aléatoire
