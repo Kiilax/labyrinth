@@ -1,4 +1,4 @@
-package modele;
+package model;
 
 public abstract class Tuile {
     protected Direction[] traversables; // Directions traversables (null si non traversable)

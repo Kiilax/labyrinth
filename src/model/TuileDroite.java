@@ -1,4 +1,4 @@
-package modele;
+package model;
 
 // Classe pour les tuiles droites
 class TuileDroite extends Tuile {

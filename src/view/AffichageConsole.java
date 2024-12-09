@@ -1,7 +1,7 @@
 package view;
 
-import modele.PlateauObserver;
-import modele.Tuile;
+import model.PlateauObserver;
+import model.Tuile;
 
 public class AffichageConsole implements PlateauObserver {
 

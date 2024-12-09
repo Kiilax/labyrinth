@@ -1,4 +1,4 @@
-package modele;
+package model;
 
 // Classe pour les tuiles de type angle
 class TuileAngle extends Tuile {

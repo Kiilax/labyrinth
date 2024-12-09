@@ -1,9 +1,10 @@
 package view;
 
-import modele.*;
-import Controleur.*;
-
 import javax.swing.*;
+
+import controler.*;
+import model.*;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;

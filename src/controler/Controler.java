@@ -1,6 +1,6 @@
-package Controleur;
+package controler;
 
-import modele.*;
+import model.*;
 import view.Affichage;
 import view.PlateauPanel;
 

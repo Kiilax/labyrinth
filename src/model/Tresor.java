@@ -1,4 +1,4 @@
-package modele;
+package model;
 
 public enum Tresor {
     // creer 24 nom de tresors

@@ -1,4 +1,4 @@
-package modele;
+package model;
 
 import java.util.*;
 
@@ -35,21 +35,20 @@ public class Plateau {
     private void genererPlateauInitial(List<Tresor> listeTresors) {
         List<Tuile> toutesLesTuiles = new ArrayList<>();
         TuileFactory factory = new TuileFactory();
-    
-        // Cree toutes les tuiles 
+
+        // Cree toutes les tuiles
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 String type;
-    
+
                 if ((i == 0 && j == 0) || (i == 0 && j == 6) || (i == 6 && j == 0) || (i == 6 && j == 6)) {
-                    type = "L"; 
+                    type = "L";
                 } else if (i % 2 == 0 && j % 2 == 0) {
-                    type = "T"; 
+                    type = "T";
                 } else {
-                    type = "I"; 
+                    type = "I";
                 }
-    
-            
+
                 Tuile tuile;
                 if (type.equals("T")) {
                     tuile = factory.buildTuileT(new Random().nextInt(4)); // Orientation aléatoire
@@ -58,20 +57,20 @@ public class Plateau {
                 } else {
                     tuile = factory.buildTuileDroite(new Random().nextInt(2)); // Orientation aléatoire
                 }
-    
+
                 toutesLesTuiles.add(tuile);
             }
         }
-    
+
         // Donner tresor au 24 tuilles
         Iterator<Tresor> tresorIterator = listeTresors.iterator();
         for (int i = 0; i < 24 && tresorIterator.hasNext(); i++) {
             toutesLesTuiles.get(i).setTresor(tresorIterator.next());
         }
-    
+
         // Mélanger
         Collections.shuffle(toutesLesTuiles);
-    
+
         // Remplir la grille avec les tuiles
         int index = 0;
         for (int i = 0; i < 7; i++) {
@@ -79,7 +78,7 @@ public class Plateau {
                 grille[i][j] = toutesLesTuiles.get(index++);
             }
         }
-    
+
         // tuile supplémentaire
         this.tuileSupplementaire = factory.buildTuileT(new Random().nextInt(4));
     }
