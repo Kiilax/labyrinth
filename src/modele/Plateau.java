@@ -33,32 +33,23 @@ public class Plateau {
     }
 
     private void genererPlateauInitial(List<Tresor> listeTresors) {
-        List<int[]> positionsDisponibles = new ArrayList<>();
-
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                positionsDisponibles.add(new int[] { i, j });
-            }
-        }
-
-        Collections.shuffle(positionsDisponibles);
-
-        Iterator<Tresor> tresorIterator = listeTresors.iterator();
+        List<Tuile> toutesLesTuiles = new ArrayList<>();
         TuileFactory factory = new TuileFactory();
-
+    
+        // Cree toutes les tuiles 
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 String type;
-
+    
                 if ((i == 0 && j == 0) || (i == 0 && j == 6) || (i == 6 && j == 0) || (i == 6 && j == 6)) {
-                    type = "L"; // Croisements fixes pour coins
+                    type = "L"; 
                 } else if (i % 2 == 0 && j % 2 == 0) {
-                    type = "T"; // Croisements internes
+                    type = "T"; 
                 } else {
-                    type = "I"; // Angles pour autres cas
+                    type = "I"; 
                 }
-
-                // Création de la tuile
+    
+            
                 Tuile tuile;
                 if (type.equals("T")) {
                     tuile = factory.buildTuileT(new Random().nextInt(4)); // Orientation aléatoire
@@ -67,18 +58,30 @@ public class Plateau {
                 } else {
                     tuile = factory.buildTuileDroite(new Random().nextInt(2)); // Orientation aléatoire
                 }
-
-                if (tresorIterator.hasNext()) {
-                    positionsDisponibles.remove(0);
-
-                    tuile.setTresor(tresorIterator.next());
-                }
-
-                // Ajouter la tuile au plateau
-                grille[i][j] = tuile;
+    
+                toutesLesTuiles.add(tuile);
             }
         }
-        this.tuileSupplementaire = new TuileT(new Random().nextInt(4));
+    
+        // Assigner les trésors aux 24 premières tuiles
+        Iterator<Tresor> tresorIterator = listeTresors.iterator();
+        for (int i = 0; i < 24 && tresorIterator.hasNext(); i++) {
+            toutesLesTuiles.get(i).setTresor(tresorIterator.next());
+        }
+    
+        // Mélanger toutes les tuiles
+        Collections.shuffle(toutesLesTuiles);
+    
+        // Remplir la grille avec les tuiles mélangées
+        int index = 0;
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                grille[i][j] = toutesLesTuiles.get(index++);
+            }
+        }
+    
+        // Générer la tuile supplémentaire
+        this.tuileSupplementaire = factory.buildTuileT(new Random().nextInt(4));
     }
 
     /**
