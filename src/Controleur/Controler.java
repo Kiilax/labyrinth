@@ -1,7 +1,5 @@
 package Controleur;
 
-import java.io.IOException;
-
 import modele.*;
 import view.Affichage;
 import view.PlateauPanel;
