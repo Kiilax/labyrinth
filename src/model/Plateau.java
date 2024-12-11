@@ -33,54 +33,55 @@ public class Plateau {
     }
 
     private void genererPlateauInitial(List<Tresor> listeTresors) {
-        List<Tuile> toutesLesTuiles = new ArrayList<>();
         TuileFactory factory = new TuileFactory();
 
         // Cree toutes les tuiles
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                String type;
-
-                if ((i == 0 && j == 0) || (i == 0 && j == 6) || (i == 6 && j == 0) || (i == 6 && j == 6)) {
-                    type = "L";
-                } else if (i % 2 == 0 && j % 2 == 0) {
-                    type = "T";
-                } else {
-                    type = "I";
-                }
-
-                Tuile tuile;
-                if (type.equals("T")) {
-                    tuile = factory.buildTuileT(new Random().nextInt(4)); // Orientation aléatoire
-                } else if (type.equals("L")) {
-                    tuile = factory.buildTuileAngle(new Random().nextInt(4)); // Orientation aléatoire
-                } else {
-                    tuile = factory.buildTuileDroite(new Random().nextInt(2)); // Orientation aléatoire
-                }
-
-                toutesLesTuiles.add(tuile);
+                genererTuile(i, j);
             }
         }
-
-        // Donner tresor au 24 tuilles
-        Iterator<Tresor> tresorIterator = listeTresors.iterator();
-        for (int i = 0; i < 24 && tresorIterator.hasNext(); i++) {
-            toutesLesTuiles.get(i).setTresor(tresorIterator.next());
-        }
-
-        // Mélanger
-        Collections.shuffle(toutesLesTuiles);
-
-        // Remplir la grille avec les tuiles
-        int index = 0;
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                grille[i][j] = toutesLesTuiles.get(index++);
-            }
-        }
-
         // tuile supplémentaire
         this.tuileSupplementaire = factory.buildTuileT(new Random().nextInt(4));
+    }
+
+    public void genererTuile(int y, int x) {
+        TuileFactory factory = new TuileFactory();
+        if (x == 0 && y == 0) {
+            grille[x][y] = factory.buildTuileAngle(1);
+        } else if (x == 0 && y == 6) {
+            grille[x][y] = factory.buildTuileAngle(2);
+        } else if (x == 6 && y == 0) {
+            grille[x][y] = factory.buildTuileAngle(0);
+        } else if (x == 6 && y == 6) {
+            grille[x][y] = factory.buildTuileAngle(3);
+        } else if (x == 2 && y == 0) {
+            grille[x][y] = factory.buildTuileT(0);
+        } else if (x == 4 && y == 0) {
+            grille[x][y] = factory.buildTuileT(0);
+        } else if (x == 2 && y == 6) {
+            grille[x][y] = factory.buildTuileT(2);
+        } else if (x == 4 && y == 6) {
+            grille[x][y] = factory.buildTuileT(2);
+        } else if (x == 0 && y == 2) {
+            grille[x][y] = factory.buildTuileT(1);
+        } else if (x == 0 && y == 4) {
+            grille[x][y] = factory.buildTuileT(1);
+        } else if (x == 6 && y == 2) {
+            grille[x][y] = factory.buildTuileT(3);
+        } else if (x == 6 && y == 4) {
+            grille[x][y] = factory.buildTuileT(3);
+        } else if (x == 2 && y == 2) {
+            grille[x][y] = factory.buildTuileT(0);
+        } else if (x == 4 && y == 2) {
+            grille[x][y] = factory.buildTuileT(3);
+        } else if (x == 2 && y == 4) {
+            grille[x][y] = factory.buildTuileT(1);
+        } else if (x == 4 && y == 4) {
+            grille[x][y] = factory.buildTuileT(2);
+        } else {
+            grille[x][y] = factory.buildTuileDroite(new Random().nextInt(2));
+        }
     }
 
     /**
