@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.Stack;
 
 public class Joueur {
-    private String nom;
-    private Position position;
-    private Stack<Tresor> tresors;
-    private ArrayList<JoueurObserver> observers = new ArrayList<>();
+    private final String nom;
+    private final Position position;
+    private final Stack<Tresor> tresors;
+    private final ArrayList<JoueurObserver> observers = new ArrayList<>();
 
     public Joueur(String nom, Stack<Tresor> tresors, Position position) {
         this.nom = nom;

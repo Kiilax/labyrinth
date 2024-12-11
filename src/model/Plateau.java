@@ -3,9 +3,9 @@ package model;
 import java.util.*;
 
 public class Plateau {
-    private Tuile[][] grille;
+    private final Tuile[][] grille;
     private Tuile tuileSupplementaire;
-    private ArrayList<PlateauObserver> observers = new ArrayList<>();
+    private final ArrayList<PlateauObserver> observers = new ArrayList<>();
 
     public Plateau(ArrayList<Tresor> tresor) {
         this.grille = new Tuile[7][7];
@@ -49,14 +49,11 @@ public class Plateau {
                     type = "I";
                 }
 
-                Tuile tuile;
-                if (type.equals("T")) {
-                    tuile = factory.buildTuileT(new Random().nextInt(4)); // Orientation aléatoire
-                } else if (type.equals("L")) {
-                    tuile = factory.buildTuileAngle(new Random().nextInt(4)); // Orientation aléatoire
-                } else {
-                    tuile = factory.buildTuileDroite(new Random().nextInt(2)); // Orientation aléatoire
-                }
+                Tuile tuile = switch (type) {
+                    case "T" -> factory.buildTuileT(new Random().nextInt(4)); // Orientation aléatoire
+                    case "L" -> factory.buildTuileAngle(new Random().nextInt(4)); // Orientation aléatoire
+                    default -> factory.buildTuileDroite(new Random().nextInt(2)); // Orientation aléatoire
+                };
 
                 toutesLesTuiles.add(tuile);
             }
@@ -125,23 +122,13 @@ public class Plateau {
         Tuile tuileActuelle = grille[actuelle.getX()][actuelle.getY()];
         Tuile tuileNouvelle = grille[nouvelle.getX()][nouvelle.getY()];
 
-        Direction traversableTuileSuivante;
-        switch (direction) {
-            case HAUT:
-                traversableTuileSuivante = Direction.BAS;
-                break;
-            case BAS:
-                traversableTuileSuivante = Direction.HAUT;
-                break;
-            case GAUCHE:
-                traversableTuileSuivante = Direction.DROITE;
-                break;
-            case DROITE:
-                traversableTuileSuivante = Direction.GAUCHE;
-                break;
-            default:
-                traversableTuileSuivante = null;
-        }
+        Direction traversableTuileSuivante = switch (direction) {
+            case HAUT -> Direction.BAS;
+            case BAS -> Direction.HAUT;
+            case GAUCHE -> Direction.DROITE;
+            case DROITE -> Direction.GAUCHE;
+            default -> null;
+        };
 
         if (!tuileActuelle.isTraversable(direction)) {
             System.out.println("Déplacement bloqué :");
