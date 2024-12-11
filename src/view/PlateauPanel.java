@@ -14,6 +14,8 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
     private final String tuileI;
     private final String tuileT;
     private final Controler controler;
+    private final JLabel[][] tuiles = new JLabel[7][7];
+    private JLabel tuileSupplementaire = new JLabel();
 
     public PlateauPanel(Controler controler) {
         this.controler = controler;
@@ -34,129 +36,75 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         for (int i = 0; i < 10; i++) {
             switch (i) {
                 case 2 -> {
-                    JButton button2 = new JButton("v");
-                    button2.setBorder(BorderFactory.createEmptyBorder());
-                    button2.addActionListener(e -> {
-                        controler.moveDown(1);
-                    });
-                    add(button2);
+                    createBtnMoveDown(1, "v");
                 }
                 case 4 -> {
-                    JButton button4 = new JButton("v");
-                    button4.setBorder(BorderFactory.createEmptyBorder());
-                    button4.addActionListener(e -> {
-                        controler.moveDown(3);
-                    });
-                    add(button4);
+                    createBtnMoveDown(3, "v");
                 }
                 case 6 -> {
-                    JButton button6 = new JButton("v");
-                    button6.setBorder(BorderFactory.createEmptyBorder());
-                    button6.addActionListener(e -> {
-                        controler.moveDown(5);
-                    });
-                    add(button6);
+                    createBtnMoveDown(5, "v");
                 }
                 default -> {
-                    JLabel label = new JLabel();
-                    label.setBorder(BorderFactory.createEmptyBorder());
-                    add(label);
+                    createLbl();
                 }
             }
         }
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 switch (plateau[i][j].getType()) {
-                    case "L" -> createTuile(plateau[i][j].getOrientation(), tuileL);
-                    case "I" -> createTuile(plateau[i][j].getOrientation(), tuileI);
-                    default -> createTuile(plateau[i][j].getOrientation(), tuileT);
+                    case "L" -> createTuile(plateau[i][j].getOrientation(), tuileL, i, j);
+                    case "I" -> createTuile(plateau[i][j].getOrientation(), tuileI, i, j);
+                    default -> createTuile(plateau[i][j].getOrientation(), tuileT, i, j);
                 }
             }
             switch (i) {
                 case 1 -> {
-                    JButton button = new JButton("<");
-                    button.setBorder(BorderFactory.createEmptyBorder());
-                    button.addActionListener(e -> {
-                        controler.moveLeft(1);
-                    });
-                    add(button);
-                    JLabel label = new JLabel();
-                    label.setBorder(BorderFactory.createEmptyBorder());
-                    add(label);
+                    createBtnMoveLeft(1, "<");
+                    createLbl();
                 }
                 case 3 -> {
-                    JButton button = new JButton("<");
-                    button.setBorder(BorderFactory.createEmptyBorder());
-                    button.addActionListener(e -> {
-                        controler.moveLeft(3);
-                    });
-                    add(button);
-                    JLabel label = new JLabel();
-                    label.setBorder(BorderFactory.createEmptyBorder());
-                    add(label);
+                    createBtnMoveLeft(3, "<");
+                    createLbl();
                 }
                 case 5 -> {
-                    JButton button = new JButton("<");
-                    button.setBorder(BorderFactory.createEmptyBorder());
-                    button.addActionListener(e -> {
-                        controler.moveLeft(5);
-                    });
-                    add(button);
-                    JLabel label = new JLabel();
-                    label.setBorder(BorderFactory.createEmptyBorder());
-                    add(label);
+                    createBtnMoveLeft(5, "<");
+                    createLbl();
                 }
                 case 0 -> {
-                    JLabel label = new JLabel();
-                    label.setBorder(BorderFactory.createEmptyBorder());
-                    add(label);
-                    JButton button = new JButton(">");
-                    button.setBorder(BorderFactory.createEmptyBorder());
-                    button.addActionListener(e -> {
-                        controler.moveRight(1);
-                    });
-                    add(button);
+                    createLbl();
+                    createBtnMoveRight(1, ">");
                 }
                 case 2 -> {
-                    JLabel label = new JLabel();
-                    label.setBorder(BorderFactory.createEmptyBorder());
-                    add(label);
-                    JButton button = new JButton(">");
-                    button.setBorder(BorderFactory.createEmptyBorder());
-                    button.addActionListener(e -> {
-                        controler.moveRight(3);
-                    });
-                    add(button);
+                    createLbl();
+                    createBtnMoveRight(3, ">");
                 }
                 case 4 -> {
-                    JLabel label = new JLabel();
-                    label.setBorder(BorderFactory.createEmptyBorder());
-                    add(label);
-                    JButton button = new JButton(">");
-                    button.setBorder(BorderFactory.createEmptyBorder());
-                    button.addActionListener(e -> {
-                        controler.moveRight(5);
-                    });
-                    add(button);
+                    createLbl();
+                    createBtnMoveRight(5, ">");
                 }
             }
         }
         for (int i = 0; i < 9; i++) {
-            if (i == 3 || i == 5 || i == 7) {
-                JButton button = new JButton("^");
-                button.setBorder(BorderFactory.createEmptyBorder());
-                add(button);
-            } else {
-                JLabel label = new JLabel();
-                label.setBorder(BorderFactory.createEmptyBorder());
-                add(label);
+            switch (i) {
+                case 3 -> {
+                    createBtnMoveUp(1, "^");
+                }
+                case 5 -> {
+                    createBtnMoveUp(3, "^");
+                }
+                case 7 -> {
+                    createBtnMoveUp(5, "^");
+                }
+                default -> {
+                    createLbl();
+                }
             }
         }
 
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuile(tuileSupplementaire.getOrientation(), tuileL);
-            case "I" -> createTuile(tuileSupplementaire.getOrientation(), tuileI);
-            default -> createTuile(tuileSupplementaire.getOrientation(), tuileT);
+            case "L" -> createTuile(tuileSupplementaire.getOrientation(), tuileL, 10, 10);
+            case "I" -> createTuile(tuileSupplementaire.getOrientation(), tuileI, 10, 10);
+            default -> createTuile(tuileSupplementaire.getOrientation(), tuileT, 10, 10);
         }
 
         revalidate();
@@ -164,7 +112,49 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         setVisible(true);
     }
 
-    private void createTuile(int orientation, String imgPath) {
+    private void createBtnMoveLeft(int index, String text) {
+        JButton button = new JButton(text);
+        button.setBorder(BorderFactory.createEmptyBorder());
+        button.addActionListener(e -> {
+            controler.moveLeft(index);
+        });
+        add(button);
+    }
+
+    private void createBtnMoveRight(int index, String text) {
+        JButton button = new JButton(text);
+        button.setBorder(BorderFactory.createEmptyBorder());
+        button.addActionListener(e -> {
+            controler.moveRight(index);
+        });
+        add(button);
+    }
+
+    private void createBtnMoveUp(int index, String text) {
+        JButton button = new JButton(text);
+        button.setBorder(BorderFactory.createEmptyBorder());
+        button.addActionListener(e -> {
+            controler.moveUp(index);
+        });
+        add(button);
+    }
+
+    private void createBtnMoveDown(int index, String text) {
+        JButton button = new JButton(text);
+        button.setBorder(BorderFactory.createEmptyBorder());
+        button.addActionListener(e -> {
+            controler.moveDown(index);
+        });
+        add(button);
+    }
+
+    private void createLbl() {
+        JLabel label = new JLabel();
+        label.setBorder(BorderFactory.createEmptyBorder());
+        add(label);
+    }
+
+    private void createTuile(int orientation, String imgPath, int i, int j) {
         JLabel label = new JLabel();
         BufferedImage img = null;
         try {
@@ -201,6 +191,11 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             label.setIcon(new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
         }
         label.setBorder(BorderFactory.createEmptyBorder());
+        if (i == 10 && j == 10) {
+            this.tuileSupplementaire = label;
+        } else {
+            tuiles[i][j] = label;
+        }
         add(label);
     }
 
