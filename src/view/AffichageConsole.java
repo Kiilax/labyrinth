@@ -5,12 +5,13 @@ import model.Tuile;
 
 public class AffichageConsole implements PlateauObserver {
 
+    @Override
     public void updatePlateau(Tuile tuile[][], Tuile tuileSupplementaire) {
         System.out.println("\n TRESORS DU PLATEAU\n");
-        for (int i = 0; i < tuile.length; i++) {
-            for (int j = 0; j < tuile[i].length; j++) {
-                if (tuile[i][j] != null) {
-                    System.out.print(tuile[i][j].getTresor() + " ");
+        for (Tuile[] row : tuile) {
+            for (Tuile t : row) {
+                if (t != null) {
+                    System.out.print(t.getTresor() + " ");
                 } else {
                     System.out.print("X ");
                 }
@@ -19,10 +20,10 @@ public class AffichageConsole implements PlateauObserver {
         }
 
         System.out.println("\nORIENTATION DES TUILES\n");
-        for (int i = 0; i < tuile.length; i++) {
-            for (int j = 0; j < tuile[i].length; j++) {
-                if (tuile[i][j] != null) {
-                    System.out.print(tuile[i][j].getOrientation() + " ");
+        for (Tuile[] row : tuile) {
+            for (Tuile t : row) {
+                if (t != null) {
+                    System.out.print(t.getOrientation() + " ");
                 } else {
                     System.out.print("X ");
                 }
@@ -31,10 +32,10 @@ public class AffichageConsole implements PlateauObserver {
         }
 
         System.out.println("\nTYPE DES TUILES\n");
-        for (int i = 0; i < tuile.length; i++) {
-            for (int j = 0; j < tuile[i].length; j++) {
-                if (tuile[i][j] != null) {
-                    System.out.print(tuile[i][j].getType() + " ");
+        for (Tuile[] row : tuile) {
+            for (Tuile t : row) {
+                if (t != null) {
+                    System.out.print(t.getType() + " ");
                 } else {
                     System.out.print("X ");
                 }

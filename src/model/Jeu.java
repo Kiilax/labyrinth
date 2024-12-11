@@ -4,11 +4,11 @@ import java.util.*;
 
 public class Jeu {
     private Plateau plateau;
-    private LinkedList<Joueur> joueurs;
+    private final LinkedList<Joueur> joueurs;
     private Stack<Tresor> tresorsJoueurs;
 
     public Jeu() {
-        joueurs = new LinkedList<Joueur>();
+        joueurs = new LinkedList<>();
         createTresors();
         createJoueurs();
         createPlateau();
@@ -52,7 +52,7 @@ public class Jeu {
     }
 
     private void createPlateau() {
-        plateau = new Plateau(new ArrayList<Tresor>(Arrays.asList(Tresor.values())));
+        plateau = new Plateau(new ArrayList<>(Arrays.asList(Tresor.values())));
     }
 
     public void addPlateauObserver(PlateauObserver observer) {

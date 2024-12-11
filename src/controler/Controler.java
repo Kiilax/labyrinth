@@ -5,8 +5,8 @@ import view.Affichage;
 import view.PlateauPanel;
 
 public class Controler {
-    private Jeu jeu;
-    private PlateauPanel plateau;
+    private final Jeu jeu;
+    private final PlateauPanel plateau;
 
     public Controler() {
         jeu = new Jeu();

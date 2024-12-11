@@ -25,24 +25,25 @@ public class Position {
      */
     public void updatePosition(Direction direction) {
         switch (direction) {
-            case HAUT:
+            case HAUT -> {
                 if (this.y > 0)
                     this.y--;
-                break;
-            case BAS:
+            }
+            case BAS -> {
                 if (this.y < 6)
                     this.y++;
-                break;
-            case GAUCHE:
+            }
+            case GAUCHE -> {
                 if (this.x > 0)
                     this.x--;
-                break;
-            case DROITE:
+            }
+            case DROITE -> {
                 if (this.x < 6)
                     this.x++;
-                break;
-            default:
-                break;
+            }
+            default -> {
+                // No action needed
+            }
         }
     }
 
