@@ -6,7 +6,7 @@ import model.Tuile;
 public class AffichageConsole implements PlateauObserver {
 
     @Override
-    public void updatePlateau(Tuile tuile[][], Tuile tuileSupplementaire) {
+    public void updateAllPlateau(Tuile tuile[][], Tuile tuileSupplementaire) {
         System.out.println("\n TRESORS DU PLATEAU\n");
         for (Tuile[] row : tuile) {
             for (Tuile t : row) {
@@ -54,6 +54,14 @@ public class AffichageConsole implements PlateauObserver {
             }
             System.out.println();
         }
+    }
+
+    public void updateLigne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
+
+    }
+
+    public void updateColonne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
+
     }
 
 }

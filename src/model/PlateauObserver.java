@@ -1,5 +1,9 @@
 package model;
 
 public interface PlateauObserver {
-    void updatePlateau(Tuile[][] plateau, Tuile tuileSupplementaire);
+    void updateAllPlateau(Tuile[][] plateau, Tuile tuileSupplementaire);
+
+    void updateLigne(Tuile[][] plateau, Tuile tuileSupplementaire, int index);
+
+    void updateColonne(Tuile[][] plateau, Tuile tuileSupplementaire, int index);
 }

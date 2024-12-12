@@ -28,7 +28,19 @@ public class Plateau {
      */
     private void notifyPlateau() {
         for (PlateauObserver observer : observers) {
-            observer.updatePlateau(grille, tuileSupplementaire);
+            observer.updateAllPlateau(grille, tuileSupplementaire);
+        }
+    }
+
+    private void notifyLigne(int index) {
+        for (PlateauObserver observer : observers) {
+            observer.updateLigne(this.grille, this.tuileSupplementaire, index);
+        }
+    }
+
+    private void notifyColonne(int index) {
+        for (PlateauObserver observer : observers) {
+            observer.updateColonne(this.grille, this.tuileSupplementaire, index);
         }
     }
 
@@ -166,7 +178,7 @@ public class Plateau {
         }
 
         grille[ligne][0] = tuileTemp; // Insérer la tuile supplémentaire au début
-        notifyPlateau();
+        notifyLigne(ligne);
     }
 
     /**
@@ -188,7 +200,7 @@ public class Plateau {
         }
 
         grille[0][colonne] = tuileTemp; // Insérer la tuile supplémentaire au début
-        notifyPlateau();
+        notifyColonne(colonne);
     }
 
     /**
