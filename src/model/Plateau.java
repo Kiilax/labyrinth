@@ -7,7 +7,7 @@ public class Plateau {
     private Tuile tuileSupplementaire;
     private final ArrayList<PlateauObserver> observers = new ArrayList<>();
 
-    public Plateau(ArrayList<Tresor> tresor) {
+    public Plateau(Stack<Tresor> tresor) {
         this.grille = new Tuile[7][7];
         genererPlateauInitial(tresor);
     }
@@ -44,55 +44,106 @@ public class Plateau {
         }
     }
 
-    private void genererPlateauInitial(List<Tresor> listeTresors) {
+    private void genererPlateauInitial(Stack<Tresor> tresors) {
         TuileFactory factory = new TuileFactory();
 
         // Cree toutes les tuiles
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                genererTuile(i, j);
+                genererTuile(i, j, tresors);
             }
         }
         // tuile supplémentaire
         this.tuileSupplementaire = factory.buildTuileT(new Random().nextInt(4));
     }
 
-    public void genererTuile(int y, int x) {
+    public void genererTuile(int y, int x, Stack<Tresor> tresor) {
         TuileFactory factory = new TuileFactory();
         if (x == 0 && y == 0) {
             grille[x][y] = factory.buildTuileAngle(1);
+            if (tresor.size() != 0) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 0 && y == 6) {
             grille[x][y] = factory.buildTuileAngle(2);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 6 && y == 0) {
             grille[x][y] = factory.buildTuileAngle(0);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 6 && y == 6) {
             grille[x][y] = factory.buildTuileAngle(3);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 2 && y == 0) {
             grille[x][y] = factory.buildTuileT(0);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 4 && y == 0) {
             grille[x][y] = factory.buildTuileT(0);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 2 && y == 6) {
             grille[x][y] = factory.buildTuileT(2);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 4 && y == 6) {
             grille[x][y] = factory.buildTuileT(2);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 0 && y == 2) {
             grille[x][y] = factory.buildTuileT(1);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 0 && y == 4) {
             grille[x][y] = factory.buildTuileT(1);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 6 && y == 2) {
             grille[x][y] = factory.buildTuileT(3);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 6 && y == 4) {
             grille[x][y] = factory.buildTuileT(3);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 2 && y == 2) {
             grille[x][y] = factory.buildTuileT(0);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 4 && y == 2) {
             grille[x][y] = factory.buildTuileT(3);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 2 && y == 4) {
             grille[x][y] = factory.buildTuileT(1);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else if (x == 4 && y == 4) {
             grille[x][y] = factory.buildTuileT(2);
+            if (!tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         } else {
             grille[x][y] = factory.buildTuileDroite(new Random().nextInt(2));
+            if ((new Random().nextInt(2)) == 1 && !tresor.isEmpty()) {
+                grille[x][y].setTresor(tresor.pop());
+            }
         }
     }
 

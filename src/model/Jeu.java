@@ -52,7 +52,11 @@ public class Jeu {
     }
 
     private void createPlateau() {
-        plateau = new Plateau(new ArrayList<>(Arrays.asList(Tresor.values())));
+        Stack<Tresor> tresorsPlateau = new Stack<>();
+        for (Tresor tresor : Tresor.values()) {
+            tresorsPlateau.push(tresor);
+        }
+        plateau = new Plateau(tresorsPlateau);
     }
 
     public void addPlateauObserver(PlateauObserver observer) {
