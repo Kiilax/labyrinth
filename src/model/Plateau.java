@@ -47,21 +47,23 @@ public class Plateau {
     private void genererPlateauInitial(Stack<Tresor> tresors) {
         TuileFactory factory = new TuileFactory();
 
-        // Cree toutes les tuiles
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 genererTuile(i, j, tresors);
             }
         }
-        // tuile supplémentaire
         this.tuileSupplementaire = factory.buildTuileT(new Random().nextInt(4));
+
+        if (!tresors.isEmpty()) {
+            placerTresorsRestants(tresors);
+        }
     }
 
     public void genererTuile(int y, int x, Stack<Tresor> tresor) {
         TuileFactory factory = new TuileFactory();
         if (x == 0 && y == 0) {
             grille[x][y] = factory.buildTuileAngle(1);
-            if (tresor.size() != 0) {
+            if (!tresor.isEmpty()) {
                 grille[x][y].setTresor(tresor.pop());
             }
         } else if (x == 0 && y == 6) {
@@ -144,6 +146,25 @@ public class Plateau {
             if ((new Random().nextInt(2)) == 1 && !tresor.isEmpty()) {
                 grille[x][y].setTresor(tresor.pop());
             }
+        }
+    }
+
+    private void placerTresorsRestants(Stack<Tresor> tresors) {
+        Random random = new Random();
+        List<Tuile> tuilesLibres = new ArrayList<>();
+
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                if (grille[i][j].getTresor() == null) {
+                    tuilesLibres.add(grille[i][j]);
+                }
+            }
+        }
+
+        while (!tresors.isEmpty() && !tuilesLibres.isEmpty()) {
+            int index = random.nextInt(tuilesLibres.size());
+            Tuile tuile = tuilesLibres.remove(index);
+            tuile.setTresor(tresors.pop());
         }
     }
 
