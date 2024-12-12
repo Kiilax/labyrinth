@@ -32,6 +32,18 @@ public class Controler {
         jeu.deplacerLigne(index);
     }
 
+    public void movePlayerUp() {
+    }
+
+    public void movePlayerDown() {
+    }
+
+    public void movePlayerLeft() {
+    }
+
+    public void movePlayerRight() {
+    }
+
     public void rotateTuile() {
     }
 
