@@ -4,7 +4,6 @@ import controler.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
-import java.util.Random;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import model.*;
@@ -106,16 +105,16 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 switch (plateau[i][j].getType()) {
-                    case "L" -> createTuile(plateau[i][j].getOrientation(), tuileL, i, j);
-                    case "I" -> createTuile(plateau[i][j].getOrientation(), tuileI, i, j);
-                    default -> createTuile(plateau[i][j].getOrientation(), tuileT, i, j);
+                    case "L" -> createTuile(plateau[i][j], tuileL, i, j);
+                    case "I" -> createTuile(plateau[i][j], tuileI, i, j);
+                    default -> createTuile(plateau[i][j], tuileT, i, j);
                 }
             }
         }
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileL, 10, 10);
-            case "I" -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileI, 10, 10);
-            default -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileT, 10, 10);
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
+            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
         }
     }
 
@@ -123,15 +122,15 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
     public void updateLigne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
         for (int i = 0; i < 7; i++) {
             switch (plateau[index][i].getType()) {
-                case "L" -> createTuile(plateau[index][i].getOrientation(), tuileL, index, i);
-                case "I" -> createTuile(plateau[index][i].getOrientation(), tuileI, index, i);
-                default -> createTuile(plateau[index][i].getOrientation(), tuileT, index, i);
+                case "L" -> createTuile(plateau[index][i], tuileL, index, i);
+                case "I" -> createTuile(plateau[index][i], tuileI, index, i);
+                default -> createTuile(plateau[index][i], tuileT, index, i);
             }
         }
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileL, 10, 10);
-            case "I" -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileI, 10, 10);
-            default -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileT, 10, 10);
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
+            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
         }
     }
 
@@ -139,15 +138,15 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
     public void updateColonne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
         for (int i = 0; i < 7; i++) {
             switch (plateau[i][index].getType()) {
-                case "L" -> createTuile(plateau[i][index].getOrientation(), tuileL, i, index);
-                case "I" -> createTuile(plateau[i][index].getOrientation(), tuileI, i, index);
-                default -> createTuile(plateau[i][index].getOrientation(), tuileT, i, index);
+                case "L" -> createTuile(plateau[i][index], tuileL, i, index);
+                case "I" -> createTuile(plateau[i][index], tuileI, i, index);
+                default -> createTuile(plateau[i][index], tuileT, i, index);
             }
         }
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileL, 10, 10);
-            case "I" -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileI, 10, 10);
-            default -> createTuileSupp(tuileSupplementaire.getOrientation(), tuileT, 10, 10);
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
+            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
         }
     }
 
@@ -194,25 +193,20 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         add(label);
     }
 
-    private void createTuile(int orientation, String imgPath, int i, int j) {
+    private void createTuile(Tuile tuile, String imgPath, int i, int j) {
         BufferedImage img = null;
         try {
             img = ImageIO.read(new File(imgPath));
         } catch (IOException e) {
             e.printStackTrace();
         }
-        Random rand = new Random();
-        int random = rand.nextInt(2, 31);
-        if (random > 10) {
-
-            try {
-                img = merge(imgPath, "src/view/img/tresors/tresor_" + random + ".png");
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+        try {
+            img = merge(imgPath, "src/view/img/tresors/" + tuile.getTresor() + ".png");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
-        switch (orientation) {
+        switch (tuile.getOrientation()) {
             case 1 -> img = rotateClockwise(img);
             case 2 -> {
                 img = rotateClockwise(img);
@@ -235,25 +229,21 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         repaint();
     }
 
-    private void createTuileSupp(int orientation, String imgPath, int i, int j) {
+    private void createTuileSupp(Tuile tuile, String imgPath, int i, int j) {
         BufferedImage img = null;
         try {
             img = ImageIO.read(new File(imgPath));
         } catch (IOException e) {
             e.printStackTrace();
         }
-        Random rand = new Random();
-        int random = rand.nextInt(2, 31);
-        if (random > 10) {
 
-            try {
-                img = merge(imgPath, "src/view/img/tresors/tresor_" + random + ".png");
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+        try {
+            img = merge(imgPath, "src/view/img/tresors/" + tuile.getTresor() + ".png");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
-        switch (orientation) {
+        switch (tuile.getOrientation()) {
             case 1 -> img = rotateClockwise(img);
             case 2 -> {
                 img = rotateClockwise(img);
