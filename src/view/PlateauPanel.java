@@ -224,7 +224,8 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     private void createTuile(Tuile tuile, BufferedImage img, int colonne, int ligne) {
         try {
-            img = merge(img, "src/view/img/tresors/" + tuile.getTresor() + ".png");
+            if (tuile.getTresor() != null)
+                img = merge(img, "src/view/img/tresors/" + tuile.getTresor() + ".png");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -255,7 +256,8 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     private void createTuileSupp(Tuile tuile, BufferedImage img, int i, int j) {
         try {
-            img = merge(img, "src/view/img/tresors/" + tuile.getTresor() + ".png");
+            if (tuile.getTresor() != null)
+                img = merge(img, "src/view/img/tresors/" + tuile.getTresor() + ".png");
         } catch (IOException e) {
             e.printStackTrace();
         }
