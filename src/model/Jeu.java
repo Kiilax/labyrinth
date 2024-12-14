@@ -22,7 +22,7 @@ public class Jeu {
     }
 
     private void createJoueurs() {
-        Position posj4 = new Position(0, 6);
+        Position posj4 = new Position(6, 0);
         Stack<Tresor> tresorsJ4 = new Stack<>();
         for (int i = 0; i < 6; i++) {
             tresorsJ4.push(tresorsJoueurs.pop());
@@ -36,7 +36,7 @@ public class Jeu {
         }
         joueurs.push(new Joueur("J3", tresorsJ3, posj3));
 
-        Position posj2 = new Position(6, 0);
+        Position posj2 = new Position(0, 6);
         Stack<Tresor> tresorsJ2 = new Stack<>();
         for (int i = 0; i < 6; i++) {
             tresorsJ2.push(tresorsJoueurs.pop());
@@ -63,10 +63,17 @@ public class Jeu {
         plateau.addObserver(observer);
     }
 
-    public void addJoueursObserver(PlateauObserver observer) {
+    public void addJoueursObserverP(PlateauObserver observer) {
         for (Joueur joueur : joueurs) {
-            joueur.addObserver(observer);
+            joueur.addPlateauObserver(observer);
         }
+    }
+
+    public void addJoueursObserverJ(JoueurObserver observer) {
+        for (Joueur joueur : joueurs) {
+            joueur.addJoueursObserver(observer);
+        }
+        joueurs.peek().notifyJoueurObservers();
     }
 
     public void deplacerLigneDroite(int ligne) {
@@ -133,6 +140,7 @@ public class Jeu {
         Joueur actif = joueurs.peek();
         Position posJoueur = actif.getPosition();
         Tresor objectifJoueur = actif.getTresorActuel();
+        System.out.println("Objectif de " + actif.getNom() + " : " + objectifJoueur);
         boolean deplacementValide = plateau.deplacementJoueurValide(posJoueur, direction);
 
         if (deplacementValide) {
@@ -142,6 +150,8 @@ public class Jeu {
         Tresor tresor = plateau.getTresor(posJoueur);
         if (tresor == objectifJoueur) {
             actif.ramasserTresor();
+            switchJoueurActif();
+            joueurs.peek().notifyJoueurObservers();
         }
     }
 

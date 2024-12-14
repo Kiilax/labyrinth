@@ -16,7 +16,8 @@ public class Controler {
         new Affichage(plateau, joueur);
 
         jeu.addPlateauObserver(plateau);
-        jeu.addJoueursObserver(plateau);
+        jeu.addJoueursObserverP(plateau);
+        jeu.addJoueursObserverJ(joueur);
     }
 
     public void moveDown(int index) {

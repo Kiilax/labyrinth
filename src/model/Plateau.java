@@ -63,24 +63,12 @@ public class Plateau {
         TuileFactory factory = new TuileFactory();
         if (ligne == 0 && colonne == 0) {
             grille[ligne][colonne] = factory.buildTuileAngle(1);
-            if (!tresor.isEmpty()) {
-                grille[ligne][colonne].setTresor(tresor.pop());
-            }
         } else if (ligne == 0 && colonne == 6) {
             grille[ligne][colonne] = factory.buildTuileAngle(2);
-            if (!tresor.isEmpty()) {
-                grille[ligne][colonne].setTresor(tresor.pop());
-            }
         } else if (ligne == 6 && colonne == 0) {
             grille[ligne][colonne] = factory.buildTuileAngle(0);
-            if (!tresor.isEmpty()) {
-                grille[ligne][colonne].setTresor(tresor.pop());
-            }
         } else if (ligne == 6 && colonne == 6) {
             grille[ligne][colonne] = factory.buildTuileAngle(3);
-            if (!tresor.isEmpty()) {
-                grille[ligne][colonne].setTresor(tresor.pop());
-            }
         } else if (ligne == 2 && colonne == 0) {
             grille[ligne][colonne] = factory.buildTuileT(0);
             if (!tresor.isEmpty()) {
@@ -203,14 +191,11 @@ public class Plateau {
         nouvelle.updatePosition(direction);
 
         if (nouvelle.equals(actuelle)) {
-            System.out.println("Déplacement bloqué, limite du plateau atteinte.");
             return false;
         }
         // Récupération des tuiles actuelle et cible
         Tuile tuileActuelle = grille[actuelle.getLigne()][actuelle.getColonne()];
-        System.out.println("Tuile actuelle : ligne : " + actuelle.getLigne() + " colonne : " + actuelle.getColonne());
         Tuile tuileNouvelle = grille[nouvelle.getLigne()][nouvelle.getColonne()];
-        System.out.println("Tuile nouvelle : ligne : " + nouvelle.getLigne() + " colonne : " + nouvelle.getColonne());
 
         Direction traversableTuileSuivante = switch (direction) {
             case HAUT -> Direction.BAS;
@@ -318,6 +303,6 @@ public class Plateau {
      * @return le trésor s'il existe, null sinon
      */
     public Tresor getTresor(Position position) {
-        return grille[position.getColonne()][position.getLigne()].getTresor();
+        return grille[position.getLigne()][position.getColonne()].getTresor();
     }
 }

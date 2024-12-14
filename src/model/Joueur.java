@@ -7,7 +7,8 @@ public class Joueur {
     private final String nom;
     private final Position position;
     private final Stack<Tresor> tresors;
-    private final ArrayList<PlateauObserver> observers = new ArrayList<>();
+    private final ArrayList<PlateauObserver> observersP = new ArrayList<>();
+    private final ArrayList<JoueurObserver> observersJ = new ArrayList<>();
 
     public Joueur(String nom, Stack<Tresor> tresors, Position position) {
         this.nom = nom;
@@ -15,13 +16,23 @@ public class Joueur {
         this.tresors = tresors;
     }
 
-    public void addObserver(PlateauObserver observer) {
-        observers.add(observer);
-        notifyObservers(null);
+    public void addPlateauObserver(PlateauObserver observer) {
+        observersP.add(observer);
+        notifyPlateauObservers(null);
     }
 
-    private void notifyObservers(Position oldPosition) {
-        for (PlateauObserver observer : observers) {
+    public void addJoueursObserver(JoueurObserver observer) {
+        observersJ.add(observer);
+    }
+
+    public void notifyJoueurObservers() {
+        for (JoueurObserver observer : observersJ) {
+            observer.updateTresor(getTresorActuel());
+        }
+    }
+
+    private void notifyPlateauObservers(Position oldPosition) {
+        for (PlateauObserver observer : observersP) {
             observer.updatePlayerPosition(oldPosition, position, nom);
         }
     }
@@ -37,14 +48,18 @@ public class Joueur {
     public void deplacer(Direction direction) {
         Position oldPosition = new Position(position.getLigne(), position.getColonne());
         position.updatePosition(direction);
-        notifyObservers(oldPosition);
+        notifyPlateauObservers(oldPosition);
     }
 
     public Tresor getTresorActuel() {
-        return this.tresors.peek();
+        if (!tresors.empty())
+            return this.tresors.peek();
+        return null;
     }
 
     public void ramasserTresor() {
-        this.tresors.pop();
+        if (!tresors.empty())
+            this.tresors.pop();
+        notifyJoueurObservers();
     }
 }
