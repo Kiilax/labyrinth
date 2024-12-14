@@ -1,47 +1,54 @@
 package controler;
 
 import model.*;
-import view.Affichage;
-import view.PlateauPanel;
+import view.*;
 
 public class Controler {
     private final Jeu jeu;
     private final PlateauPanel plateau;
+    private final JoueurPanel joueur;
 
     public Controler() {
         jeu = new Jeu();
         plateau = new PlateauPanel(this);
-        new Affichage(plateau);
+        joueur = new JoueurPanel(this);
+
+        new Affichage(plateau, joueur);
 
         jeu.addPlateauObserver(plateau);
+        jeu.addJoueursObserver(plateau);
     }
 
     public void moveDown(int index) {
-        jeu.deplacerColonne(index);
+        jeu.deplacerColonneBas(index);
     }
 
     public void moveUp(int index) {
-        jeu.deplacerColonne(index);
+        jeu.deplacerColonneHaut(index);
     }
 
     public void moveLeft(int index) {
-        jeu.deplacerLigne(index);
+        jeu.deplacerLigneGauche(index);
     }
 
     public void moveRight(int index) {
-        jeu.deplacerLigne(index);
+        jeu.deplacerLigneDroite(index);
     }
 
     public void movePlayerUp() {
+        jeu.deplacerJoueurActif(Direction.HAUT);
     }
 
     public void movePlayerDown() {
+        jeu.deplacerJoueurActif(Direction.BAS);
     }
 
     public void movePlayerLeft() {
+        jeu.deplacerJoueurActif(Direction.GAUCHE);
     }
 
     public void movePlayerRight() {
+        jeu.deplacerJoueurActif(Direction.DROITE);
     }
 
     public void rotateTuile() {

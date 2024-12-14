@@ -1,7 +1,6 @@
 package view;
 
-import model.PlateauObserver;
-import model.Tuile;
+import model.*;
 
 public class AffichageConsole implements PlateauObserver {
 
@@ -62,6 +61,10 @@ public class AffichageConsole implements PlateauObserver {
 
     public void updateColonne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
 
+    }
+
+    public void updatePlayerPosition(Position oldPosition, Position position, String nom) {
+        System.out.println(nom + " est en position " + position);
     }
 
 }

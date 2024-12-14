@@ -47,9 +47,9 @@ public class Plateau {
     private void genererPlateauInitial(Stack<Tresor> tresors) {
         TuileFactory factory = new TuileFactory();
 
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                genererTuile(i, j, tresors);
+        for (int ligne = 0; ligne < 7; ligne++) {
+            for (int colonne = 0; colonne < 7; colonne++) {
+                genererTuile(colonne, ligne, tresors);
             }
         }
         this.tuileSupplementaire = factory.buildTuileT(new Random().nextInt(4));
@@ -59,92 +59,92 @@ public class Plateau {
         }
     }
 
-    public void genererTuile(int y, int x, Stack<Tresor> tresor) {
+    public void genererTuile(int colonne, int ligne, Stack<Tresor> tresor) {
         TuileFactory factory = new TuileFactory();
-        if (x == 0 && y == 0) {
-            grille[x][y] = factory.buildTuileAngle(1);
+        if (ligne == 0 && colonne == 0) {
+            grille[ligne][colonne] = factory.buildTuileAngle(1);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 0 && y == 6) {
-            grille[x][y] = factory.buildTuileAngle(2);
+        } else if (ligne == 0 && colonne == 6) {
+            grille[ligne][colonne] = factory.buildTuileAngle(2);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 6 && y == 0) {
-            grille[x][y] = factory.buildTuileAngle(0);
+        } else if (ligne == 6 && colonne == 0) {
+            grille[ligne][colonne] = factory.buildTuileAngle(0);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 6 && y == 6) {
-            grille[x][y] = factory.buildTuileAngle(3);
+        } else if (ligne == 6 && colonne == 6) {
+            grille[ligne][colonne] = factory.buildTuileAngle(3);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 2 && y == 0) {
-            grille[x][y] = factory.buildTuileT(0);
+        } else if (ligne == 2 && colonne == 0) {
+            grille[ligne][colonne] = factory.buildTuileT(0);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 4 && y == 0) {
-            grille[x][y] = factory.buildTuileT(0);
+        } else if (ligne == 4 && colonne == 0) {
+            grille[ligne][colonne] = factory.buildTuileT(0);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 2 && y == 6) {
-            grille[x][y] = factory.buildTuileT(2);
+        } else if (ligne == 2 && colonne == 6) {
+            grille[ligne][colonne] = factory.buildTuileT(2);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 4 && y == 6) {
-            grille[x][y] = factory.buildTuileT(2);
+        } else if (ligne == 4 && colonne == 6) {
+            grille[ligne][colonne] = factory.buildTuileT(2);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 0 && y == 2) {
-            grille[x][y] = factory.buildTuileT(1);
+        } else if (ligne == 0 && colonne == 2) {
+            grille[ligne][colonne] = factory.buildTuileT(1);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 0 && y == 4) {
-            grille[x][y] = factory.buildTuileT(1);
+        } else if (ligne == 0 && colonne == 4) {
+            grille[ligne][colonne] = factory.buildTuileT(1);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 6 && y == 2) {
-            grille[x][y] = factory.buildTuileT(3);
+        } else if (ligne == 6 && colonne == 2) {
+            grille[ligne][colonne] = factory.buildTuileT(3);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 6 && y == 4) {
-            grille[x][y] = factory.buildTuileT(3);
+        } else if (ligne == 6 && colonne == 4) {
+            grille[ligne][colonne] = factory.buildTuileT(3);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 2 && y == 2) {
-            grille[x][y] = factory.buildTuileT(0);
+        } else if (ligne == 2 && colonne == 2) {
+            grille[ligne][colonne] = factory.buildTuileT(0);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 4 && y == 2) {
-            grille[x][y] = factory.buildTuileT(3);
+        } else if (ligne == 4 && colonne == 2) {
+            grille[ligne][colonne] = factory.buildTuileT(3);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 2 && y == 4) {
-            grille[x][y] = factory.buildTuileT(1);
+        } else if (ligne == 2 && colonne == 4) {
+            grille[ligne][colonne] = factory.buildTuileT(1);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
-        } else if (x == 4 && y == 4) {
-            grille[x][y] = factory.buildTuileT(2);
+        } else if (ligne == 4 && colonne == 4) {
+            grille[ligne][colonne] = factory.buildTuileT(2);
             if (!tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
         } else {
-            grille[x][y] = factory.buildTuileDroite(new Random().nextInt(2));
+            grille[ligne][colonne] = factory.buildTuileDroite(new Random().nextInt(2));
             if ((new Random().nextInt(2)) == 1 && !tresor.isEmpty()) {
-                grille[x][y].setTresor(tresor.pop());
+                grille[ligne][colonne].setTresor(tresor.pop());
             }
         }
     }
@@ -153,10 +153,10 @@ public class Plateau {
         Random random = new Random();
         List<Tuile> tuilesLibres = new ArrayList<>();
 
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                if (grille[i][j].getTresor() == null) {
-                    tuilesLibres.add(grille[i][j]);
+        for (int ligne = 0; ligne < 7; ligne++) {
+            for (int colonne = 0; colonne < 7; colonne++) {
+                if (grille[ligne][colonne].getTresor() == null) {
+                    tuilesLibres.add(grille[ligne][colonne]);
                 }
             }
         }
@@ -176,16 +176,17 @@ public class Plateau {
      *                 une colonne
      */
     public void deplacerTuileSupplementaire(int index, Direction dircetion) {
-        if (dircetion == Direction.GAUCHE || dircetion == Direction.DROITE) {
-            if (index % 2 == 0) {
-                throw new IllegalArgumentException("Impossible de déplacer cette ligne !");
-            }
-            deplacerLigne(index);
-        } else {
-            if (index % 2 == 0) {
-                throw new IllegalArgumentException("Impossible de déplacer cette colonne !");
-            }
-            deplacerColonne(index);
+        if (index % 2 == 0) {
+            throw new IllegalArgumentException("Impossible de déplacer cette ligne !");
+        }
+        if (dircetion == Direction.DROITE) {
+            deplacerLigneDroite(index);
+        } else if (dircetion == Direction.GAUCHE) {
+            deplacerLigneGauche(index);
+        } else if (dircetion == Direction.HAUT) {
+            deplacerColonneHaut(index);
+        } else if (dircetion == Direction.BAS) {
+            deplacerColonneBas(index);
         }
     }
 
@@ -198,17 +199,18 @@ public class Plateau {
      */
     public boolean deplacementJoueurValide(Position actuelle, Direction direction) {
 
-        Position nouvelle = new Position(actuelle.getX(), actuelle.getY());
+        Position nouvelle = new Position(actuelle.getLigne(), actuelle.getColonne());
         nouvelle.updatePosition(direction);
 
         if (nouvelle.equals(actuelle)) {
             System.out.println("Déplacement bloqué, limite du plateau atteinte.");
             return false;
         }
-
         // Récupération des tuiles actuelle et cible
-        Tuile tuileActuelle = grille[actuelle.getX()][actuelle.getY()];
-        Tuile tuileNouvelle = grille[nouvelle.getX()][nouvelle.getY()];
+        Tuile tuileActuelle = grille[actuelle.getLigne()][actuelle.getColonne()];
+        System.out.println("Tuile actuelle : ligne : " + actuelle.getLigne() + " colonne : " + actuelle.getColonne());
+        Tuile tuileNouvelle = grille[nouvelle.getLigne()][nouvelle.getColonne()];
+        System.out.println("Tuile nouvelle : ligne : " + nouvelle.getLigne() + " colonne : " + nouvelle.getColonne());
 
         Direction traversableTuileSuivante = switch (direction) {
             case HAUT -> Direction.BAS;
@@ -236,7 +238,7 @@ public class Plateau {
      * 
      * @param ligne ligne de la tuile
      */
-    private void deplacerLigne(int ligne) {
+    private void deplacerLigneDroite(int ligne) {
         if (ligne < 0 || ligne >= grille.length) {
             throw new IllegalArgumentException("Ligne invalide.");
         }
@@ -253,12 +255,29 @@ public class Plateau {
         notifyLigne(ligne);
     }
 
+    private void deplacerLigneGauche(int ligne) {
+        if (ligne < 0 || ligne >= grille.length) {
+            throw new IllegalArgumentException("Ligne invalide.");
+        }
+
+        Tuile tuileTemp = tuileSupplementaire;
+        tuileSupplementaire = grille[ligne][0]; // Dernière tuile devient la tuile supplémentaire
+
+        // Décalage vers la gauche
+        for (int col = 0; col < grille[0].length - 1; col++) {
+            grille[ligne][col] = grille[ligne][col + 1];
+        }
+
+        grille[ligne][grille[0].length - 1] = tuileTemp; // Insérer la tuile supplémentaire à la fin
+        notifyLigne(ligne);
+    }
+
     /**
      * Déplacer la colonne de la grille vers le bas
      * 
      * @param colonne colonne de la tuile
      */
-    private void deplacerColonne(int colonne) {
+    private void deplacerColonneBas(int colonne) {
         if (colonne < 0 || colonne >= grille[0].length) {
             throw new IllegalArgumentException("Colonne invalide.");
         }
@@ -275,6 +294,23 @@ public class Plateau {
         notifyColonne(colonne);
     }
 
+    private void deplacerColonneHaut(int colonne) {
+        if (colonne < 0 || colonne >= grille[0].length) {
+            throw new IllegalArgumentException("Colonne invalide.");
+        }
+
+        Tuile tuileTemp = tuileSupplementaire;
+        tuileSupplementaire = grille[0][colonne]; // Dernière tuile devient la tuile supplémentaire
+
+        // Décalage vers le haut
+        for (int row = 0; row < grille.length - 1; row++) {
+            grille[row][colonne] = grille[row + 1][colonne];
+        }
+
+        grille[grille.length - 1][colonne] = tuileTemp; // Insérer la tuile supplémentaire à la fin
+        notifyColonne(colonne);
+    }
+
     /**
      * Récupérer le trésor de la tuile à une position donnée
      * 
@@ -282,6 +318,6 @@ public class Plateau {
      * @return le trésor s'il existe, null sinon
      */
     public Tresor getTresor(Position position) {
-        return grille[position.getY()][position.getX()].getTresor();
+        return grille[position.getColonne()][position.getLigne()].getTresor();
     }
 }

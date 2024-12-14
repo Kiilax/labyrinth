@@ -1,5 +1,5 @@
 package model;
 
 public interface JoueurObserver {
-    void update();
+    void update(Position position);
 }

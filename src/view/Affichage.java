@@ -5,13 +5,13 @@ import javax.swing.*;
 
 public class Affichage extends JFrame {
 
-    public Affichage(PlateauPanel gridPanel) {
+    public Affichage(PlateauPanel gridPanel, JoueurPanel joueurPanel) {
         setLayout(new FlowLayout());
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1650, 1080);
 
         add(gridPanel);
-        add(new JoueurPanel());
+        add(joueurPanel);
 
         setVisible(true);
     }

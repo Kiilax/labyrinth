@@ -7,7 +7,7 @@ public class Joueur {
     private final String nom;
     private final Position position;
     private final Stack<Tresor> tresors;
-    private final ArrayList<JoueurObserver> observers = new ArrayList<>();
+    private final ArrayList<PlateauObserver> observers = new ArrayList<>();
 
     public Joueur(String nom, Stack<Tresor> tresors, Position position) {
         this.nom = nom;
@@ -15,13 +15,14 @@ public class Joueur {
         this.tresors = tresors;
     }
 
-    public void addObserver(JoueurObserver observer) {
+    public void addObserver(PlateauObserver observer) {
         observers.add(observer);
+        notifyObservers(null);
     }
 
-    private void notifyObservers() {
-        for (JoueurObserver observer : observers) {
-            observer.update();
+    private void notifyObservers(Position oldPosition) {
+        for (PlateauObserver observer : observers) {
+            observer.updatePlayerPosition(oldPosition, position, nom);
         }
     }
 
@@ -34,8 +35,9 @@ public class Joueur {
     }
 
     public void deplacer(Direction direction) {
+        Position oldPosition = new Position(position.getLigne(), position.getColonne());
         position.updatePosition(direction);
-        notifyObservers();
+        notifyObservers(oldPosition);
     }
 
     public Tresor getTresorActuel() {

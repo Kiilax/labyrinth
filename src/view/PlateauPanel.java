@@ -9,11 +9,12 @@ import javax.swing.*;
 import model.*;
 
 public class PlateauPanel extends JPanel implements PlateauObserver {
-    private final String tuileL = "src/view/img/tuile_angle.png";
-    private final String tuileI = "src/view/img/tuile_line.png";
-    private final String tuileT = "src/view/img/tuile_T.png";
+    private BufferedImage tuileL = null;
+    private BufferedImage tuileI = null;
+    private BufferedImage tuileT = null;
     private final Controler controler;
     private JLabel[][] tuiles = new JLabel[7][7];
+    private BufferedImage[][] tuilesImage = new BufferedImage[7][7];
     private JLabel tuileSupplementaire = new JLabel();
 
     public PlateauPanel(Controler controler) {
@@ -24,6 +25,14 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         setLocation(0, 0);
         setLayout(new GridLayout(9, 9));
         setVisible(false);
+
+        try {
+            tuileL = ImageIO.read(new File("src/view/img/tuile_angle.png"));
+            tuileI = ImageIO.read(new File("src/view/img/tuile_line.png"));
+            tuileT = ImageIO.read(new File("src/view/img/tuile_T.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         for (int i = 0; i < 10; i++) {
             switch (i) {
@@ -41,15 +50,15 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
                 }
             }
         }
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
+        for (int ligne = 0; ligne < 7; ligne++) {
+            for (int colonne = 0; colonne < 7; colonne++) {
                 JLabel label = new JLabel();
                 label.setPreferredSize(new Dimension(100, 100));
                 label.setBorder(BorderFactory.createEmptyBorder());
-                tuiles[i][j] = label;
+                tuiles[ligne][colonne] = label;
                 add(label);
             }
-            switch (i) {
+            switch (ligne) {
                 case 1 -> {
                     createBtnMoveLeft(1, "<");
                     createLbl();
@@ -76,8 +85,8 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
                 }
             }
         }
-        for (int i = 0; i < 9; i++) {
-            switch (i) {
+        for (int colonne = 0; colonne < 9; colonne++) {
+            switch (colonne) {
                 case 3 -> {
                     createBtnMoveUp(1, "^");
                 }
@@ -102,12 +111,12 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     @Override
     public void updateAllPlateau(Tuile[][] plateau, Tuile tuileSupplementaire) {
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                switch (plateau[i][j].getType()) {
-                    case "L" -> createTuile(plateau[i][j], tuileL, i, j);
-                    case "I" -> createTuile(plateau[i][j], tuileI, i, j);
-                    default -> createTuile(plateau[i][j], tuileT, i, j);
+        for (int ligne = 0; ligne < 7; ligne++) {
+            for (int colonne = 0; colonne < 7; colonne++) {
+                switch (plateau[colonne][ligne].getType()) {
+                    case "L" -> createTuile(plateau[ligne][colonne], tuileL, colonne, ligne);
+                    case "I" -> createTuile(plateau[ligne][colonne], tuileI, colonne, ligne);
+                    default -> createTuile(plateau[ligne][colonne], tuileT, colonne, ligne);
                 }
             }
         }
@@ -120,11 +129,11 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     @Override
     public void updateLigne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
-        for (int i = 0; i < 7; i++) {
-            switch (plateau[index][i].getType()) {
-                case "L" -> createTuile(plateau[index][i], tuileL, index, i);
-                case "I" -> createTuile(plateau[index][i], tuileI, index, i);
-                default -> createTuile(plateau[index][i], tuileT, index, i);
+        for (int colonne = 0; colonne < 7; colonne++) {
+            switch (plateau[index][colonne].getType()) {
+                case "L" -> createTuile(plateau[index][colonne], tuileL, colonne, index);
+                case "I" -> createTuile(plateau[index][colonne], tuileI, colonne, index);
+                default -> createTuile(plateau[index][colonne], tuileT, colonne, index);
             }
         }
         switch (tuileSupplementaire.getType()) {
@@ -136,17 +145,37 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     @Override
     public void updateColonne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
-        for (int i = 0; i < 7; i++) {
-            switch (plateau[i][index].getType()) {
-                case "L" -> createTuile(plateau[i][index], tuileL, i, index);
-                case "I" -> createTuile(plateau[i][index], tuileI, i, index);
-                default -> createTuile(plateau[i][index], tuileT, i, index);
+        for (int ligne = 0; ligne < 7; ligne++) {
+            switch (plateau[ligne][index].getType()) {
+                case "L" -> createTuile(plateau[ligne][index], tuileL, index, ligne);
+                case "I" -> createTuile(plateau[ligne][index], tuileI, index, ligne);
+                default -> createTuile(plateau[ligne][index], tuileT, index, ligne);
             }
         }
         switch (tuileSupplementaire.getType()) {
             case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
             case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
             default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
+        }
+    }
+
+    @Override
+    public void updatePlayerPosition(Position oldPosition, Position position, String nom) {
+        BufferedImage img = tuilesImage[position.getLigne()][position.getColonne()];
+        try {
+            img = merge(img, "src/view/img/players/" + nom + ".png");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        tuiles[position.getLigne()][position.getColonne()].setIcon(
+                new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+        tuiles[position.getLigne()][position.getColonne()].setBorder(BorderFactory.createEmptyBorder());
+
+        if (oldPosition != null) {
+            img = tuilesImage[oldPosition.getLigne()][oldPosition.getColonne()];
+            tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setIcon(
+                    new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+            tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setBorder(BorderFactory.createEmptyBorder());
         }
     }
 
@@ -193,15 +222,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         add(label);
     }
 
-    private void createTuile(Tuile tuile, String imgPath, int i, int j) {
-        BufferedImage img = null;
+    private void createTuile(Tuile tuile, BufferedImage img, int colonne, int ligne) {
         try {
-            img = ImageIO.read(new File(imgPath));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        try {
-            img = merge(imgPath, "src/view/img/tresors/" + tuile.getTresor() + ".png");
+            img = merge(img, "src/view/img/tresors/" + tuile.getTresor() + ".png");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -221,24 +244,18 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             }
         }
         if (img != null) {
-            this.tuiles[i][j].setIcon(new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+            tuilesImage[ligne][colonne] = img;
+            this.tuiles[ligne][colonne].setIcon(new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
         }
-        this.tuiles[i][j].setBorder(BorderFactory.createEmptyBorder());
+        this.tuiles[ligne][colonne].setBorder(BorderFactory.createEmptyBorder());
 
         revalidate();
         repaint();
     }
 
-    private void createTuileSupp(Tuile tuile, String imgPath, int i, int j) {
-        BufferedImage img = null;
+    private void createTuileSupp(Tuile tuile, BufferedImage img, int i, int j) {
         try {
-            img = ImageIO.read(new File(imgPath));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            img = merge(imgPath, "src/view/img/tresors/" + tuile.getTresor() + ".png");
+            img = merge(img, "src/view/img/tresors/" + tuile.getTresor() + ".png");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -280,12 +297,11 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         return rotated;
     }
 
-    private static BufferedImage merge(String backgroundPath, String... foregroundPaths) throws IOException {
-        BufferedImage image1 = ImageIO.read(new File(backgroundPath));
-        BufferedImage mergedImage = new BufferedImage(image1.getWidth(), image1.getHeight(),
+    private static BufferedImage merge(BufferedImage oldImage, String... foregroundPaths) throws IOException {
+        BufferedImage mergedImage = new BufferedImage(oldImage.getWidth(), oldImage.getHeight(),
                 BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = mergedImage.createGraphics();
-        g2d.drawImage(image1, 0, 0, null);
+        g2d.drawImage(oldImage, 0, 0, null);
         g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER));
         for (String path : foregroundPaths) {
             BufferedImage image2 = ImageIO.read(new File(path));

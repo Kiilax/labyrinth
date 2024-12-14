@@ -63,35 +63,68 @@ public class Jeu {
         plateau.addObserver(observer);
     }
 
-    public void addJoueursObserver(JoueurObserver observer) {
+    public void addJoueursObserver(PlateauObserver observer) {
         for (Joueur joueur : joueurs) {
             joueur.addObserver(observer);
         }
     }
 
-    public void deplacerLigne(int ligne) {
+    public void deplacerLigneDroite(int ligne) {
         plateau.deplacerTuileSupplementaire(ligne, Direction.DROITE);
         for (Joueur joueur : joueurs) {
-            if (joueur.getPosition().getY() == ligne) {
-                joueur.deplacer(Direction.DROITE);
-                System.out.println(
-                        "Ligne déplacée, coordonnée du joueur : " + joueur.getNom() + " " + joueur.getPosition().getX()
-                                + " "
-                                + joueur.getPosition().getY());
+            if (joueur.getPosition().getLigne() == ligne) {
+                if (joueur.getPosition().getColonne() < 6) {
+                    joueur.deplacer(Direction.DROITE);
+                } else {
+                    for (int i = 0; i < 6; i++) {
+                        joueur.deplacer(Direction.GAUCHE);
+                    }
+                }
             }
         }
     }
 
-    public void deplacerColonne(int colonne) {
+    public void deplacerLigneGauche(int ligne) {
+        plateau.deplacerTuileSupplementaire(ligne, Direction.GAUCHE);
+        for (Joueur joueur : joueurs) {
+            if (joueur.getPosition().getLigne() == ligne) {
+                if (joueur.getPosition().getColonne() > 0) {
+                    joueur.deplacer(Direction.GAUCHE);
+                } else {
+                    for (int i = 0; i < 6; i++) {
+                        joueur.deplacer(Direction.DROITE);
+                    }
+                }
+            }
+        }
+    }
+
+    public void deplacerColonneBas(int colonne) {
         plateau.deplacerTuileSupplementaire(colonne, Direction.BAS);
         for (Joueur joueur : joueurs) {
-            if (joueur.getPosition().getX() == colonne) {
-                joueur.deplacer(Direction.BAS);
-                System.out.println(
-                        "Colonne déplacée, coordonnée du joueur : " + joueur.getNom() + " "
-                                + joueur.getPosition().getX()
-                                + " "
-                                + joueur.getPosition().getY());
+            if (joueur.getPosition().getColonne() == colonne) {
+                if (joueur.getPosition().getLigne() < 6) {
+                    joueur.deplacer(Direction.BAS);
+                } else {
+                    for (int i = 0; i < 6; i++) {
+                        joueur.deplacer(Direction.HAUT);
+                    }
+                }
+            }
+        }
+    }
+
+    public void deplacerColonneHaut(int colonne) {
+        plateau.deplacerTuileSupplementaire(colonne, Direction.HAUT);
+        for (Joueur joueur : joueurs) {
+            if (joueur.getPosition().getColonne() == colonne) {
+                if (joueur.getPosition().getLigne() > 0) {
+                    joueur.deplacer(Direction.HAUT);
+                } else {
+                    for (int i = 0; i < 6; i++) {
+                        joueur.deplacer(Direction.BAS);
+                    }
+                }
             }
         }
     }
