@@ -62,4 +62,12 @@ public class Joueur {
             this.tresors.pop();
         notifyJoueurObservers();
     }
+
+    public int getTresorsRestants() {
+        return tresors.size();
+    }
+
+    public int getTresorObtenus() {
+        return 6 - tresors.size();
+    }
 }
