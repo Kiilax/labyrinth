@@ -20,6 +20,7 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
     private int tresorsRestants;
     private int tresorsObtenus;
 
+    private BufferedImage imageJoueur = null;
     private BufferedImage imageTresor = null;
 
     public JoueurPanel(Controler controler) {
@@ -35,7 +36,14 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
         tresor.setPreferredSize(new Dimension(100, 100));
         tresor.setHorizontalAlignment(SwingConstants.CENTER);
 
-        joueurNomLabel = new JLabel("Nom du joueur : " + nom);
+        joueurNomLabel = new JLabel();
+        try {
+            imageJoueur = ImageIO.read(new File("src/view/img/players/" + nom + ".png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        joueurNomLabel.setIcon(new ImageIcon(imageJoueur.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+
         tresorsRestantsLabel = new JLabel("Trésors restants : " + tresorsRestants);
         tresorsObtenusLabel = new JLabel("Trésors obtenus : " + tresorsObtenus);
 
@@ -108,7 +116,13 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
         }
         this.tresor.setIcon(new ImageIcon(imageTresor.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
 
-        joueurNomLabel.setText("Nom du joueur : " + nom);
+        try {
+            imageJoueur = ImageIO.read(new File("src/view/img/players/" + nom + ".png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        joueurNomLabel.setIcon(new ImageIcon(imageJoueur.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+
         tresorsRestantsLabel.setText("Trésors restants : " + tresorsRestants);
         tresorsObtenusLabel.setText("Trésors obtenus : " + tresorObtenus);
     }
