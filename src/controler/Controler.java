@@ -56,6 +56,7 @@ public class Controler {
     }
 
     public void skipTurn() {
+        jeu.switchJoueurActif();
     }
 
     public void restartGame() {

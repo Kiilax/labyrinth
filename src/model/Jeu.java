@@ -151,11 +151,11 @@ public class Jeu {
         if (tresor == objectifJoueur) {
             actif.ramasserTresor();
             switchJoueurActif();
-            joueurs.peek().notifyJoueurObservers();
         }
     }
 
     public void switchJoueurActif() {
         joueurs.add(joueurs.pop());
+        joueurs.peek().notifyJoueurObservers();
     }
 }
