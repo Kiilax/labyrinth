@@ -25,7 +25,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         super();
         this.controler = controler;
         setBackground(Color.GRAY);
-        setSize(900, 900);
+        setSize(600, 600);
         setLocation(0, 0);
         setLayout(new GridLayout(9, 9));
         setVisible(false);
@@ -57,7 +57,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         for (int ligne = 0; ligne < 7; ligne++) {
             for (int colonne = 0; colonne < 7; colonne++) {
                 JLabel label = new JLabel();
-                label.setPreferredSize(new Dimension(100, 100));
+                label.setPreferredSize(new Dimension(66, 66));
                 label.setBorder(BorderFactory.createEmptyBorder());
                 tuiles[ligne][colonne] = label;
                 add(label);
@@ -106,7 +106,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             }
         }
         JLabel label = new JLabel();
-        label.setPreferredSize(new Dimension(100, 100));
+        label.setPreferredSize(new Dimension(66, 66));
         label.setBorder(BorderFactory.createEmptyBorder());
         tuileSupplementaire = label;
         add(label);
@@ -169,7 +169,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         if (oldPosition != null) {
             img = tuilesImage[oldPosition.getLigne()][oldPosition.getColonne()];
             tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setIcon(
-                    new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+                    new ImageIcon(img.getScaledInstance(66, 66, Image.SCALE_SMOOTH)));
             tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setBorder(BorderFactory.createEmptyBorder());
         }
 
@@ -205,7 +205,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             e.printStackTrace();
         }
         tuiles[position.getLigne()][position.getColonne()].setIcon(
-                new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+                new ImageIcon(img.getScaledInstance(66, 66, Image.SCALE_SMOOTH)));
         tuiles[position.getLigne()][position.getColonne()].setBorder(BorderFactory.createEmptyBorder());
     }
 
@@ -247,7 +247,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     private void createLbl() {
         JLabel label = new JLabel();
-        label.setPreferredSize(new Dimension(100, 100));
+        label.setPreferredSize(new Dimension(66, 66));
         label.setBorder(BorderFactory.createEmptyBorder());
         add(label);
     }
@@ -276,7 +276,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         }
         if (img != null) {
             tuilesImage[ligne][colonne] = img;
-            this.tuiles[ligne][colonne].setIcon(new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+            this.tuiles[ligne][colonne].setIcon(new ImageIcon(img.getScaledInstance(66, 66, Image.SCALE_SMOOTH)));
         }
         this.tuiles[ligne][colonne].setBorder(BorderFactory.createEmptyBorder());
 
@@ -307,7 +307,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             }
         }
         if (img != null) {
-            this.tuileSupplementaire.setIcon(new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+            this.tuileSupplementaire.setIcon(new ImageIcon(img.getScaledInstance(66, 66, Image.SCALE_SMOOTH)));
         }
         this.tuileSupplementaire.setBorder(BorderFactory.createEmptyBorder());
         revalidate();

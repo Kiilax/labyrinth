@@ -8,7 +8,7 @@ public class Affichage extends JFrame {
     public Affichage(PlateauPanel gridPanel, JoueurPanel joueurPanel) {
         setLayout(new FlowLayout());
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1650, 1080);
+        setSize(1000, 800);
 
         add(gridPanel);
         add(joueurPanel);
