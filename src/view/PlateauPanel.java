@@ -4,6 +4,8 @@ import controler.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
+import java.util.ArrayList;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import model.*;
@@ -12,10 +14,14 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
     private BufferedImage tuileL = null;
     private BufferedImage tuileI = null;
     private BufferedImage tuileT = null;
-    private final Controler controler;
-    private JLabel[][] tuiles = new JLabel[7][7];
     private BufferedImage[][] tuilesImage = new BufferedImage[7][7];
+
+    private final Controler controler;
+
+    private JLabel[][] tuiles = new JLabel[7][7];
     private JLabel tuileSupplementaire = new JLabel();
+
+    private Position[] joueursPositions = new Position[4];
 
     public PlateauPanel(Controler controler) {
         super();
@@ -161,6 +167,39 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     @Override
     public void updatePlayerPosition(Position oldPosition, Position position, String nom) {
+        BufferedImage img = null;
+        if (oldPosition != null) {
+            img = tuilesImage[oldPosition.getLigne()][oldPosition.getColonne()];
+            tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setIcon(
+                    new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+            tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setBorder(BorderFactory.createEmptyBorder());
+        }
+
+        switch (nom) {
+            case "J1":
+                joueursPositions[0] = position;
+                break;
+            case "J2":
+                joueursPositions[1] = position;
+                break;
+            case "J3":
+                joueursPositions[2] = position;
+                break;
+            case "J4":
+                joueursPositions[3] = position;
+                break;
+            default:
+                break;
+        }
+        for (int i = 0; i < 4; i++) {
+            if (joueursPositions[i] != null) {
+                createPlayerIcon(joueursPositions[i], "J" + (i + 1));
+            }
+        }
+
+    }
+
+    private void createPlayerIcon(Position position, String nom) {
         BufferedImage img = tuilesImage[position.getLigne()][position.getColonne()];
         try {
             img = merge(img, "src/view/img/players/" + nom + ".png");
@@ -170,13 +209,6 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         tuiles[position.getLigne()][position.getColonne()].setIcon(
                 new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
         tuiles[position.getLigne()][position.getColonne()].setBorder(BorderFactory.createEmptyBorder());
-
-        if (oldPosition != null) {
-            img = tuilesImage[oldPosition.getLigne()][oldPosition.getColonne()];
-            tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setIcon(
-                    new ImageIcon(img.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
-            tuiles[oldPosition.getLigne()][oldPosition.getColonne()].setBorder(BorderFactory.createEmptyBorder());
-        }
     }
 
     private void createBtnMoveLeft(int index, String text) {
