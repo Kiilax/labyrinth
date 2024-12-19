@@ -19,10 +19,16 @@ public class Jeu {
     }
 
     private void createTresors() {
-        tresorsJoueurs = new Stack<>();
+        ArrayList<Tresor> tresors = new ArrayList<>();
+
         for (Tresor tresor : Tresor.values()) {
-            tresorsJoueurs.push(tresor);
+            tresors.add(tresor);
         }
+
+        Collections.shuffle(tresors);
+
+        tresorsJoueurs = new Stack<>();
+        tresorsJoueurs.addAll(tresors);
     }
 
     private void createJoueurs() {
