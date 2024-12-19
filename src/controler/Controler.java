@@ -7,13 +7,14 @@ public class Controler {
     private final Jeu jeu;
     private final PlateauPanel plateau;
     private final JoueurPanel joueur;
+    private final Affichage affichage;
 
     public Controler() {
         jeu = new Jeu();
         plateau = new PlateauPanel(this);
         joueur = new JoueurPanel(this);
 
-        new Affichage(plateau, joueur);
+        affichage = new Affichage(plateau, joueur);
 
         jeu.addPlateauObserver(plateau);
         jeu.addJoueursObserverP(plateau);
@@ -59,6 +60,7 @@ public class Controler {
         jeu.switchJoueurActif();
     }
 
-    public void restartGame() {
+    public void closeGame() {
+        affichage.dispose();
     }
 }
