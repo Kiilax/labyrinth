@@ -6,9 +6,13 @@ public class Jeu {
     private Plateau plateau;
     private final LinkedList<Joueur> joueurs;
     private Stack<Tresor> tresorsJoueurs;
+    private boolean joueurDeplacable;
+    private boolean tuilePlacable;
 
     public Jeu() {
-        joueurs = new LinkedList<>();
+        this.joueurs = new LinkedList<>();
+        this.joueurDeplacable = false;
+        this.tuilePlacable = true;
         createTresors();
         createJoueurs();
         createPlateau();
@@ -77,14 +81,18 @@ public class Jeu {
     }
 
     public void deplacerLigneDroite(int ligne) {
-        plateau.deplacerTuileSupplementaire(ligne, Direction.DROITE);
-        for (Joueur joueur : joueurs) {
-            if (joueur.getPosition().getLigne() == ligne) {
-                if (joueur.getPosition().getColonne() < 6) {
-                    joueur.deplacer(Direction.DROITE);
-                } else {
-                    for (int i = 0; i < 6; i++) {
-                        joueur.deplacer(Direction.GAUCHE);
+        if (tuilePlacable) {
+            tuilePlacable = false;
+            joueurDeplacable = true;
+            plateau.deplacerTuileSupplementaire(ligne, Direction.DROITE);
+            for (Joueur joueur : joueurs) {
+                if (joueur.getPosition().getLigne() == ligne) {
+                    if (joueur.getPosition().getColonne() < 6) {
+                        joueur.deplacer(Direction.DROITE);
+                    } else {
+                        for (int i = 0; i < 6; i++) {
+                            joueur.deplacer(Direction.GAUCHE);
+                        }
                     }
                 }
             }
@@ -92,14 +100,18 @@ public class Jeu {
     }
 
     public void deplacerLigneGauche(int ligne) {
-        plateau.deplacerTuileSupplementaire(ligne, Direction.GAUCHE);
-        for (Joueur joueur : joueurs) {
-            if (joueur.getPosition().getLigne() == ligne) {
-                if (joueur.getPosition().getColonne() > 0) {
-                    joueur.deplacer(Direction.GAUCHE);
-                } else {
-                    for (int i = 0; i < 6; i++) {
-                        joueur.deplacer(Direction.DROITE);
+        if (tuilePlacable) {
+            tuilePlacable = false;
+            joueurDeplacable = true;
+            plateau.deplacerTuileSupplementaire(ligne, Direction.GAUCHE);
+            for (Joueur joueur : joueurs) {
+                if (joueur.getPosition().getLigne() == ligne) {
+                    if (joueur.getPosition().getColonne() > 0) {
+                        joueur.deplacer(Direction.GAUCHE);
+                    } else {
+                        for (int i = 0; i < 6; i++) {
+                            joueur.deplacer(Direction.DROITE);
+                        }
                     }
                 }
             }
@@ -107,14 +119,18 @@ public class Jeu {
     }
 
     public void deplacerColonneBas(int colonne) {
-        plateau.deplacerTuileSupplementaire(colonne, Direction.BAS);
-        for (Joueur joueur : joueurs) {
-            if (joueur.getPosition().getColonne() == colonne) {
-                if (joueur.getPosition().getLigne() < 6) {
-                    joueur.deplacer(Direction.BAS);
-                } else {
-                    for (int i = 0; i < 6; i++) {
-                        joueur.deplacer(Direction.HAUT);
+        if (tuilePlacable) {
+            tuilePlacable = false;
+            joueurDeplacable = true;
+            plateau.deplacerTuileSupplementaire(colonne, Direction.BAS);
+            for (Joueur joueur : joueurs) {
+                if (joueur.getPosition().getColonne() == colonne) {
+                    if (joueur.getPosition().getLigne() < 6) {
+                        joueur.deplacer(Direction.BAS);
+                    } else {
+                        for (int i = 0; i < 6; i++) {
+                            joueur.deplacer(Direction.HAUT);
+                        }
                     }
                 }
             }
@@ -122,14 +138,18 @@ public class Jeu {
     }
 
     public void deplacerColonneHaut(int colonne) {
-        plateau.deplacerTuileSupplementaire(colonne, Direction.HAUT);
-        for (Joueur joueur : joueurs) {
-            if (joueur.getPosition().getColonne() == colonne) {
-                if (joueur.getPosition().getLigne() > 0) {
-                    joueur.deplacer(Direction.HAUT);
-                } else {
-                    for (int i = 0; i < 6; i++) {
-                        joueur.deplacer(Direction.BAS);
+        if (tuilePlacable) {
+            tuilePlacable = false;
+            joueurDeplacable = true;
+            plateau.deplacerTuileSupplementaire(colonne, Direction.HAUT);
+            for (Joueur joueur : joueurs) {
+                if (joueur.getPosition().getColonne() == colonne) {
+                    if (joueur.getPosition().getLigne() > 0) {
+                        joueur.deplacer(Direction.HAUT);
+                    } else {
+                        for (int i = 0; i < 6; i++) {
+                            joueur.deplacer(Direction.BAS);
+                        }
                     }
                 }
             }
@@ -137,25 +157,29 @@ public class Jeu {
     }
 
     public void deplacerJoueurActif(Direction direction) {
-        Joueur actif = joueurs.peek();
-        Position posJoueur = actif.getPosition();
-        Tresor objectifJoueur = actif.getTresorActuel();
-        System.out.println("Objectif de " + actif.getNom() + " : " + objectifJoueur);
-        boolean deplacementValide = plateau.deplacementJoueurValide(posJoueur, direction);
+        if (joueurDeplacable) {
+            Joueur actif = joueurs.peek();
+            Position posJoueur = actif.getPosition();
+            Tresor objectifJoueur = actif.getTresorActuel();
+            System.out.println("Objectif de " + actif.getNom() + " : " + objectifJoueur);
+            boolean deplacementValide = plateau.deplacementJoueurValide(posJoueur, direction);
 
-        if (deplacementValide) {
-            actif.deplacer(direction);
-        }
+            if (deplacementValide) {
+                actif.deplacer(direction);
+            }
 
-        Tresor tresor = plateau.getTresor(posJoueur);
-        if (tresor == objectifJoueur) {
-            actif.ramasserTresor();
-            switchJoueurActif();
+            Tresor tresor = plateau.getTresor(posJoueur);
+            if (tresor == objectifJoueur) {
+                actif.ramasserTresor();
+                switchJoueurActif();
+            }
         }
     }
 
     public void switchJoueurActif() {
         joueurs.add(joueurs.pop());
         joueurs.peek().notifyJoueurObservers();
+        joueurDeplacable = false;
+        tuilePlacable = true;
     }
 }

@@ -7,6 +7,7 @@ public class Joueur {
     private final String nom;
     private final Position position;
     private final Stack<Tresor> tresors;
+
     private final ArrayList<PlateauObserver> observersP = new ArrayList<>();
     private final ArrayList<JoueurObserver> observersJ = new ArrayList<>();
 
