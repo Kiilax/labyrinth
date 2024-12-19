@@ -11,12 +11,33 @@ import java.io.File;
 import java.io.IOException;
 
 public class JoueurPanel extends JPanel implements JoueurObserver {
-    JLabel tresor = new JLabel();
+    private JLabel tresor;
+    private JLabel joueurNomLabel;
+    private JLabel tresorsRestantsLabel;
+    private JLabel tresorsObtenusLabel;
+
+    private String nom;
+    private int tresorsRestants;
+    private int tresorsObtenus;
+
     private BufferedImage imageTresor = null;
 
     public JoueurPanel(Controler controler) {
         setBackground(Color.WHITE);
-        setLayout(new BorderLayout());
+        setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+
+        nom = "J1";
+        tresorsRestants = 6;
+        tresorsObtenus = 0;
+
+        tresor = new JLabel();
+        tresor.setPreferredSize(new Dimension(100, 100));
+        tresor.setHorizontalAlignment(SwingConstants.CENTER);
+
+        joueurNomLabel = new JLabel("Nom du joueur : " + nom);
+        tresorsRestantsLabel = new JLabel("Trésors restants : " + tresorsRestants);
+        tresorsObtenusLabel = new JLabel("Trésors obtenus : " + tresorsObtenus);
 
         JButton btnUp = new JButton("^");
         btnUp.addActionListener(e -> {
@@ -35,18 +56,50 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
             controler.movePlayerDown();
         });
 
-        tresor = new JLabel();
-        tresor.setPreferredSize(new Dimension(100, 100));
-        add(btnUp, BorderLayout.NORTH);
-        add(btnRight, BorderLayout.EAST);
-        add(btnLeft, BorderLayout.WEST);
-        add(btnDown, BorderLayout.SOUTH);
+        JButton btnFinDuTour = new JButton("Fin du tour");
+        btnFinDuTour.addActionListener(e -> controler.skipTurn());
 
-        add(tresor, BorderLayout.CENTER);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 3;
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.insets = new Insets(5, 5, 5, 5);
+        add(joueurNomLabel, gbc);
+
+        gbc.gridy = 1;
+        add(tresorsRestantsLabel, gbc);
+
+        gbc.gridy = 2;
+        add(tresorsObtenusLabel, gbc);
+
+        gbc.gridy = 3;
+        gbc.gridwidth = 3;
+        add(tresor, gbc);
+
+        gbc.gridwidth = 1;
+        gbc.gridy = 4;
+        gbc.gridx = 1;
+        add(btnUp, gbc);
+
+        gbc.gridy = 5;
+        gbc.gridx = 0;
+        add(btnLeft, gbc);
+
+        gbc.gridx = 2;
+        add(btnRight, gbc);
+
+        gbc.gridy = 6;
+        gbc.gridx = 1;
+        add(btnDown, gbc);
+
+        gbc.gridy = 7;
+        gbc.gridx = 0;
+        gbc.gridwidth = 3;
+        add(btnFinDuTour, gbc);
     }
 
     @Override
-    public void updateTresor(Tresor tresor) {
+    public void updateTresor(Tresor tresor, String nom, int tresorObtenus, int tresorsRestants) {
         System.out.println("Tresor affiché : " + tresor);
         try {
             imageTresor = ImageIO.read(new File("src/view/img/tresors/" + tresor + ".png"));
@@ -54,6 +107,10 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
             e.printStackTrace();
         }
         this.tresor.setIcon(new ImageIcon(imageTresor.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+
+        joueurNomLabel.setText("Nom du joueur : " + nom);
+        tresorsRestantsLabel.setText("Trésors restants : " + tresorsRestants);
+        tresorsObtenusLabel.setText("Trésors obtenus : " + tresorObtenus);
     }
 
 }

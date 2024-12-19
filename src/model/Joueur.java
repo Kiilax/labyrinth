@@ -27,7 +27,7 @@ public class Joueur {
 
     public void notifyJoueurObservers() {
         for (JoueurObserver observer : observersJ) {
-            observer.updateTresor(getTresorActuel());
+            observer.updateTresor(getTresorActuel(), nom, getTresorObtenus(), getTresorsRestants());
         }
     }
 
@@ -60,7 +60,6 @@ public class Joueur {
     public void ramasserTresor() {
         if (!tresors.empty())
             this.tresors.pop();
-        notifyJoueurObservers();
     }
 
     public int getTresorsRestants() {
