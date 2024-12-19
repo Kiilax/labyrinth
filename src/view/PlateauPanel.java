@@ -4,8 +4,6 @@ import controler.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
-import java.util.ArrayList;
-
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import model.*;
