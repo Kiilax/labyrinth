@@ -48,24 +48,19 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
         tresorsObtenusLabel = new JLabel("Trésors obtenus : " + tresorsObtenus);
 
         JButton btnUp = new JButton("^");
-        btnUp.addActionListener(e -> {
-            controler.movePlayerUp();
-        });
+        btnUp.addActionListener(e -> controler.movePlayerUp());
         JButton btnRight = new JButton(">");
-        btnRight.addActionListener(e -> {
-            controler.movePlayerRight();
-        });
+        btnRight.addActionListener(e -> controler.movePlayerRight());
         JButton btnLeft = new JButton("<");
-        btnLeft.addActionListener(e -> {
-            controler.movePlayerLeft();
-        });
+        btnLeft.addActionListener(e -> controler.movePlayerLeft());
         JButton btnDown = new JButton("v");
-        btnDown.addActionListener(e -> {
-            controler.movePlayerDown();
-        });
+        btnDown.addActionListener(e -> controler.movePlayerDown());
 
         JButton btnFinDuTour = new JButton("Fin du tour");
         btnFinDuTour.addActionListener(e -> controler.skipTurn());
+
+        JButton btnRotate = new JButton("Rotate");
+        btnRotate.addActionListener(e -> controler.rotateTuile());
 
         gbc.gridx = 0;
         gbc.gridy = 0;
@@ -92,6 +87,10 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
         gbc.gridy = 5;
         gbc.gridx = 0;
         add(btnLeft, gbc);
+
+        gbc.gridy = 5;
+        gbc.gridx = 1;
+        add(btnRotate, gbc);
 
         gbc.gridx = 2;
         add(btnRight, gbc);

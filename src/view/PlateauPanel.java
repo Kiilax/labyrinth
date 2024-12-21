@@ -194,7 +194,14 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
                 createPlayerIcon(joueursPositions[i], "J" + (i + 1));
             }
         }
+    }
 
+    public void updateTuileSupp(Tuile tuileSupplementaire) {
+        switch (tuileSupplementaire.getType()) {
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
+            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
+        }
     }
 
     private void createPlayerIcon(Position position, String nom) {

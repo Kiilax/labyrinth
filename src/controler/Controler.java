@@ -54,6 +54,7 @@ public class Controler {
     }
 
     public void rotateTuile() {
+        jeu.rotateTuileSupplementaire();
     }
 
     public void skipTurn() {

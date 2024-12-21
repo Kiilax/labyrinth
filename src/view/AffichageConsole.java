@@ -67,4 +67,7 @@ public class AffichageConsole implements PlateauObserver {
         System.out.println(nom + " est en position " + position);
     }
 
+    public void updateTuileSupp(Tuile tuileSupplementaire) {
+        System.out.println("Tuile supplementaire : " + tuileSupplementaire);
+    }
 }

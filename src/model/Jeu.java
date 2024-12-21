@@ -188,4 +188,10 @@ public class Jeu {
         joueurDeplacable = false;
         tuilePlacable = true;
     }
+
+    public void rotateTuileSupplementaire() {
+        if (tuilePlacable) {
+            plateau.rotateTuileSupplementaire();
+        }
+    }
 }

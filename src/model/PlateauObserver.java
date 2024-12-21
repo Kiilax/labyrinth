@@ -8,4 +8,6 @@ public interface PlateauObserver {
     void updateColonne(Tuile[][] plateau, Tuile tuileSupplementaire, int index);
 
     void updatePlayerPosition(Position oldPosition, Position newPosition, String nom);
+
+    void updateTuileSupp(Tuile tuileSupplementaire);
 }

@@ -44,6 +44,12 @@ public class Plateau {
         }
     }
 
+    private void notifyTuileSupp() {
+        for (PlateauObserver observer : observers) {
+            observer.updateTuileSupp(this.tuileSupplementaire);
+        }
+    }
+
     private void genererPlateauInitial(Stack<Tresor> tresors) {
         TuileFactory factory = new TuileFactory();
 
@@ -304,5 +310,11 @@ public class Plateau {
      */
     public Tresor getTresor(Position position) {
         return grille[position.getLigne()][position.getColonne()].getTresor();
+    }
+
+    public void rotateTuileSupplementaire() {
+        tuileSupplementaire.tourner();
+        System.out.println("Tuile supplémentaire tournée.");
+        notifyTuileSupp();
     }
 }
