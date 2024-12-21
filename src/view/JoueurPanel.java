@@ -107,13 +107,16 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
 
     @Override
     public void updateTresor(Tresor tresor, String nom, int tresorObtenus, int tresorsRestants) {
-        System.out.println("Tresor affiché : " + tresor);
-        try {
-            imageTresor = ImageIO.read(new File("src/view/img/tresors/" + tresor + ".png"));
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (tresor != null) {
+            try {
+                imageTresor = ImageIO.read(new File("src/view/img/tresors/" + tresor + ".png"));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            this.tresor.setIcon(new ImageIcon(imageTresor.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
+        } else {
+            this.tresor.setIcon(null);
         }
-        this.tresor.setIcon(new ImageIcon(imageTresor.getScaledInstance(100, 100, Image.SCALE_SMOOTH)));
 
         try {
             imageJoueur = ImageIO.read(new File("src/view/img/players/" + nom + ".png"));

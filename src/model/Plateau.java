@@ -212,13 +212,9 @@ public class Plateau {
         };
 
         if (!tuileActuelle.isTraversable(direction)) {
-            System.out.println("Déplacement bloqué :");
-            System.out.println(" - Tuile actuelle non traversable côté " + direction);
             return false;
         }
         if (!tuileNouvelle.isTraversable(traversableTuileSuivante)) {
-            System.out.println("Déplacement bloqué :");
-            System.out.println(" - Tuile suivante non traversable côté " + traversableTuileSuivante);
             return false;
         }
         return true;
@@ -314,7 +310,6 @@ public class Plateau {
 
     public void rotateTuileSupplementaire() {
         tuileSupplementaire.tourner();
-        System.out.println("Tuile supplémentaire tournée.");
         notifyTuileSupp();
     }
 }
