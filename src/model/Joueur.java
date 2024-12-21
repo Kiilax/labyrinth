@@ -6,6 +6,7 @@ import java.util.Stack;
 public class Joueur {
     private final String nom;
     private final Position position;
+    private final Position positionInitiale;
     private final Stack<Tresor> tresors;
 
     private final ArrayList<PlateauObserver> observersP = new ArrayList<>();
@@ -13,6 +14,7 @@ public class Joueur {
 
     public Joueur(String nom, Stack<Tresor> tresors, Position position) {
         this.nom = nom;
+        this.positionInitiale = new Position(position.getLigne(), position.getColonne());
         this.position = position;
         this.tresors = tresors;
     }
@@ -38,6 +40,12 @@ public class Joueur {
         }
     }
 
+    public void deplacer(Direction direction) {
+        Position oldPosition = new Position(position.getLigne(), position.getColonne());
+        position.updatePosition(direction);
+        notifyPlateauObservers(oldPosition);
+    }
+
     public String getNom() {
         return nom;
     }
@@ -46,10 +54,8 @@ public class Joueur {
         return position;
     }
 
-    public void deplacer(Direction direction) {
-        Position oldPosition = new Position(position.getLigne(), position.getColonne());
-        position.updatePosition(direction);
-        notifyPlateauObservers(oldPosition);
+    public Position getPositionInitiale() {
+        return positionInitiale;
     }
 
     public Tresor getTresorActuel() {
