@@ -6,8 +6,11 @@ public class Jeu {
     private Plateau plateau;
     private final LinkedList<Joueur> joueurs;
     private Stack<Tresor> tresorsJoueurs;
+
     private boolean joueurDeplacable;
     private boolean tuilePlacable;
+
+    private ArrayList<JeuObserver> observers = new ArrayList<>();
 
     public Jeu() {
         this.joueurs = new LinkedList<>();
@@ -16,6 +19,16 @@ public class Jeu {
         createTresors();
         createJoueurs();
         createPlateau();
+    }
+
+    public void addJeuObserver(JeuObserver observer) {
+        observers.add(observer);
+    }
+
+    private void notifyFin() {
+        for (JeuObserver observer : observers) {
+            observer.updateFinDePartie(joueurs.peek());
+        }
     }
 
     private void createTresors() {
@@ -167,7 +180,6 @@ public class Jeu {
             Joueur actif = joueurs.peek();
             Position posJoueur = actif.getPosition();
             Tresor objectifJoueur = actif.getTresorActuel();
-            System.out.println("Objectif de " + actif.getNom() + " : " + objectifJoueur);
             boolean deplacementValide = plateau.deplacementJoueurValide(posJoueur, direction);
 
             if (deplacementValide) {
@@ -175,9 +187,13 @@ public class Jeu {
             }
 
             Tresor tresor = plateau.getTresor(posJoueur);
-            if (tresor == objectifJoueur) {
+            if (tresor == objectifJoueur && tresor != null) {
                 actif.ramasserTresor();
                 switchJoueurActif();
+            }
+
+            if (isGameOver()) {
+                notifyFin();
             }
         }
     }
@@ -193,5 +209,14 @@ public class Jeu {
         if (tuilePlacable) {
             plateau.rotateTuileSupplementaire();
         }
+    }
+
+    public boolean isGameOver() {
+        Joueur joueur = joueurs.peek();
+
+        if (joueur.getTresorsRestants() == 0 && joueur.getPosition().equals(joueur.getPositionInitiale())) {
+            return true;
+        }
+        return false;
     }
 }

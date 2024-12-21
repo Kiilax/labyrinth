@@ -3,9 +3,14 @@ package view;
 import java.awt.*;
 import javax.swing.*;
 
-public class Affichage extends JFrame {
+import model.*;
+import controler.*;
 
-    public Affichage(PlateauPanel gridPanel, JoueurPanel joueurPanel) {
+public class Affichage extends JFrame implements JeuObserver {
+    private final Controler controler;
+
+    public Affichage(PlateauPanel gridPanel, JoueurPanel joueurPanel, Controler controler) {
+        this.controler = controler;
         setLayout(new FlowLayout());
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1000, 800);
@@ -14,5 +19,28 @@ public class Affichage extends JFrame {
         add(joueurPanel);
 
         setVisible(true);
+    }
+
+    public void updateFinDePartie(Joueur gagnant) {
+        getContentPane().removeAll();
+
+        JPanel panel = new JPanel();
+
+        JLabel label = new JLabel("Le joueur " + gagnant.getNom() + " a gagné !");
+        JButton btn = new JButton("Rejouer");
+        btn.addActionListener(e -> restart());
+
+        panel.add(label);
+        panel.add(btn);
+
+        add(panel);
+
+        revalidate();
+        repaint();
+    }
+
+    private void restart() {
+        controler.restart();
+        this.dispose();
     }
 }

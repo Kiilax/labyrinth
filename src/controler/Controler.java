@@ -5,17 +5,16 @@ import view.*;
 
 public class Controler {
     private final Jeu jeu;
-    private final PlateauPanel plateau;
-    private final JoueurPanel joueur;
-    private final Affichage affichage;
 
     public Controler() {
+        PlateauPanel plateau = new PlateauPanel(this);
+        JoueurPanel joueur = new JoueurPanel(this);
+
+        Affichage affichage = new Affichage(plateau, joueur, this);
+
         jeu = new Jeu();
-        plateau = new PlateauPanel(this);
-        joueur = new JoueurPanel(this);
 
-        affichage = new Affichage(plateau, joueur);
-
+        jeu.addJeuObserver(affichage);
         jeu.addPlateauObserver(plateau);
         jeu.addJoueursObserverP(plateau);
         jeu.addJoueursObserverJ(joueur);
@@ -61,7 +60,7 @@ public class Controler {
         jeu.switchJoueurActif();
     }
 
-    public void closeGame() {
-        affichage.dispose();
+    public void restart() {
+        new Controler();
     }
 }
