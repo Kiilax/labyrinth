@@ -42,19 +42,4 @@ public abstract class Tuile {
         orientation = (orientation + 1) % 4;
         initialiserTraversables();
     }
-
-    @Override
-    public String toString() {
-        // Représentation des directions traversables
-        StringBuilder traversabilites = new StringBuilder("[");
-        for (Direction d : traversables) {
-            traversabilites.append(d != null ? d.name().charAt(0) : "0");
-        }
-        traversabilites.append("]");
-
-        // Affichage du trésor
-        String affichageTresor = (tresor != null) ? "T:" + tresor : "   ";
-
-        return getType() + traversabilites + " " + affichageTresor;
-    }
 }

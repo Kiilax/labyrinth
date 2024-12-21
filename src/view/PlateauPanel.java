@@ -125,9 +125,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             }
         }
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
-            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
-            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI);
+            default -> createTuileSupp(tuileSupplementaire, tuileT);
         }
     }
 
@@ -141,9 +141,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             }
         }
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
-            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
-            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI);
+            default -> createTuileSupp(tuileSupplementaire, tuileT);
         }
     }
 
@@ -157,9 +157,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
             }
         }
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
-            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
-            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI);
+            default -> createTuileSupp(tuileSupplementaire, tuileT);
         }
     }
 
@@ -198,9 +198,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
 
     public void updateTuileSupp(Tuile tuileSupplementaire) {
         switch (tuileSupplementaire.getType()) {
-            case "L" -> createTuileSupp(tuileSupplementaire, tuileL, 10, 10);
-            case "I" -> createTuileSupp(tuileSupplementaire, tuileI, 10, 10);
-            default -> createTuileSupp(tuileSupplementaire, tuileT, 10, 10);
+            case "L" -> createTuileSupp(tuileSupplementaire, tuileL);
+            case "I" -> createTuileSupp(tuileSupplementaire, tuileI);
+            default -> createTuileSupp(tuileSupplementaire, tuileT);
         }
     }
 
@@ -291,7 +291,7 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         repaint();
     }
 
-    private void createTuileSupp(Tuile tuile, BufferedImage img, int i, int j) {
+    private void createTuileSupp(Tuile tuile, BufferedImage img) {
         try {
             if (tuile.getTresor() != null)
                 img = merge(img, "src/view/img/tresors/" + tuile.getTresor() + ".png");
@@ -349,5 +349,4 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         g2d.dispose();
         return mergedImage;
     }
-
 }

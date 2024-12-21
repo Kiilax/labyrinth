@@ -6,48 +6,74 @@ class Main {
 }
 package model {
     interface JoueurObserver {
-        {abstract}updatePosition():
-        {abstract}updateTresor():
+        {abstract}updateTresor(tresor: Tresor, nom: String, tresorObtenus: Integer, tresorRestants: Integer):
     }
     interface PlateauObserver {
-        {abstract}updatePlateau(plateau: Tuile[], tuileBonus: Tuile):
+        {abstract}updatePlateau(plateau: Tuile[], tuileSupplementaire: Tuile):
+        {abstract}updateLigne(plateau: Tuile[], tuileSupplementaire: Tuile, index: Integer):
+        {abstract}updateColonne(plateau: Tuile[], tuileSupplementaire: Tuile, index: Integer):
+        {abstract}updatePlayerPosition(oldPosition: Position, newPosition: Position, nom: String):
+        {abstract}updateTuileSupp(tuileSupplementaire: Tuile):
+    }
+    interface JeuObserver {
+        {abstract}updateFinDePartie(gagnant: Joueur):
     }
     class Jeu {
+        - joueurDeplacable: Boolean
+        - tuilePlacable: Boolean
         + <<create>> Jeu()
+        + addJeuObserver(observer: JeuObserver):
+        - notifyFin():
         - createTresor():
         - createJoueurs():
         - createPlateau():
         + addPlateauObserver(observer: PlateauObserver):
-        + addJoueursObserver(observer: JoueurObserver):
-        + deplacerLigne(index: Integer, direction: Direction):
-        + deplacerColonne(index: Integer, direction: Direction):
-        + ajouterJoueur(joueur: Joueur):
+        + addJoueursObserverP(observer: PlateauObserver):
+        + addJoueursObserverJ(observer: JoueursObserver):
+        + deplacerLigneDroite(index: Integer):
+        + deplacerLigneGauche(index: Integer):
+        + deplacerColonneBas(index: Integer):
+        + deplacerColonneHaut(index: Integer):
         + deplacerJoueurActif(direction: Direction):
-        + getJoueurActuel(): Joueur
         + switchJoueurActif():
+        + rotateTuileSupplementaire():
+        - isGameOver(): Boolean
     }
 
     class Joueur {
         - nom: String
         +<<create>> Joueur(nom: String, tresors: Tresor[], position: Position)
-        + addObserver(observer: JoueurObserver):
-        - notifyObservers(): 
+        + addPlateauObserver(observer: PlateauObserver):
+        + addJoueurObserver(observer: JoueurObserver):
+        + notifyJoueurObservers():
+        - notifyPlateauObservers(oldPosition: Position):
+        + deplacer(direction: Direction):
         + getNom(): String
         + getPosition(): Position
-        + deplacer(direction: Direction):
+        + getPositionInitiale(): Position
         + getTresorActuel(): Tresor
         + ramasserTresor():
+        + getTresorsRestants(): Integer
+        + getTresorsObtenus(): Integer
     }
     class Plateau {
         + <<create>> Plateau(tresors: Tresor[])
-        - genererPlateauInitial():
         + addObserver(observer: PlateauObserver):
         - notifyPlateau():
-        + deplacerTuileSupp(index: Integer, direction: Direction): Boolean
+        - notifyLigne(index: Integer):
+        - notifyColonne(index: Integer):
+        - notifyTuileSupp():
+        - genererPlateauInitial(tresors: Tresor[]):
+        - genererTuile(colonne: Integer, ligne: Integer, tresor: Tresor[]):
+        - placerTresorsRestants(tresors: Tresor[]):
+        + deplacerTuileSupplementaire(index: Integer, direction: Direction):
         + deplacementJoueurValide(posActuelle: Position, direction: Direction): Boolean
-        - deplacerLigne(index: Integer, direction: Direction):
-        - deplacerColonne(index: Integer, direction: Direction):
+        - deplacerLigneDroite(ligne: Integer):
+        - deplacerLigneGauche(ligne: Integer):
+        - deplacerColonneBas(colonne: Integer):
+        - deplacerColonneHaut(colonne: Integer):
         + getTresor(position: Position): Tresor
+        + rotateTuileSupplementaire():
     }
     class TuileFactory {
         + <<create>> TuileFactory()
@@ -57,26 +83,27 @@ package model {
     }
     abstract class Tuile {
         # orientation: Integer
-        + <<create>> Tuile(tresor: Tresor, orientation: Integer)
+        + <<create>> Tuile(orientation: Integer)
         # {abstract}initialiserTraversables():
         + getTresor(): Tresor
+        + setTresor(tresor: Tresor):
         + isTraversable(direction: Direction): Boolean
         + {abstract}getType(): String
         + getOrientation(): Integer
         + tourner():
     }
     class TuileAngle extends Tuile {
-        + <<create>> TuileAngle(tresor: Tresor, orientation: Integer)
+        + <<create>> TuileAngle(orientation: Integer)
         # initialiserTraversables():
         + getType(): String
     }
     class TuileT extends Tuile {
-        + <<create>> TuileAngle(tresor: Tresor, orientation: Integer)
+        + <<create>> TuileAngle(orientation: Integer)
         # initialiserTraversables():
         + getType(): String
     }
     class TuileDroite extends Tuile {
-        + <<create>> TuileAngle(tresor: Tresor, orientation: Integer)
+        + <<create>> TuileAngle(orientation: Integer)
         # initialiserTraversables():
         + getType(): String
     }
@@ -87,29 +114,32 @@ package model {
         HAUT, BAS, GAUCHE, DROITE
     }
     class Position {
-        - x: Integer
-        - y: Integer
-        + <<create>> Position(x: Integer, y: Integer)
-        + getX(): Integer
-        + getY(): Integer
+        - ligne: Integer
+        - colonne: Integer
+        + <<create>> Position(ligne: Integer, colonne: Integer)
+        + getLigne(): Integer
+        + getColonne(): Integer
         + updatePosition(direction: Direction):
         + equals(autrePos: Position): Boolean
     }
 
-    Joueur o-->"6\n-tresors" Tresor
     Joueur o-->"1\n-position" Position
-    Joueur *-->"1-n\n-observers" JoueurObserver
+    Joueur o-->"1\n-positionInitiale" Position
+    Joueur o-->"6\n-tresors" Tresor
+    Joueur *-->"1-n\n-observersJ" JoueurObserver
+    Joueur o-->"1-n\n-observersP" PlateauObserver
     Joueur ..> Direction: <<uses>>
     
-    Plateau ..> Direction: <<uses>>
-    Plateau ..> Position: <<uses>>
     Plateau *-->"49\n-grille" Tuile
     Plateau *-->"1\n-tuileBonus" Tuile
-    Plateau *-->"1-n\n-observers" PlateauObserver
+    Plateau o-->"1-n\n-observers" PlateauObserver
+    Plateau ..> Tresor: <<uses>>
+    Plateau ..> Direction: <<uses>>
+    Plateau ..> Position: <<uses>>
     Plateau ..> TuileFactory: <<uses>>
 
-    Tuile *-->"0-1\n -tresor" Tresor
     Tuile o-->"*\n #traversables" Direction
+    Tuile *-->"0-1\n -tresor" Tresor
 
     TuileFactory ..> Tuile: <<uses>>
     TuileFactory ..> TuileAngle: <<uses>>
@@ -118,6 +148,9 @@ package model {
 
     Jeu *-->"1\n-plateau" Plateau
     Jeu *-->"4\n-joueurs" Joueur
+    Jeu o-->"24\n-tresorsJoueurs" Tresor
+    Jeu *-->"1-n\n-observers" JeuObserver
+    Jeu ..> Direction: <<uses>>
 
     Position ..> Position: se compare
     Position ..> Direction: <<uses>>
@@ -126,31 +159,78 @@ package controler {
     class Controler {
         + <<create>> Controler()
         + moveDown(index: Integer):
+        + moveUp(index: Integer):
+        + moveLeft(index: Integer):
+        + moveRight(index: Integer):
+        + movePlayerUp():
+        + movePlayerDown():
+        + movePlayerLeft():
+        + movePlayerRight():
+        + rotateTuile():
+        + skipTurn():
+        + restart():
     }
 }
 package view {
     class Affichage {
-        + <<create>> Affichage()
+        + <<create>> Affichage(gridPanel: PlateauPanel, joueurPanel: JoueurPanel, controler: Controler):
+        + updateFinDePartie(gagnant: Joueur):
+        - restart():
     }
     class PlateauPanel {
-        + updatePlateau(plateau: Tuile[], tuileBonus: Tuile):
+        - tuileL: BufferedImage
+        - tuileI: BufferedImage
+        - tuileT: BufferedImage
+        - tuilesImage: BufferedImage[]
+        - tuiles: JLabel[]
+        - tuileSupplementaire: JLabel
+        + <<create>> PlateauPanel(controler: Controler):
+        + updateAllPlateau(plateau: Tuile[], tuileSupplementaire: Tuile):
+        + updateLigne(plateau: Tuile[], tuileSupplementaire: Tuile, index: Integer):
+        + updateColonne(plateau: Tuile[], tuileSupplementaire: Tuile, index: Integer):
+        + updatePlayerPosition(oldPosition: Position, position: Position, nom: String):
+        + updateTuileSupp(tuileSupplementaire: Tuile):
+        - createPlayerIcon(position: Position, nom: String):
+        - createBtnMoveLeft(index: Integer, text: String):
+        - createBtnMoveRight(index: Integer, text: String):
+        - createBtnMoveUp(index: Integer, text: String):
+        - createBtnMoveDown(index: Integer, text: String):
+        - createLbl():
+        - createTuile(tuile: Tuile, img: BufferedImage, colonne: Integer, ligne: Integer):
+        - createTuileSupp(tuile: Tuile, img: BufferedImage):
+        - {static}rotateClockwise(img: BufferedImage): BufferedImage
+        - {static}rotate(original: BufferedImage, angle: Double): BufferedImage
+        - {static}merge(oldImage: BufferedImage, foregroundPaths: String[]): BufferedImage
     }
     class JoueurPanel {
-        + updatePosition():
-        + updateTresor():
+        - tresor: JLabel
+        - joueurNomLabel: JLabel
+        - tresorsRestantsLabel: JLabel
+        - tresorsObtenusLabel: JLabel
+        - nom: String
+        - tresorRestants: Integer
+        - tresorObtenus: Integer
+        - imageJoueur: BufferedImage
+        - imageTresor: BufferedImage
+        + <<create>> JoueurPanel(controler: Controler):
+        + updateTresor(tresor: Tresor, nom: String, tresorObtenus: Integer, tresorRestants: Integer):
     }
     Affichage *-->"1\n-plateau" PlateauPanel
     Affichage *-->"1\n-joueur" JoueurPanel
 }
 Main ..> controler.Controler: <<uses>>
-' Main *-->"1\n-jeu" Jeu
-' Main *-->"1\n-affichagePlateau" PlateauPanel
-' Main *-->"1\n-affichageJoueur" JoueurPanel
 
 Controler ..> Affichage: <<uses>>
 Controler *-->"1\n-jeu" model.Jeu
 Controler o-->"1\n-plateau" PlateauPanel
+
 PlateauPanel ..|> PlateauObserver
 PlateauPanel o-->"1\n-controler" Controler
+PlateauPanel o-->"4\n-joueursPositions" Position
+
 JoueurPanel ..|> JoueurObserver
+JoueurPanel o-->"1\n-controler" Controler
+
+Affichage ..|> JeuObserver
+Affichage o-->"1\n-controler" Controler
 @enduml

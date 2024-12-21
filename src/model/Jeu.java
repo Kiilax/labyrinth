@@ -211,7 +211,7 @@ public class Jeu {
         }
     }
 
-    public boolean isGameOver() {
+    private boolean isGameOver() {
         Joueur joueur = joueurs.peek();
 
         if (joueur.getTresorsRestants() == 0 && joueur.getPosition().equals(joueur.getPositionInitiale())) {
