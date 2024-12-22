@@ -21,16 +21,27 @@ public class Jeu {
         createPlateau();
     }
 
+    /**
+     * Ajoute un observateur de jeu
+     * 
+     * @param observer Observateur de jeu
+     */
     public void addJeuObserver(JeuObserver observer) {
         observers.add(observer);
     }
 
+    /**
+     * Notifie les observateurs de jeu de la fin de la partie
+     */
     private void notifyFin() {
         for (JeuObserver observer : observers) {
             observer.updateFinDePartie(joueurs.peek());
         }
     }
 
+    /**
+     * Crée les trésors de manière aléatoire
+     */
     private void createTresors() {
         ArrayList<Tresor> tresors = new ArrayList<>();
 
@@ -44,6 +55,9 @@ public class Jeu {
         tresorsJoueurs.addAll(tresors);
     }
 
+    /**
+     * Crée les joueurs avec leurs trésors
+     */
     private void createJoueurs() {
         Position posj4 = new Position(6, 0);
         Stack<Tresor> tresorsJ4 = new Stack<>();
@@ -74,6 +88,9 @@ public class Jeu {
         joueurs.push(new Joueur("J1", tresorsJ1, posj1));
     }
 
+    /**
+     * Crée le plateau de jeu avec les trésors
+     */
     private void createPlateau() {
         Stack<Tresor> tresorsPlateau = new Stack<>();
         for (Tresor tresor : Tresor.values()) {
@@ -82,16 +99,31 @@ public class Jeu {
         plateau = new Plateau(tresorsPlateau);
     }
 
+    /**
+     * Ajoute un observateur de plateau
+     * 
+     * @param observer Observateur de plateau
+     */
     public void addPlateauObserver(PlateauObserver observer) {
         plateau.addObserver(observer);
     }
 
+    /**
+     * Ajoute un observateur de type PlateauObserver à tous les joueurs
+     * 
+     * @param observer Observateur de joueur
+     */
     public void addJoueursObserverP(PlateauObserver observer) {
         for (Joueur joueur : joueurs) {
             joueur.addPlateauObserver(observer);
         }
     }
 
+    /**
+     * Ajoute un observateur de type JoueurObserver à tous les joueurs
+     * 
+     * @param observer Observateur de joueur
+     */
     public void addJoueursObserverJ(JoueurObserver observer) {
         for (Joueur joueur : joueurs) {
             joueur.addJoueursObserver(observer);
@@ -99,6 +131,11 @@ public class Jeu {
         joueurs.peek().notifyJoueurObservers();
     }
 
+    /**
+     * Déplace la ligne donnée vers la droite
+     * 
+     * @param ligne Ligne à déplacer
+     */
     public void deplacerLigneDroite(int ligne) {
         if (tuilePlacable) {
             tuilePlacable = false;
@@ -118,6 +155,11 @@ public class Jeu {
         }
     }
 
+    /**
+     * Déplace la ligne donnée vers la gauche
+     * 
+     * @param ligne Ligne à déplacer
+     */
     public void deplacerLigneGauche(int ligne) {
         if (tuilePlacable) {
             tuilePlacable = false;
@@ -137,6 +179,11 @@ public class Jeu {
         }
     }
 
+    /**
+     * Déplace la colonne donnée vers le bas
+     * 
+     * @param colonne Colonne à déplacer
+     */
     public void deplacerColonneBas(int colonne) {
         if (tuilePlacable) {
             tuilePlacable = false;
@@ -156,6 +203,11 @@ public class Jeu {
         }
     }
 
+    /**
+     * Déplace la colonne donnée vers le haut
+     * 
+     * @param colonne Colonne à déplacer
+     */
     public void deplacerColonneHaut(int colonne) {
         if (tuilePlacable) {
             tuilePlacable = false;
@@ -175,6 +227,11 @@ public class Jeu {
         }
     }
 
+    /**
+     * Déplace le joueur actif dans la direction donnée
+     * 
+     * @param direction Direction du déplacement
+     */
     public void deplacerJoueurActif(Direction direction) {
         if (joueurDeplacable) {
             Joueur actif = joueurs.peek();
@@ -198,6 +255,9 @@ public class Jeu {
         }
     }
 
+    /**
+     * Passe au joueur suivant
+     */
     public void switchJoueurActif() {
         joueurs.add(joueurs.pop());
         joueurs.peek().notifyJoueurObservers();
@@ -205,12 +265,20 @@ public class Jeu {
         tuilePlacable = true;
     }
 
+    /**
+     * Fait tourner la tuile supplémentaire
+     */
     public void rotateTuileSupplementaire() {
         if (tuilePlacable) {
             plateau.rotateTuileSupplementaire();
         }
     }
 
+    /**
+     * Vérifie si la partie est terminée
+     * 
+     * @return true si la partie est terminée, false sinon
+     */
     private boolean isGameOver() {
         Joueur joueur = joueurs.peek();
 

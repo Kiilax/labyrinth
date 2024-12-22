@@ -7,6 +7,11 @@ public class Plateau {
     private Tuile tuileSupplementaire;
     private final ArrayList<PlateauObserver> observers = new ArrayList<>();
 
+    /**
+     * Constructeur du plateau
+     * 
+     * @param tresor trésors à placer sur le plateau
+     */
     public Plateau(Stack<Tresor> tresor) {
         this.grille = new Tuile[7][7];
         genererPlateauInitial(tresor);
@@ -15,7 +20,7 @@ public class Plateau {
     /**
      * Ajouter un observateur du plateau
      * 
-     * @param observer
+     * @param observer observateur à ajouter
      */
     public void addObserver(PlateauObserver observer) {
         observers.add(observer);
@@ -24,7 +29,6 @@ public class Plateau {
 
     /**
      * Notifier les observateurs du plateau
-     * 
      */
     private void notifyPlateau() {
         for (PlateauObserver observer : observers) {
@@ -32,24 +36,42 @@ public class Plateau {
         }
     }
 
+    /**
+     * Notifier les observateurs de la ligne
+     * 
+     * @param index indice de la ligne
+     */
     private void notifyLigne(int index) {
         for (PlateauObserver observer : observers) {
             observer.updateLigne(this.grille, this.tuileSupplementaire, index);
         }
     }
 
+    /**
+     * Notifier les observateurs de la colonne
+     * 
+     * @param index indice de la colonne
+     */
     private void notifyColonne(int index) {
         for (PlateauObserver observer : observers) {
             observer.updateColonne(this.grille, this.tuileSupplementaire, index);
         }
     }
 
+    /**
+     * Notifier les observateurs de la tuile supplémentaire
+     */
     private void notifyTuileSupp() {
         for (PlateauObserver observer : observers) {
             observer.updateTuileSupp(this.tuileSupplementaire);
         }
     }
 
+    /**
+     * Générer le plateau initial avec les tuiles et les trésors
+     * 
+     * @param tresors trésors à placer sur le plateau
+     */
     private void genererPlateauInitial(Stack<Tresor> tresors) {
         TuileFactory factory = new TuileFactory();
 
@@ -65,8 +87,22 @@ public class Plateau {
         }
     }
 
+    /**
+     * Générer une tuile à une position donnée
+     * Si la position est une tuile spéciale, la tuile est générée en conséquence
+     * Sinon, la tuile est générée aléatoirement en fonction du nombre de tuiles
+     * 
+     * @param colonne
+     * @param ligne
+     * @param tresor
+     */
     public void genererTuile(int colonne, int ligne, Stack<Tresor> tresor) {
         TuileFactory factory = new TuileFactory();
+
+        int tuileLRestante = 16;
+        int tuileTRestante = 6;
+        int tuileIRestante = 12;
+
         if (ligne == 0 && colonne == 0) {
             grille[ligne][colonne] = factory.buildTuileAngle(1);
         } else if (ligne == 0 && colonne == 6) {
@@ -136,13 +172,31 @@ public class Plateau {
                 grille[ligne][colonne].setTresor(tresor.pop());
             }
         } else {
-            grille[ligne][colonne] = factory.buildTuileDroite(new Random().nextInt(2));
+
+            Random random = new Random();
+            int tuile = random.nextInt(tuileLRestante + tuileTRestante + tuileIRestante);
+            if (tuile < tuileLRestante) {
+                grille[ligne][colonne] = factory.buildTuileAngle(random.nextInt(4));
+                tuileLRestante--;
+            } else if (tuile < tuileLRestante + tuileTRestante) {
+                grille[ligne][colonne] = factory.buildTuileT(random.nextInt(4));
+                tuileTRestante--;
+            } else {
+                grille[ligne][colonne] = factory.buildTuileDroite(random.nextInt(2));
+                tuileIRestante--;
+            }
+
             if ((new Random().nextInt(2)) == 1 && !tresor.isEmpty()) {
                 grille[ligne][colonne].setTresor(tresor.pop());
             }
         }
     }
 
+    /**
+     * Placer les trésors restants sur le plateau
+     * 
+     * @param tresors trésors restants à placer
+     */
     private void placerTresorsRestants(Stack<Tresor> tresors) {
         Random random = new Random();
         List<Tuile> tuilesLibres = new ArrayList<>();
@@ -242,6 +296,11 @@ public class Plateau {
         notifyLigne(ligne);
     }
 
+    /**
+     * Déplacer la ligne de la grille vers la gauche
+     * 
+     * @param ligne ligne du plateau
+     */
     private void deplacerLigneGauche(int ligne) {
         if (ligne < 0 || ligne >= grille.length) {
             throw new IllegalArgumentException("Ligne invalide.");
@@ -262,7 +321,7 @@ public class Plateau {
     /**
      * Déplacer la colonne de la grille vers le bas
      * 
-     * @param colonne colonne de la tuile
+     * @param colonne colonne du plateau
      */
     private void deplacerColonneBas(int colonne) {
         if (colonne < 0 || colonne >= grille[0].length) {
@@ -281,6 +340,11 @@ public class Plateau {
         notifyColonne(colonne);
     }
 
+    /**
+     * Déplacer la colonne de la grille vers le haut
+     * 
+     * @param colonne colonne du plateau
+     */
     private void deplacerColonneHaut(int colonne) {
         if (colonne < 0 || colonne >= grille[0].length) {
             throw new IllegalArgumentException("Colonne invalide.");
@@ -308,6 +372,9 @@ public class Plateau {
         return grille[position.getLigne()][position.getColonne()].getTresor();
     }
 
+    /**
+     * Tourner la tuile supplémentaire de 90° dans le sens horaire
+     */
     public void rotateTuileSupplementaire() {
         tuileSupplementaire.tourner();
         notifyTuileSupp();

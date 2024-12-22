@@ -21,6 +21,10 @@ public class Affichage extends JFrame implements JeuObserver {
         setVisible(true);
     }
 
+    /**
+     * Met à jour l'affichage de la fin de partie avec le gagnant et un bouton pour
+     * rejouer
+     */
     public void updateFinDePartie(Joueur gagnant) {
         getContentPane().removeAll();
 
@@ -39,6 +43,9 @@ public class Affichage extends JFrame implements JeuObserver {
         repaint();
     }
 
+    /**
+     * Redémarre une partie
+     */
     private void restart() {
         controler.restart();
         this.dispose();

@@ -9,10 +9,20 @@ public class Position {
         this.colonne = colonne;
     }
 
+    /**
+     * Retourne la ligne de la position
+     * 
+     * @return la ligne de la position
+     */
     public int getLigne() {
         return ligne;
     }
 
+    /**
+     * Retourne la colonne de la position
+     * 
+     * @return la colonne de la position
+     */
     public int getColonne() {
         return colonne;
     }
@@ -51,6 +61,12 @@ public class Position {
         }
     }
 
+    /**
+     * Vérifie si la position est égale à une autre position
+     * 
+     * @param autrePos autre position à comparer
+     * @return true si les positions sont égales, false sinon
+     */
     public boolean equals(Position autrePos) {
         return this.ligne == autrePos.getLigne() && this.colonne == autrePos.getColonne();
     }

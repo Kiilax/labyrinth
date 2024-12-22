@@ -106,6 +106,9 @@ public class JoueurPanel extends JPanel implements JoueurObserver {
     }
 
     @Override
+    /**
+     * Met à jour les informations du joueur
+     */
     public void updateTresor(Tresor tresor, String nom, int tresorObtenus, int tresorsRestants) {
         if (tresor != null) {
             try {

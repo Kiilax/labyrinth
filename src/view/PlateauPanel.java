@@ -114,24 +114,32 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
     }
 
     @Override
+    /**
+     * Met à jour le plateau de jeu
+     */
     public void updateAllPlateau(Tuile[][] plateau, Tuile tuileSupplementaire) {
         for (int ligne = 0; ligne < 7; ligne++) {
             for (int colonne = 0; colonne < 7; colonne++) {
-                switch (plateau[colonne][ligne].getType()) {
+                switch (plateau[ligne][colonne].getType()) {
                     case "L" -> createTuile(plateau[ligne][colonne], tuileL, colonne, ligne);
                     case "I" -> createTuile(plateau[ligne][colonne], tuileI, colonne, ligne);
-                    default -> createTuile(plateau[ligne][colonne], tuileT, colonne, ligne);
+                    case "T" -> createTuile(plateau[ligne][colonne], tuileT, colonne, ligne);
+                    default -> System.err.println("Type de tuile inconnu");
                 }
             }
         }
         switch (tuileSupplementaire.getType()) {
             case "L" -> createTuileSupp(tuileSupplementaire, tuileL);
             case "I" -> createTuileSupp(tuileSupplementaire, tuileI);
-            default -> createTuileSupp(tuileSupplementaire, tuileT);
+            case "T" -> createTuileSupp(tuileSupplementaire, tuileT);
+            default -> System.err.println("Type de tuile inconnu");
         }
     }
 
     @Override
+    /**
+     * Met à jour une ligne du plateau de jeu
+     */
     public void updateLigne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
         for (int colonne = 0; colonne < 7; colonne++) {
             switch (plateau[index][colonne].getType()) {
@@ -148,6 +156,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
     }
 
     @Override
+    /**
+     * Met à jour une colonne du plateau de jeu
+     */
     public void updateColonne(Tuile[][] plateau, Tuile tuileSupplementaire, int index) {
         for (int ligne = 0; ligne < 7; ligne++) {
             switch (plateau[ligne][index].getType()) {
@@ -164,6 +175,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
     }
 
     @Override
+    /**
+     * Met à jour la position d'un joueur
+     */
     public void updatePlayerPosition(Position oldPosition, Position position, String nom) {
         BufferedImage img = null;
         if (oldPosition != null) {
@@ -196,6 +210,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         }
     }
 
+    /**
+     * Met à jour la tuile supplémentaire
+     */
     public void updateTuileSupp(Tuile tuileSupplementaire) {
         switch (tuileSupplementaire.getType()) {
             case "L" -> createTuileSupp(tuileSupplementaire, tuileL);
@@ -204,6 +221,12 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         }
     }
 
+    /**
+     * Mets l'icon du joueur sur la tuile
+     * 
+     * @param position position du joueur
+     * @param nom      nom du joueur
+     */
     private void createPlayerIcon(Position position, String nom) {
         BufferedImage img = tuilesImage[position.getLigne()][position.getColonne()];
         try {
@@ -216,6 +239,12 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         tuiles[position.getLigne()][position.getColonne()].setBorder(BorderFactory.createEmptyBorder());
     }
 
+    /**
+     * Crée un bouton pour déplacer une tuile vers la gauche
+     * 
+     * @param index index de la tuile
+     * @param text  texte du bouton
+     */
     private void createBtnMoveLeft(int index, String text) {
         JButton button = new JButton(text);
         button.setBorder(BorderFactory.createEmptyBorder());
@@ -225,6 +254,12 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         add(button);
     }
 
+    /**
+     * Crée un bouton pour déplacer une tuile vers la droite
+     * 
+     * @param index index de la tuile
+     * @param text  texte du bouton
+     */
     private void createBtnMoveRight(int index, String text) {
         JButton button = new JButton(text);
         button.setBorder(BorderFactory.createEmptyBorder());
@@ -234,6 +269,12 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         add(button);
     }
 
+    /**
+     * Crée un bouton pour déplacer une tuile vers le haut
+     * 
+     * @param index index de la tuile
+     * @param text  texte du bouton
+     */
     private void createBtnMoveUp(int index, String text) {
         JButton button = new JButton(text);
         button.setBorder(BorderFactory.createEmptyBorder());
@@ -243,6 +284,12 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         add(button);
     }
 
+    /**
+     * Crée un bouton pour déplacer une tuile vers le bas
+     * 
+     * @param index index de la tuile
+     * @param text  texte du bouton
+     */
     private void createBtnMoveDown(int index, String text) {
         JButton button = new JButton(text);
         button.setBorder(BorderFactory.createEmptyBorder());
@@ -252,6 +299,9 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         add(button);
     }
 
+    /**
+     * Crée un label vide
+     */
     private void createLbl() {
         JLabel label = new JLabel();
         label.setPreferredSize(new Dimension(66, 66));
@@ -259,6 +309,14 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         add(label);
     }
 
+    /**
+     * Crée une tuile sur le plateau de jeu
+     * 
+     * @param tuile   tuile à créer
+     * @param img     image de la tuile
+     * @param colonne colonne
+     * @param ligne   ligne
+     */
     private void createTuile(Tuile tuile, BufferedImage img, int colonne, int ligne) {
         try {
             if (tuile.getTresor() != null)
@@ -291,6 +349,12 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         repaint();
     }
 
+    /**
+     * Crée une tuile supplémentaire
+     * 
+     * @param tuile tuile à créer
+     * @param img   image de la tuile
+     */
     private void createTuileSupp(Tuile tuile, BufferedImage img) {
         try {
             if (tuile.getTresor() != null)
@@ -321,10 +385,25 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         repaint();
     }
 
+    /**
+     * Tourne l'image de 90° dans le sens des aiguilles d'une montre
+     * 
+     * @param original Image à tourner
+     * @return Image tournée
+     * @throws IllegalArgumentException
+     */
     private static BufferedImage rotateClockwise(final BufferedImage original) throws IllegalArgumentException {
         return rotate(original, 0.5 * Math.PI);
     }
 
+    /**
+     * Tourne l'image d'un angle donné
+     * 
+     * @param original Image à tourner
+     * @param angle    Angle de rotation
+     * @return Image tournée
+     * @throws IllegalArgumentException
+     */
     private static BufferedImage rotate(final BufferedImage original, double angle) throws IllegalArgumentException {
         if (original.getWidth() != original.getHeight())
             throw new IllegalArgumentException("Original image must have same width and height.");
@@ -336,6 +415,14 @@ public class PlateauPanel extends JPanel implements PlateauObserver {
         return rotated;
     }
 
+    /**
+     * Fusionne une image avec une ou plusieurs images
+     * 
+     * @param oldImage        Image de base
+     * @param foregroundPaths Chemins des images à fusionner
+     * @return Image fusionnée
+     * @throws IOException
+     */
     private static BufferedImage merge(BufferedImage oldImage, String... foregroundPaths) throws IOException {
         BufferedImage mergedImage = new BufferedImage(oldImage.getWidth(), oldImage.getHeight(),
                 BufferedImage.TYPE_INT_ARGB);

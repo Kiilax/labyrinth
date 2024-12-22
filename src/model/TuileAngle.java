@@ -1,6 +1,5 @@
 package model;
 
-// Classe pour les tuiles de type angle
 class TuileAngle extends Tuile {
     public TuileAngle(int orientation) {
         super(orientation);

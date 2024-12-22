@@ -1,6 +1,5 @@
 package model;
 
-// Classe pour les tuiles de type T
 class TuileT extends Tuile {
     public TuileT(int orientation) {
         super(orientation);
