@@ -1,4 +1,4 @@
-@startuml umlRendu1
+@startuml umlRendu2
 ' skinparam linetype ortho
 
 class Main {
@@ -218,10 +218,10 @@ package view {
     Affichage *-->"1\n-plateau" PlateauPanel
     Affichage *-->"1\n-joueur" JoueurPanel
 }
-Main ..> controler.Controler: <<uses>>
+Main ..> Controler: <<uses>>
 
 Controler ..> Affichage: <<uses>>
-Controler *-->"1\n-jeu" model.Jeu
+Controler *-->"1\n-jeu" Jeu
 Controler o-->"1\n-plateau" PlateauPanel
 
 PlateauPanel ..|> PlateauObserver
